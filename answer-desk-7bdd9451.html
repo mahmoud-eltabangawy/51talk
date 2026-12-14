@@ -1,0 +1,4557 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51Talk · Answer Desk</title>
+<style>
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: #fff; }
+.file-nav { display: flex; flex-wrap: wrap; gap: 20px; border-bottom: 1px solid var(--ds-hairline); }
+.file-nav a { padding: 10px 0; color: var(--ds-ink-2); text-decoration: none; }
+.file-nav a[aria-current="page"] { color: var(--ds-ink); box-shadow: inset 0 -1px 0 var(--ds-ink); }
+@media (max-width: 600px) { .file-nav a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* answer desk page */
+.ad-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.ad-langs{display:inline-flex;border-radius:999px;overflow:hidden;border:1px solid var(--ds-line,#DCE3E9)}
+.ad-langs button{font:inherit;font-size:13px;padding:6px 14px;background:transparent;border:0;cursor:pointer;color:inherit}
+.ad-langs button.ad-on{background:#0B2B4B;color:#fff}
+.ad-input{flex:1 1 220px;min-width:180px;font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--ds-line,#DCE3E9);background:#fff;color:inherit}
+.ad-count{font-size:12px;opacity:.65}
+.ad-desk{display:grid;gap:22px}
+.ad-page{border-top:3px solid #FDE700;padding-top:14px}
+.ad-kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#00B4EE;font-weight:700}
+.ad-h2{font-size:24px;line-height:1.2;color:#0B2B4B;margin:4px 0 0}
+.ad-when{font-size:13px;opacity:.7;margin-top:6px}
+.ad-h3{font-size:16px;color:#0B2B4B;margin:16px 0 0}
+.ad-whole p{font-size:15px;line-height:1.55;margin:10px 0 0}
+.ad-lab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#0B2B4B;margin-top:12px}
+.ad-brs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.ad-br{background:#F4F7FA;border-radius:12px;padding:10px 12px;border-top:3px solid #00B4EE}
+.ad-brt{font-weight:700;color:#0B2B4B;font-size:14px}
+.ad-brh{font-size:12px;opacity:.75;margin-top:2px}
+.ad-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:14px}
+.ad-fig{background:#F4F7FA;border-radius:12px;padding:12px;text-align:center;border-top:3px solid #0B2B4B}
+.ad-fign{font-size:26px;font-weight:700;color:#0B2B4B;line-height:1}
+.ad-figl{font-size:12px;opacity:.75;margin-top:4px}
+.ad-note{background:#FFFBEA;border-inline-start:4px solid #FDE700;border-radius:8px;padding:12px 14px;margin-top:16px;font-size:14px;line-height:1.5}
+.ad-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0 0}
+.ad-step{background:#F4F7FA;border-radius:12px;padding:12px;border-top:4px solid #0B2B4B}
+.ad-stepn{width:24px;height:24px;border-radius:50%;background:#0B2B4B;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ad-stept{font-weight:700;color:#0B2B4B;font-size:14px;margin-top:8px}
+.ad-stepx{font-size:13px;opacity:.8;margin-top:4px;line-height:1.4}
+.ad-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.ad-card{background:#fff;border:1px solid #DCE3E9;border-inline-start:5px solid #FDE700;border-radius:10px;padding:14px 16px}
+.ad-q{font-weight:700;color:#0B2B4B;font-size:15px;line-height:1.35}
+.ad-a{font-size:14px;line-height:1.5;margin-top:6px}
+.ad-tag{font-size:11px;font-weight:700;color:#5B6B78;margin-top:8px}
+.ad-out{background:#0B2B4B;color:#fff;border-radius:14px;padding:18px 20px;margin-top:16px}
+.ad-outl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FDE700;font-weight:700}
+.ad-outi{display:flex;gap:10px;align-items:baseline;margin-top:10px;font-size:14px;line-height:1.45}
+.ad-outn{flex:none;width:20px;height:20px;border-radius:50%;background:#FDE700;color:#0B2B4B;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ad-mx{display:grid;margin-top:16px;border:1px solid #DCE3E9;border-radius:10px;overflow:hidden;font-size:12px}
+.ad-mc{padding:7px 8px;border-bottom:1px solid #EDF1F4;text-align:center}
+.ad-mh{background:#0B2B4B;color:#fff;font-weight:700;font-size:12px}
+.ad-ml{text-align:start;font-weight:700;color:#0B2B4B;background:#F7FAFC}
+.ad-src{border-top:1px solid #DCE3E9;margin-top:16px;padding-top:8px;font-size:12px;opacity:.8;word-break:break-word}
+.ad-src-l{font-weight:700;margin-inline-end:6px}
+.ad-src a{color:#0B2B4B}
+@media (max-width:520px){
+  .ad-h2{font-size:20px}
+  .ad-mx{font-size:11px}
+}
+.ad-tabs{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--ds-line,#DCE3E9)}
+.ad-tabs button{font:inherit;font-size:14px;padding:9px 16px;background:transparent;border:0;border-bottom:3px solid transparent;cursor:pointer;color:inherit;opacity:.7}
+.ad-tabs button.ad-ton{opacity:1;font-weight:700;border-bottom-color:#FDE700;color:#0B2B4B}
+.ad-sources{margin-bottom:8px}
+.ad-intro{font-size:14px;line-height:1.55;margin:0 0 16px;max-width:62ch}
+.ad-form{display:grid;gap:12px;max-width:620px}
+.ad-field{display:grid;gap:6px;font-size:13px;font-weight:700;color:#0B2B4B}
+.ad-field input{font:inherit;font-size:14px;font-weight:400;padding:9px 12px;border-radius:10px;border:1px solid #DCE3E9;background:#fff;color:inherit}
+.ad-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ad-btn{font:inherit;font-size:14px;font-weight:700;padding:10px 20px;border-radius:999px;border:0;background:#0B2B4B;color:#fff;cursor:pointer}
+.ad-btn:disabled{opacity:.55;cursor:default}
+.ad-err{font-size:13px;color:#A3282A}
+.ad-status{font-size:13px;opacity:.8;margin:10px 0 0}
+.ad-pending{margin-top:18px;border-top:1px solid #DCE3E9;padding-top:10px}
+.ad-pendh{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#0B2B4B}
+.ad-pendi{font-size:13px;margin-top:6px;word-break:break-word}
+.ad-results{display:grid;gap:14px}
+.ad-result{border:1px solid #DCE3E9;border-radius:14px;padding:16px 18px;background:#fff;border-inline-start:6px solid #FDE700}
+.ad-rhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ad-badge{font-size:12px;font-weight:700;background:#0B2B4B;color:#fff;border-radius:999px;padding:4px 12px}
+.ad-score{font-size:12px;opacity:.7}
+.ad-rsrc{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;border-top:1px solid #EDF1F4;margin-top:12px;padding-top:8px;font-size:12px}
+.ad-rsrc .ad-kick{font-size:11px}
+.ad-rtitle{font-size:12px;opacity:.8}
+.ad-rsrc a{color:#0B2B4B;font-size:12px}
+.ad-rrow{display:grid;gap:6px}
+.ad-rlabel{font-weight:700;color:#0B2B4B;font-size:15px}
+.ad-rvals{display:flex;flex-wrap:wrap;gap:10px}
+.ad-rval{display:flex;flex-direction:column;background:#F4F7FA;border-radius:8px;padding:6px 10px;min-width:74px}
+.ad-rcol{font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.ad-rnum{font-size:14px;font-weight:700;color:#0B2B4B;direction:ltr}
+.ad-noanswer{border:1px solid #DCE3E9;border-inline-start:6px solid #A3282A;border-radius:14px;padding:18px 20px;background:#FFF9F9}
+.ad-nah{font-weight:700;color:#A3282A;font-size:17px;margin-bottom:6px}
+.ad-noanswer p{font-size:14px;line-height:1.55;margin:6px 0 0}
+.ad-tabspacer{flex:1}
+.ad-tabs{align-items:center}
+.ad-back{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;border:0;background:#0B2B4B;color:#fff;cursor:pointer}
+.ad-backar{color:#FDE700;font-size:14px;line-height:1}
+.ad-backrow{display:flex;justify-content:flex-end;margin-top:12px}
+.ad-banner{background:#FFF6D6;border:1px solid #F3D98B;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;font-weight:700;color:#4A3B12}
+.ad-market{font-size:12px;font-weight:700;color:#0B2B4B;background:#FDE700;border-radius:999px;padding:3px 10px}
+
+/* pending questions */
+.ad-counts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 6px}
+.ad-count-i{background:#F1F5F9;border-radius:8px;padding:8px 12px;font-size:12px;color:#41535F;display:flex;gap:6px;align-items:baseline}
+.ad-count-i b{font-size:18px;color:#0B2B4B}
+.ad-btn.ghost{background:#fff;color:#0B2B4B;border:1px solid #CBD5E1}
+.ad-pitem{border:1px solid #E2E8EE;border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}
+.ad-pq{font-size:14px;color:#0B2B4B;font-weight:600}
+.ad-pmeta{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:11px;color:#64748B}
+.ad-bucket{border-radius:999px;padding:2px 8px;font-weight:700}
+.ad-bucket.b-content{background:#FEF3C7;color:#92400E}
+.ad-bucket.b-matching{background:#DBEAFE;color:#1E40AF}
+.ad-bucket.b-unsure{background:#EDE9FE;color:#5B21B6}
+.ad-bucket.b-answered{background:#DCFCE7;color:#166534}
+.ad-x{margin-inline-start:auto;background:none;border:none;color:#B91C1C;font-size:11px;cursor:pointer;text-decoration:underline}
+.ad-docs{margin:10px 0;padding:8px 12px;background:#F8FAFC;border-inline-start:3px solid #00B4EE;border-radius:6px}
+.ad-docsl{font-size:11px;color:#64748B;margin-bottom:4px}
+.ad-doc{font-size:13px;color:#0B2B4B}
+.ad-pending-tab{padding:4px 0}
+
+/* the page frame */
+html, body { margin: 0; background: #fff; }
+.ds-page { max-width: 1040px; margin: 0 auto; padding: 28px 22px 48px; font-family: Carlito, Calibri, "Liberation Sans", sans-serif; color: #0B2B4B; }
+.ds-head { border-bottom: 3px solid #FDE700; padding-bottom: 18px; margin-bottom: 24px; }
+.ds-brand { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: #00B4EE; font-weight: 700; }
+.ds-title { font-size: 30px; line-height: 1.2; margin: 8px 0 0; color: #0B2B4B; }
+.ds-fact { font-size: 13px; opacity: .7; margin-top: 8px; }
+.ds-intro { font-size: 15.5px; line-height: 1.55; margin-top: 12px; max-width: 62ch; }
+.ds-close { border-top: 1px solid #DCE3E9; margin-top: 34px; padding-top: 14px; font-size: 12.5px; opacity: .7; line-height: 1.5; }
+#ad-root { max-width: 1040px; margin: 0 auto; padding: 28px 22px 48px; font-family: Carlito, Calibri, "Liberation Sans", sans-serif; color: #0B2B4B; }
+
+</style>
+</head>
+<body>
+<div id="ad-root"></div>
+<script>
+// الأجوبة: عدّل النص في هذا الملف فقط.
+// structure: { ar: [pages], en: [pages] } — page: title, kick, when, source, blocks
+window.DESK_DATA = {
+ "ar": [
+  {
+   "title": "جواب معتمد واحد، في يده، داخل المكالمة",
+   "kick": "مكتب الإجابات · 51Talk",
+   "when": "كل بطاقة مقتبسة من قاعدة معرفة 51Talk، واسم المستند عليها",
+   "source": {
+    "text": "المصدر العام: مساحة 51talk Glossary في DingTalk",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "branches": [
+      ["اختبار تحديد المستوى", "6 أسئلة وأجوبة", ""],
+      ["الأقساط", "6 حالات + السبب", ""],
+      ["التجميد", "الأهلية والعدد", ""],
+      ["الأسعار والمعرّفات", "4 تبويبات · 14 معرّفًا", ""],
+      ["المنهج", "المستويات · الدورات · CEJ", ""],
+      ["المكالمة والشكاوى", "7 خطوات · 10 شكاوى", ""]
+     ],
+     "label": "ما هذا المكتب",
+     "t": "whole",
+     "text": "اثنا عشر مستندًا من قاعدة معرفة 51Talk، مقتبسة كما هي: اختبار تحديد المستوى، والأقساط، والتجميد، ومعرّفات صفوف EC، وجدول الأسعار، والمنهج ودوراته، ودليل ولي الأمر، وأسئلة المنهج، وشكاوى العملاء وحلولها، ودليل EA، وأوراق تدريب الاختبار الشفهي. وطرق الدفع من كلامه هو لا من مستند. كل بطاقة تحمل مصدرها، وحيث لا يوجد جواب في القاعدة تقول البطاقة ذلك صريحًا."
+    },
+    {
+     "items": [
+      ["12", "مستند مصدر"],
+      ["6", "أسئلة تحديد المستوى"],
+      ["6", "حالات أقساط"],
+      ["14", "معرّف صف EC"]
+     ],
+     "t": "figures"
+    }
+   ]
+  },
+  {
+   "title": "ستة أسئلة، وستة أجوبة من المستند",
+   "kick": "1 · اختبار تحديد المستوى",
+   "when": "51talk Placment Test FAQs · مقتبس",
+   "source": {
+    "text": "المصدر: 51talk Placment Test FAQs",
+    "url": "https://alidocs.dingtalk.com/i/nodes/9bN7RYPWdM5q79o4HRMqGeZ1VZd1wyK0"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "هل يجب حجز حصة تجريبية إذا أكمل الطالب اختبار تحديد المستوى؟",
+       "لا. للطلاب الجدد المؤهلين الذين ليس لهم مستوى مُسنَد ولا حصة تجريبية سابقة، يمكن استخدام اختبار تحديد المستوى لتحديد مستوى البداية المناسب بدلًا من ذلك.",
+       "اختبار تحديد المستوى"
+      ],
+      [
+       "هل يمكن لطفل لم يتعلّم الإنجليزية أن يتقدّم للاختبار؟",
+       "لا. على المستشار أن يرتّب جلسة تعريف بالمستوى التمهيدي بدلًا من ذلك.",
+       "اختبار تحديد المستوى"
+      ],
+      [
+       "هل يمكن للأطفال خارج الفئة العمرية الموصى بها أن يتقدّموا للاختبار؟",
+       "الأطفال في سن الخامسة أو من 10 إلى 11 يمكنهم التقدّم للاختبار بشرط تقييم المستشار. ومن هم خارج هذه الأعمار ليسوا أهداف تقييم منتظمة.",
+       "اختبار تحديد المستوى"
+      ],
+      [
+       "هل يمكن لولي الأمر مساعدة الطفل في الإجابة؟",
+       "لا. يُسمح لولي الأمر بالمساعدة التقنية فقط.",
+       "اختبار تحديد المستوى"
+      ],
+      [
+       "ماذا يفعل ولي الأمر إذا لم يعمل الصوت؟",
+       "يُحلّ العطل التقني قبل المتابعة. ولا يخمّن الطفل إجابات الاستماع بسبب مشكلة في الصوت.",
+       "اختبار تحديد المستوى"
+      ],
+      [
+       "ماذا يحدث بعد أن يكمل الطالب الاختبار؟",
+       "يشارك ولي الأمر النتيجة مع المستشار الأكاديمي، الذي يراجعها ويؤكّد مستوى البداية المناسب.",
+       "اختبار تحديد المستوى"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "ست حالات كما تصل، وجواب EA كما هو",
+   "kick": "2 · الأقساط",
+   "when": "51talk Installments usage & Rules · مقتبس",
+   "source": {
+    "text": "المصدر: 51talk Installments usage & Rules",
+    "url": "https://alidocs.dingtalk.com/i/nodes/b9Y4gmKWrPNpBnG0sr9kGbYQJGXn6lpz"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "دفع العميل S1 ويريد المتابعة بالتقسيط عبر Tabby أو Tamara",
+       "لا يمكن للعميل استخدام Tabby أو Tamara",
+       "الأقساط"
+      ],
+      [
+       "العميل لا يريد متابعة التقسيط ويريد باقة جديدة",
+       "التقسيط القديم نعم · التقسيط الجديد لا",
+       "الأقساط"
+      ],
+      [
+       "استخدام رابط التقسيم (split) للتقسيط",
+       "لا يمكن استخدام التقسيم · يُستخدم رابط التقسيط مباشرة",
+       "الأقساط"
+      ],
+      ["التقسيط القديم عبر Tabby أو Tamara برابط", "لا يمكن استخدامه", "الأقساط"],
+      [
+       "استخدام التقسيم لإكمال التقسيط وشراء باقة جديدة",
+       "إذا دُفع رابط التقسيط، يمكن إعطاء العميل الباقة الجديدة ورابط دفع جديد",
+       "الأقساط"
+      ],
+      [
+       "التجميد على تقسيط 51Talk",
+       "لا تجميد على النظام · إكمال كل الأقساط · ثم ورقة التجميد بعد فقد 12 حصة",
+       "الأقساط"
+      ]
+     ],
+     "t": "objections"
+    },
+    {
+     "t": "note",
+     "text": "النص الأصلي لجواب EA في كل حالة محفوظ حرفيًا في النسخة الإنجليزية من هذا الملف؛ وهذه صياغة عربية أمينة للمعنى نفسه."
+    }
+   ]
+  },
+  {
+   "title": "لماذا الخطة الداخلية، وأي حساب يدفع",
+   "kick": "2 · الأقساط",
+   "when": "السبب والفائدة · وفحص حساب الأسرة",
+   "source": {
+    "text": "المصدر: 51talk Installments usage & Rules",
+    "url": "https://alidocs.dingtalk.com/i/nodes/b9Y4gmKWrPNpBnG0sr9kGbYQJGXn6lpz"
+   },
+   "blocks": [
+    {
+     "branches": [
+      ["لا يستطيع Tabby", "أهلية أو حد مرتفع", ""],
+      ["لا يستطيع Tamara", "شروط صارمة", ""],
+      ["النتيجة", "سعر مقدور عليه وبيع يُغلق", ""]
+     ],
+     "label": "السبب والفائدة (مقتبس)",
+     "t": "whole",
+     "text": "لمساعدة العملاء الذين لا يستطيعون استخدام Tabby أو Tamara، إما لمسائل أهلية أو لأن مزوّدي الطرف الثالث يعرضون عليهم مبالغ تقسيط مرتفعة جدًا أو حدودًا صارمة. بتقديم خطتنا الداخلية نسدّ الفجوة المالية، ونتأكد أن العميل يستطيع تحمّل الباقة، ونغلق البيع دون أن نخسره."
+    },
+    {
+     "t": "section",
+     "title": "فحص حساب الأسرة"
+    },
+    {
+     "items": [
+      ["1", "أي حساب دفع القسط الأول؟", "في حسابات الأسرة تحقّق من ذلك قبل أي شيء"],
+      ["2", "الاستعلام", "استعلام الفواتير يعمل على الحساب نفسه الذي دفع القسط الأول فقط"],
+      ["3", "لا تفترض", "حساب الأسرة ليس حسابًا واحدًا بالضرورة"]
+     ],
+     "t": "steps"
+    }
+   ]
+  },
+  {
+   "title": "لا تجميد على النظام — التجميد بورقة، والعدد حسب الباقة",
+   "kick": "3 · التجميد",
+   "when": "Freeze Count · الجدول كما هو · والقواعد من المستند",
+   "source": {
+    "text": "المصدر: Freeze Count · وقواعد التجميد: 51talk Installments usage & Rules",
+    "url": "https://alidocs.dingtalk.com/i/nodes/yQod3RxJKGDly0PASY2BG4raJkb4Mw9r"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "التجميد في بطاقة واحدة",
+       "لا تجميد على النظام لتقسيط 51Talk. تُملأ ورقة التجميد بعد أن يفقد العميل 12 حصة، ويستعيد الحصص في الشهر التالي. والعدد المسموح حسب الباقة في الجدول أسفل هذه البطاقة.",
+       "Freeze Count · 51talk Installments usage & Rules"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "cols": ["مرات التجميد"],
+     "corner": "الباقة",
+     "rows": [
+      ["75", "1"],
+      ["90", "2"],
+      ["105", "2"],
+      ["150", "3"],
+      ["225", "5"],
+      ["300", "6"],
+      ["375", "8"]
+     ],
+     "t": "matrix"
+    },
+    {
+     "items": [
+      ["1", "أكمل كل الأقساط", "لا تجميد قبل أن ينتهي العميل من كل الأقساط"],
+      ["2", "املأ ورقة التجميد", "بعد أن يفقد العميل 12 حصة"],
+      ["3", "الوقت", "فقد 12 حصة في يوليو وطلب التجميد في يوليو: تُملأ الورقة في نهاية يوليو"],
+      ["4", "العودة", "الحصص تعود في الشهر التالي — أغسطس في هذه الحالة"]
+     ],
+     "t": "steps"
+    },
+    {
+     "t": "note",
+     "text": "نص المستند: «لا تجميد على النظام لتقسيط 51Talk. تُملأ ورقة التجميد بعد أن يفقد العميل 12 حصة، ويستعيد الحصص في الشهر التالي.»"
+    }
+   ]
+  },
+  {
+   "title": "GCC · الترقية · كل الأسواق",
+   "kick": "4 · الأسعار",
+   "when": "Price list · تبويب GCC Upgrade",
+   "source": {
+    "text": "المصدر: Price list · تبويب GCC Upgrade",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QBnd5ExVEvEl7ZPKiaDDMExQJyeZqMmz"
+   },
+   "blocks": [
+    {
+     "cols": ["USD", "AED", "OMR", "KWD", "QAR", "BHD"],
+     "corner": "النوع · الباقة",
+     "rows": [
+      [
+       "Individual · 75",
+       ["632", "2401.60", "256.44", "202.24", "2319.44", "265.44"]
+      ],
+      [
+       "Individual · 90",
+       ["700", "2660", "294", "224", "2569", "294"]
+      ],
+      [
+       "Individual · 105",
+       ["800", "3040", "336", "256", "2936", "336"]
+      ],
+      [
+       "Individual · 150",
+       ["880", "3344", "369.6", "281.6", "3229.60", "369.6"]
+      ],
+      [
+       "Individual · 225",
+       ["1280", "4864", "537.6", "409.6", "4697.60", "537.6"]
+      ],
+      [
+       "Individual · 300",
+       ["1660", "6308", "697.2", "531.2", "6092.20", "697.2"]
+      ],
+      [
+       "Individual · 375",
+       ["2080", "7904", "873.6", "665.6", "7633.60", "873.6"]
+      ],
+      [
+       "Family 2 (A,B) · 75",
+       ["غير منشور", "غير منشور", "غير منشور", "غير منشور", "غير منشور", "غير منشور"]
+      ],
+      [
+       "Family 2 (A,B) · 90",
+       ["1184", "4499.20", "497.28", "378.88", "4345.28", "497.28"]
+      ],
+      [
+       "Family 2 (A,B) · 105",
+       ["1308", "4970.40", "549.36", "418.56", "4800.36", "549.36"]
+      ],
+      [
+       "Family 2 (A,B) · 150",
+       ["1660", "6308", "697.20", "531.2", "6092.20", "697.2"]
+      ],
+      [
+       "Family 2 (A,B) · 225",
+       ["2340", "8892", "982.8", "748.8", "8587.80", "982.8"]
+      ],
+      [
+       "Family 3 (A,B,C) · 75",
+       ["غير منشور", "غير منشور", "غير منشور", "غير منشور", "غير منشور", "غير منشور"]
+      ],
+      [
+       "Family 3 (A,B,C) · 90",
+       ["1608", "6110.40", "675.36", "514.56", "5901.36", "675.36"]
+      ],
+      [
+       "Family 3 (A,B,C) · 105",
+       ["1788", "6794.40", "750.96", "572.16", "6561.96", "750.96"]
+      ],
+      [
+       "Family 3 (A,B,C) · 150",
+       ["2352", "8937.60", "987.84", "752.64", "8631.84", "987.84"]
+      ],
+      [
+       "Family 3 (A,B,C) · 225",
+       ["3312", "12585.60", "1391.04", "1059.84", "12155.04", "1391.04"]
+      ]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "الخلايا الفارغة في الجدول تُعرض «غير منشور»، ولا تُقدَّر من عندنا. الأرقام منقولة كما هي في التبويب، والعملة على كل عمود. وملاحظة على صف Individual · 75: رقم OMR في الورقة 256.44، ونسبة الورقة نفسها تعطي 265.44، فيبدو خطأ مطبعيًا في المستند. الرقم مطبوع كما هو، ويُتأكَّد منه قبل أن يُقال لعميل."
+    }
+   ]
+  },
+  {
+   "title": "GCC · التجديد · كل الأسواق",
+   "kick": "4 · الأسعار",
+   "when": "Price list · تبويب GCC Renew",
+   "source": {
+    "text": "المصدر: Price list · تبويب GCC Renew",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QBnd5ExVEvEl7ZPKiaDDMExQJyeZqMmz"
+   },
+   "blocks": [
+    {
+     "cols": ["USD", "AED", "OMR", "KWD", "QAR", "BHD"],
+     "corner": "النوع · الباقة",
+     "rows": [
+      [
+       "Individual · 75",
+       ["660", "2508", "277.2", "211.2", "2422.20", "277.2"]
+      ],
+      [
+       "Individual · 90",
+       ["720", "2736", "302.4", "230.4", "2642.40", "302.4"]
+      ],
+      [
+       "Individual · 105",
+       ["800", "3040", "336", "256", "2936", "336"]
+      ],
+      [
+       "Individual · 150",
+       ["1020", "3876", "428.4", "326.4", "3743.40", "428.4"]
+      ],
+      [
+       "Individual · 225",
+       ["1460", "5548", "613.2", "467.2", "5358.20", "613.2"]
+      ],
+      [
+       "Individual · 300",
+       ["1820", "6916", "764.4", "582.4", "6679.40", "764.4"]
+      ],
+      [
+       "Individual · 375",
+       ["2160", "8208", "907.2", "691.2", "7927.20", "907.2"]
+      ],
+      [
+       "Family 2 (A,B) · 75",
+       ["غير منشور", "غير منشور", "غير منشور", "غير منشور", "غير منشور", "غير منشور"]
+      ],
+      [
+       "Family 2 (A,B) · 90",
+       ["1220", "4636", "512.4", "390.4", "4477.40", "512.4"]
+      ],
+      [
+       "Family 2 (A,B) · 105",
+       ["1340", "5092", "562.8", "428.8", "4917.80", "562.8"]
+      ],
+      [
+       "Family 2 (A,B) · 150",
+       ["1750", "6650", "735", "560", "6422.50", "735"]
+      ],
+      [
+       "Family 2 (A,B) · 225",
+       ["2460", "9348", "1033.20", "787.2", "9028.20", "1033.20"]
+      ],
+      [
+       "Family 3 (A,B,C) · 75",
+       ["غير منشور", "غير منشور", "غير منشور", "غير منشور", "غير منشور", "غير منشور"]
+      ],
+      [
+       "Family 3 (A,B,C) · 90",
+       ["1644", "6247.20", "690.48", "526.08", "6033.48", "690.48"]
+      ],
+      [
+       "Family 3 (A,B,C) · 105",
+       ["1836", "6976.80", "771.12", "587.52", "6738.12", "771.12"]
+      ],
+      [
+       "Family 3 (A,B,C) · 150",
+       ["2430", "9234", "1020.60", "777.6", "8918.10", "1020.60"]
+      ],
+      [
+       "Family 3 (A,B,C) · 225",
+       ["3420", "12996", "1436.40", "1094.40", "12551.40", "1436.40"]
+      ]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "الخلايا الفارغة في الجدول تُعرض «غير منشور»، ولا تُقدَّر من عندنا."
+    }
+   ]
+  },
+  {
+   "title": "KSA · الترقية · ريال ودولار",
+   "kick": "4 · الأسعار",
+   "when": "Price list · تبويب KSA Upgrade",
+   "source": {
+    "text": "المصدر: Price list · تبويب KSA Upgrade",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QBnd5ExVEvEl7ZPKiaDDMExQJyeZqMmz"
+   },
+   "blocks": [
+    {
+     "cols": ["بعد الخصم (SAR)", "بعد الخصم (USD)", "سعر الحصة (USD)", "سعر الحصة (SAR)", "حصص مفتوحة"],
+     "corner": "النوع · الباقة",
+     "rows": [
+      [
+       "Individual · 75",
+       ["2175", "580", "7.7", "29", "25"]
+      ],
+      [
+       "Individual · 90",
+       ["2370", "632", "غير منشور", "غير منشور", "25"]
+      ],
+      [
+       "Individual · 105",
+       ["2625", "700", "غير منشور", "غير منشور", "38"]
+      ],
+      [
+       "Individual · 150",
+       ["3300", "880", "5.9", "22", "25"]
+      ],
+      [
+       "Individual · 225",
+       ["4800", "1280", "5.7", "21.3", "37"]
+      ],
+      [
+       "Individual · 300",
+       ["6225", "1660", "5.5", "20.8", "50"]
+      ],
+      [
+       "Individual · 375",
+       ["7800", "2080", "5.5", "20.8", "62"]
+      ],
+      [
+       "Family x2 · FP-150 (SKU75*2)",
+       ["4050", "1080", "7.2", "27", "62"]
+      ],
+      [
+       "Family x2 · FP-180 (SKU90*2)",
+       ["4440", "غير منشور", "غير منشور", "غير منشور", "62"]
+      ],
+      [
+       "Family x2 · FP-210 (SKU105*2)",
+       ["4905", "غير منشور", "غير منشور", "غير منشور", "62"]
+      ],
+      [
+       "Family x2 · FP-300 (SKU150*2)",
+       ["6225", "1660", "5.5", "20.8", "62"]
+      ],
+      [
+       "Family x2 · FP-450 (SKU225*2)",
+       ["8775", "2340", "5.2", "19.5", "62"]
+      ],
+      [
+       "Family x3 · FP-225 (SKU75*3)",
+       ["5445", "1452", "6.5", "24.2", "62"]
+      ],
+      [
+       "Family x3 · FP-270 (SKU90*3)",
+       ["6030", "غير منشور", "غير منشور", "غير منشور", "62"]
+      ],
+      [
+       "Family x3 · FP-315 (SKU105*3)",
+       ["6705", "غير منشور", "غير منشور", "غير منشور", "62"]
+      ],
+      [
+       "Family x3 · FP-450 (SKU150*3)",
+       ["8820", "2360", "5.2", "19.6", "62"]
+      ],
+      [
+       "Family x3 · FP-675 (SKU225*3)",
+       ["12420", "3312", "4.9", "18.4", "62"]
+      ]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "«غير منشور» تعني أن الخلية مُعلَّمة unknown في الملف. صفوف أسرة KSA تحمل سعرًا بعد الخصم فقط في تبويب التجديد."
+    }
+   ]
+  },
+  {
+   "title": "KSA · التجديد · سعر الصفقة للأسرة",
+   "kick": "4 · الأسعار",
+   "when": "Price list · تبويب KSA Renew",
+   "source": {
+    "text": "المصدر: Price list · تبويب KSA Renew",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QBnd5ExVEvEl7ZPKiaDDMExQJyeZqMmz"
+   },
+   "blocks": [
+    {
+     "cols": ["سعر الصفقة (SAR)", "بعد الخصم (USD)", "سعر الحصة (USD)", "سعر الحصة (SAR)", "حصص مفتوحة"],
+     "corner": "النوع · الباقة",
+     "rows": [
+      [
+       "Individual · 75",
+       ["2475", "660", "8.8", "33", "25"]
+      ],
+      [
+       "Individual · 90",
+       ["2700", "720", "غير منشور", "غير منشور", "25"]
+      ],
+      [
+       "Individual · 105",
+       ["3000", "800", "غير منشور", "غير منشور", "38"]
+      ],
+      [
+       "Individual · 150",
+       ["3825", "1020", "6.8", "25.5", "25"]
+      ],
+      [
+       "Individual · 225",
+       ["5475", "1460", "6.5", "24.3", "37"]
+      ],
+      [
+       "Individual · 300",
+       ["6825", "1820", "6.1", "22.8", "50"]
+      ],
+      [
+       "Individual · 375",
+       ["8100", "2160", "5.8", "21.6", "62"]
+      ],
+      [
+       "Family x2 · FP-150 (SKU75*2)",
+       ["4350", "1160", "7.7", "29", "62"]
+      ],
+      [
+       "Family x2 · FP-180 (SKU90*2)",
+       ["4575", "غير منشور", "غير منشور", "غير منشور", "62"]
+      ],
+      [
+       "Family x2 · FP-210 (SKU105*2)",
+       ["5025", "غير منشور", "غير منشور", "غير منشور", "62"]
+      ],
+      [
+       "Family x2 · FP-300 (SKU150*2)",
+       ["6562.50", "1750", "5.8", "21.9", "62"]
+      ],
+      [
+       "Family x2 · FP-450 (SKU225*2)",
+       ["9225", "2460", "5.5", "20.5", "62"]
+      ],
+      [
+       "Family x3 · FP-225 (SKU75*3)",
+       ["5895", "1572", "7", "26.2", "62"]
+      ],
+      [
+       "Family x3 · FP-270 (SKU90*3)",
+       ["6165", "غير منشور", "غير منشور", "غير منشور", "62"]
+      ],
+      [
+       "Family x3 · FP-315 (SKU105*3)",
+       ["6885", "غير منشور", "غير منشور", "غير منشور", "62"]
+      ],
+      [
+       "Family x3 · FP-450 (SKU150*3)",
+       ["9112.50", "2430", "5.4", "20.3", "62"]
+      ],
+      [
+       "Family x3 · FP-675 (SKU225*3)",
+       ["12825", "3420", "5.1", "19", "62"]
+      ]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "في تبويب التجديد، صفوف الأسرة تحمل سعر صفقة بالريال، وصفوف الفرد تحمل السعر بعد الخصم. وما هو unknown في الملف يُعرض «غير منشور»."
+    }
+   ]
+  },
+  {
+   "title": "معرّفات صفوف EC التجريبية",
+   "kick": "5 · المعرّفات",
+   "when": "EC Mock Class IDs · الجدول كما هو",
+   "source": {
+    "text": "المصدر: EC Mock Class IDs",
+    "url": "https://alidocs.dingtalk.com/i/nodes/MyQA2dXW7eRlDK7jt1DvjY1BJzlwrZgb"
+   },
+   "blocks": [
+    {
+     "cols": ["المستوى 0 و1", "المستوى 2 و3"],
+     "corner": "الشهر · الموضوع",
+     "rows": [
+      ["Jun · World Cup", "L0&1", "1892611"],
+      ["Jun · World Cup", "L2&3", "1893381"],
+      ["Jul · Wild Life", "L0&1", "1901671"],
+      ["Jul · Wild Life", "L2&3", "1902701"],
+      ["Aug · Back To School", "L0&1", "1902691"],
+      ["Aug · Back To School", "L2&3", "1903541"],
+      ["Sep · School Trip", "L0&1", "1901701"],
+      ["Sep · School Trip", "L2&3", "1903551"],
+      ["Oct · A Walk In The Garden", "L0&1", "1902711"],
+      ["Oct · From Plants To Food", "L2&3", "1901681"],
+      ["Nov · Food Fun with Toki", "L0&1", "1902721"],
+      ["Nov · Yummy Food Adventure", "L2&3", "1903561"],
+      ["Dec · Healthy Me", "L0&1", "1903571"],
+      ["Dec · Taking Care of My Self", "L2&3", "1901691"]
+     ],
+     "small": true,
+     "t": "matrix"
+    }
+   ]
+  },
+  {
+   "title": "المنهج: من Level S إلى Level 6، وكل مستوى بحصصه وعمره",
+   "kick": "6 · المنهج",
+   "when": "Material knowledge · تبويب Academic · Course Levels",
+   "source": {
+    "text": "المصدر: Material knowledge · تبويب Academic",
+    "url": "https://alidocs.dingtalk.com/i/nodes/14dA3GK8gjBKbMrDin3xLgXZJ9ekBD76"
+   },
+   "blocks": [
+    {
+     "cols": ["CEFR", "الحصص", "العمر"],
+     "corner": "المستوى",
+     "rows": [
+      ["Level S", "Pre-A1", "148", "3–5"],
+      ["Level 0", "Pre-A1", "144", "5–7"],
+      ["Level 1", "A1", "144", "6–8"],
+      ["Level 2", "A1", "144", "7–9"],
+      ["Level 3", "A1+", "144", "8–10"],
+      ["Level 4", "A2", "144", "9–11"],
+      ["Level 5", "A2", "144", "10–12"],
+      ["Level 6", "A2+", "144", "11–13"]
+     ],
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "نص الصفحة: «Ages 4–18 · Levels S → Level 6 · Pre-A1 → A2+ · 25-Min Sessions»."
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشفهي: أربعة تمارين في جزئين، والترتيب نفسه في كل مستوى",
+   "kick": "6 · المنهج",
+   "when": "Oral Test Practice Worksheets · Levels S–6 · تعليمات الأوراق بالإنجليزية كما هي",
+   "source": {
+    "text": "المصدر: Oral Test Practice Worksheets · Levels S–6",
+    "url": "https://alidocs.dingtalk.com/i/nodes/PwkYGxZV3ZaeKo1NT9R2ZyGOWAgozOKL"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "1",
+       "الجزء الأول · تمرين 1",
+       "قراءة قائمة كلمات بصوت عالٍ. التعليمة كما هي: «Please read the following words clearly.»"
+      ],
+      [
+       "2",
+       "الجزء الأول · تمرين 2",
+       "شرح معنى كلمة. التعليمة: «I will say a word, and please explain its meaning.» الممتحن يقول كلمة، والطالب يشرح معناها."
+      ],
+      [
+       "3",
+       "الجزء الثاني · تمرين 1",
+       "قراءة جمل بصوت عالٍ. التعليمة: «Read the following sentences clearly.»"
+      ],
+      [
+       "4",
+       "الجزء الثاني · تمرين 2",
+       "حوار يُقرأ معًا. التعليمة: «Let's read this dialogue together». كل سطر مطبوع بالإنجليزية وتحته ترجمته العربية: سطر الممتحن ثم سطر الطالب."
+      ]
+     ],
+     "t": "steps"
+    },
+    {
+     "t": "note",
+     "text": "تعليمة كل ورقة كما هي: «This worksheet contains exercises to help you prepare for your upcoming oral test. Practice answering the following questions clearly and completely.» والأوراق الثماني أوراق تدريب للطالب، ولا تحمل معايير تصحيح ولا درجات؛ فسؤال «كيف يُصحَّح الاختبار؟» لا جواب له في هذه الملفات."
+    }
+   ]
+  },
+  {
+   "title": "مستوى بمستوى: ما تحمله كل ورقة، وما طُبع فيها كما هو",
+   "kick": "6 · المنهج",
+   "when": "Oral Test Practice Worksheets · العدّ من الأوراق نفسها",
+   "source": {
+    "text": "المصدر: Oral Test Practice Worksheets · Levels S–6",
+    "url": "https://alidocs.dingtalk.com/i/nodes/PwkYGxZV3ZaeKo1NT9R2ZyGOWAgozOKL"
+   },
+   "blocks": [
+    {
+     "cols": ["الصفحات", "كلمات التمرين 1", "الجمل المطبوعة", "أسطر الحوار", "لقب الممتحن كما طُبع"],
+     "corner": "المستوى",
+     "rows": [
+      ["Level S", "3", "12", "12", "8", "مشرف الصف"],
+      ["Level 0", "3", "10", "11", "8", "مشرف الصف"],
+      ["Level 1", "3", "10", "3", "4", "المرشد الطالبي"],
+      ["Level 2", "3", "10", "4", "8", "مشرف الصف"],
+      ["Level 3", "3", "10", "1", "2", "المرشد الطالبي"],
+      ["Level 4", "3", "10", "2", "10", "مشرف الصف"],
+      ["Level 5", "4", "12", "4", "9", "مرشد الصف"],
+      ["Level 6", "3", "10", "1", "3", "مرشد الصف"]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "لقب الممتحن ليس لقبًا واحدًا في الأوراق الثماني: «مشرف الصف» في بعضها، و«المرشد الطالبي» في غيرها، و«مرشد الصف» في المستويين الأخيرين. ننقل ما طُبع، ولا نوحّده من عندنا."
+    },
+    {
+     "t": "section",
+     "title": "ما ستلاحظه في الأوراق، ولا نصلحه هنا"
+    },
+    {
+     "items": [
+      ["1", "كلمة مكرّرة في Level S", "«mouth» مطبوعة مرتين في قائمة التمرين الأول، الثانية والخامسة."],
+      [
+       "2",
+       "القائمة الثانية في ذيل الصفحة",
+       "في Level 0 وLevel 1 وLevel 2 تقول تعليمة التمرين الثاني «The words are listed as above»، والقائمة نفسها مطبوعة في ذيل الصفحة بعد أول سطر من الحوار."
+      ],
+      ["3", "سطر موسوم خطأ في Level 2", "سطر إنجليزي موسوم Student، وترجمته العربية موسومة بلقب الممتحن."],
+      [
+       "4",
+       "صيغة المفرد في Level 3",
+       "«Read the following sentence clearly» بصيغة المفرد وتحته جملة واحدة، و«adventure» مطبوعة مرتين."
+      ],
+      [
+       "5",
+       "التمرين ينتقل إلى صفحة تالية",
+       "في Level 4 تُغلق قائمة الكلمات الثانية صفحة 2، وتمرين الجمل يبدأ في صفحة 3."
+      ],
+      [
+       "6",
+       "صيغة المفرد مرة أخرى في Level 5",
+       "«Read the following sentence clearly» بصيغة المفرد وتحته أربع جمل."
+      ],
+      [
+       "7",
+       "لا قائمة جمل في Level 6",
+       "جملة واحدة، وهي تعليمة الحوار نفسه: «I will assign the roles, and let's read this dialogue together to simulate a real-life conversation.» و«role» مطبوعة مرتين."
+      ]
+     ],
+     "t": "steps",
+     "wrap": true
+    }
+   ]
+  },
+  {
+   "title": "أربع دورات موسّعة، وكلها داخل المنصة",
+   "kick": "6 · المنهج",
+   "when": "Material knowledge · Extended Courses",
+   "source": {
+    "text": "المصدر: Material knowledge · تبويب Academic · Extended Courses",
+    "url": "https://alidocs.dingtalk.com/i/nodes/14dA3GK8gjBKbMrDin3xLgXZJ9ekBD76"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "New Concept English (NCE)",
+       "٧٢ وحدة · ١٤٤ درسًا · ٤ كتب · كل وحدة = درسان بتصنيف واضح: الدرس الأول مفردات + استماع، والدرس الثاني قواعد + نص + محادثة.",
+       "Material knowledge"
+      ],
+      [
+       "Grammar Course · Phonics Course · 36 Tips",
+       "الدورات الثلاث الأخرى: قواعد، وصوتيات، و36 نصيحة. الصفحة تعرضها كدورات موسّعة بلا تفاصيل إضافية في النص المستخرج.",
+       "Material knowledge"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "note",
+     "text": "نص الموقع: «All courses are inside the 51Talk platform — no external studying required». وعلى الصفحة نفسها بالعربية: «جميع الدورات داخل منصة 51Talk — لا دراسة خارجية مطلوبة»."
+    }
+   ]
+  },
+  {
+   "title": "المهمة والقيم الأربع، بكلمات المنصة",
+   "kick": "6 · المنهج",
+   "when": "Material knowledge · تبويب Home",
+   "source": {
+    "text": "المصدر: Material knowledge · تبويب Home",
+    "url": "https://alidocs.dingtalk.com/i/nodes/14dA3GK8gjBKbMrDin3xLgXZJ9ekBD76"
+   },
+   "blocks": [
+    {
+     "t": "note",
+     "text": "نص الصفحة: «Our mission: To make high-quality English education accessible, effective, and inspiring for every child — from their very first word to their first confident conversation.»"
+    },
+    {
+     "items": [
+      [
+       "Customer Focus",
+       "نضع طلابنا وعائلاتهم أولًا. كل درس مصمم ليساعد العميل على تحقيق هدفه في الإنجليزية بثقة ومتعة.",
+       "Material knowledge"
+      ],
+      [
+       "Passion",
+       "نؤمن بعيش حياة جيدة والعمل بحماس. حبنا لتعليم الإنجليزية يظهر في كل درس نقدمه.",
+       "Material knowledge"
+      ],
+      [
+       "Game Changer",
+       "نختار الموقف الذي يبدأ التغيير ويرحب به. الابتكار في قلب كل ما نفعله، كل يوم وكل درس.",
+       "Material knowledge"
+      ],
+      [
+       "Camaraderie",
+       "نمّارس الثقة المتبادلة والصداقة مع طلابنا وزملائنا ومجتمعنا. معًا نصبح أقوى كل يوم.",
+       "Material knowledge"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "منهج CEJ كما يعرضه دليل ولي الأمر",
+   "kick": "6 · المنهج",
+   "when": "CM Parents Handbook · صفحات 19 و20 و25",
+   "source": {
+    "text": "المصدر: CM Parents Handbook · صفحات 19 و20 و25 · ومعها CEJ Curriculum FAQs",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "ما هو",
+       "برنامج شامل لتعليم اللغة الإنجليزية مصمم خصيصًا للمتعلمين الصغار، يعتمد على طريقة تدريس غامرة بالكامل يقدمها معلمون أجانب ذوو خبرة.",
+       "CM Parents Handbook"
+      ],
+      [
+       "الفلسفة التعليمية",
+       "فلسفة «التعليم المتمحور حول المتعلم»، مع الأخذ في الاعتبار المراحل العمرية والقدرات المعرفية للأطفال، وتركيز على احتياجات كل متعلم بشكل فردي.",
+       "CM Parents Handbook"
+      ],
+      [
+       "النتيجة المتوقعة",
+       "يصبح الطفل قادرًا على استخدام الإنجليزية بفعالية في جميع جوانب حياته الدراسية واليومية، مع تعزيز التفكير النقدي والقدرة على التعلم المستمر.",
+       "CM Parents Handbook"
+      ],
+      [
+       "كامبريدج",
+       "البرنامج يدعم من يهدف لاختبارات كامبريدج: تدريب على المهارات الأساسية، وتصحيح فردي مباشر للنطق، وممارسة تحدث تحاكي الامتحان، ومنهج تدريجي، واختبارات محاكاة ومتابعة مستمرة.",
+       "CM Parents Handbook"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "cols": ["عدد الدروس"],
+     "corner": "المستوى",
+     "rows": [
+      ["Level S", "148"],
+      ["Level 0", "144"],
+      ["Level 1", "144"],
+      ["Level 2", "144"],
+      ["Level 3", "144"],
+      ["Level 4", "144"],
+      ["Level 5", "144"],
+      ["Level 6", "144"],
+      ["Level 7", "48"],
+      ["Level 8", "48"],
+      ["Level 9", "48"]
+     ],
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "المصدران يتفقان على Level S إلى Level 6 بعدد 144 درسًا لكل مستوى و148 لـ Level S، ودليل ولي الأمر يضيف Level 7 و8 و9 بـ48 درسًا."
+    }
+   ]
+  },
+  {
+   "title": "التعلّم الحلزوني، بمثال «الطعام» كما في الدليل",
+   "kick": "6 · المنهج",
+   "when": "CM Parents Handbook · صفحة 26",
+   "source": {
+    "text": "المصدر: CM Parents Handbook · صفحة 26",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "t": "note",
+     "text": "نص الصفحة: «فلا يتم تدريس نقطة المعرفة أو المهارة نفسها بالكامل في درس أو وحدة واحدة، بل يتم توزيع المحتوى المرتبط بها على وحدات أو مستويات مختلفة… ويُنظَّم المحتوى ضمن وحدات أو مستويات مختلفة بحسب درجة الصعوبة»."
+    },
+    {
+     "items": [
+      ["0", "Level 0", "التعرف على الأطعمة الشائعة من خلال القوافي الإنجليزية"],
+      ["1", "Level 1", "مفردات طعام أكثر، والتعبير عن تفضيلات بسيطة في المحادثة"],
+      ["2", "Level 2", "كلمات إضافية مثل أدوات المطبخ وأواني المائدة"],
+      ["3", "Level 3", "مناقشة السعرات الحرارية والمكونات الغذائية بطريقة بسيطة"],
+      ["4", "Level 4", "تطبيق في الحياة اليومية: طلب الطعام، والقيمة الغذائية"],
+      ["5", "Level 5", "ثقافة الطعام في بلدان مختلفة"],
+      ["6", "Level 6", "مناقشات حول العادات الغذائية وإبداء الرأي الشخصي"]
+     ],
+     "t": "steps",
+     "wrap": true
+    }
+   ]
+  },
+  {
+   "title": "مسار مكالمة الأبجريد، سبع خطوات بأسماء الدليل",
+   "kick": "7 · المكالمة",
+   "when": "EA Guide · أسماء الخطوات بالإنجليزية كما هي",
+   "source": {
+    "text": "المصدر: EA Guide book · Upgrade Script",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "items": [
+      ["1", "Ice Breaking", "كسر الجليد"],
+      [
+       "2",
+       "Build Trust + Collect Feedback + Provide Feedback",
+       "بناء الثقة، وجمع الملاحظات، وإعطاء الملاحظات"
+      ],
+      ["3", "Sharing Good News", "مشاركة الأخبار السارة"],
+      ["4", "Set Study Plan + Explain Levels", "وضع الخطة وشرح المستويات"],
+      ["5", "Emphasize Elite Upgrade Package", "عرض باقة الترقية"],
+      ["6", "Objection Handling", "معالجة التردد"],
+      ["7", "Closing", "إغلاق الصفقة"]
+     ],
+     "t": "steps",
+     "wrap": true
+    },
+    {
+     "t": "note",
+     "text": "النص العربي في هذا المستند به خطأ ترميز في لام-ألف (كلمات مثل «خلال» تُطبع «خالل»)، فلا يُقتبس حرفيًا هنا. المقتبس أسماء الخطوات الإنجليزية، والشرح العربي ترجمة أمينة."
+    }
+   ]
+  },
+  {
+   "title": "عشر شكاوى وجواب الشركة · 1 من 2",
+   "kick": "8 · شكاوى العملاء",
+   "when": "Customer Concerns and Solutions · الجدول كما هو",
+   "source": {
+    "text": "المصدر: Customer Concerns and Solutions",
+    "url": "https://alidocs.dingtalk.com/i/nodes/P0MALyR8kl4DxXd2TYXjG5DNW3bzYmDO"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "جدولة الحصص أو الإلغاء",
+       "اشرح سياسة الإلغاء، ووجّه العميل لتأكيد الحصة أو إعادة حجزها، وشارك فيديو الشرح عند الحاجة.",
+       "Customer Concerns"
+      ],
+      [
+       "تغيير المدرس أو توفره",
+       "وضّح أن المدرس الثابت يضمن ثبات موعد الحصة لا المدرس نفسه في كل حصة، وطمئن العميل أن كل المدرسين مؤهلون ويسيرون على المنهج نفسه.",
+       "Customer Concerns"
+      ],
+      [
+       "لا تحسّن في مستوى الطالب",
+       "استخدم Magic Mirror واشرح مراحل منحنى التعلم، واقترح مراجعة وتحضيرًا منتظمين، واعرض نصائح استراتيجية، وقِس المستوى باختبار شفهي.",
+       "Customer Concerns"
+      ],
+      [
+       "تكرار المعلومات في الحصص",
+       "وضّح أن التكرار يقوّي الفهم ويدعم الإتقان، وراجع إسناد الدرس، واشرح نموذج التعلّم الحلزوني.",
+       "Customer Concerns"
+      ],
+      [
+       "المستوى سهل جدًا أو عالٍ جدًا",
+       "تحقّق من أحدث اختبار تحديد مستوى ومن ملاحظات المدرس، واعرض اختبارًا شفهيًا أو اختبار قواعد جديدًا لإعادة المعايرة.",
+       "Customer Concerns"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "عشر شكاوى وجواب الشركة · 2 من 2",
+   "kick": "8 · شكاوى العملاء",
+   "when": "Customer Concerns and Solutions · الجدول كما هو",
+   "source": {
+    "text": "المصدر: Customer Concerns and Solutions",
+    "url": "https://alidocs.dingtalk.com/i/nodes/P0MALyR8kl4DxXd2TYXjG5DNW3bzYmDO"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "مدة الحصة ليست كما وُعد",
+       "وضّح أن كل الحصص بالمدة نفسها، وأنها تتبع النموذج نفسه: 25 دقيقة في الحصة.",
+       "Customer Concerns"
+      ],
+      [
+       "العميل لا يريد أن يعرف المُحال أنه هو من أحال",
+       "احترم طلب العميل تمامًا، ونفّذ الإحالة داخليًا دون إفصاح.",
+       "Customer Concerns"
+      ],
+      [
+       "استفسار عن الإحالة أو المكافأة",
+       "اشرح عملية الإحالة، بما فيها خطوات التسجيل والمتابعة عبر App → Referral Page.",
+       "Customer Concerns"
+      ],
+      [
+       "الكاميرا أو الميكروفون لا يعمل",
+       "اتبع عملية حل الأعطال: Check Device ثم Start Checking، وصعّد إلى الدعم التقني إن لم يُحل.",
+       "Customer Concerns"
+      ],
+      [
+       "التباس في الدفع أو الترقية",
+       "راجع Order Information ووضّح شكل الترقية، ونسّق مع SS للمتابعة إن كانت الترقية ممكنة.",
+       "Customer Concerns"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "طرق الدفع المعتمدة، كما سمّاها هو",
+   "kick": "9 · طرق الدفع",
+   "when": "كلامه هو، لا من مستندات القاعدة",
+   "source": {
+    "text": "المصدر: محمود (خبير العمليات) - مش من مستندات النولدج بيز.",
+    "url": ""
+   },
+   "blocks": [
+    {
+     "t": "note",
+     "text": "المصدر: محمود (خبير العمليات) - مش من مستندات النولدج بيز."
+    },
+    {
+     "items": [
+      [
+       "طرق الدفع المعتمدة",
+       "كاش · كريديت كارد · تقسيط 51Talk · تابي · تمارا. وتقسيط 51Talk: متوفر في الأبليكيشن ومتاح في كل الدول، وأي حد يقدر يقسّط عن طريق المنصة. ومدة التقسيط مش ثابتة وبتتحدد حسب الحد الائتماني بتاع العميل.",
+       "محمود (خبير العمليات)"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "note",
+     "text": "لا تُضاف رسوم ولا حدود ولا أسواق لكل طريقة: لم يقلها، ولا شيء منها في المستندات. وطريقة أخرى قيد التوضيح معه، تُضاف عند تأكيدها."
+    }
+   ]
+  },
+  {
+   "title": "أسئلة أولياء الأمور عن المنهج · 1 من 2",
+   "kick": "9 · المنهج · أسئلة أولياء الأمور",
+   "when": "CEJ Curriculum FAQs · الأسئلة كما هي",
+   "source": {
+    "text": "المصدر: CEJ Curriculum FAQs · ومعها CM Parents Handbook وMaterial knowledge",
+    "url": "https://alidocs.dingtalk.com/i/nodes/X6GRezwJlAvgOpGkSgYNM4n68dqbropQ"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "لأي عمر هذا البرنامج؟",
+       "من 3 إلى 15 سنة. والمنهج مبني ليطابق كل مرحلة نمو وقدرة تعلّم.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "ما المهارات التي سيتعلمها طفلي؟",
+       "أربع مهارات أساسية: الاستماع، والتحدث، والقراءة، والكتابة. ومعها الثقة، وعادات التواصل، ومهارات التعلّم المستقل.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "أي نظام تعلّم تستخدمه 51Talk؟",
+       "نظام Spiral Rise Learning: الموضوعات تتكرر لتثبيت المعرفة، والصعوبة تزيد تدريجيًا، والمهارات تقوى خطوة بخطوة، بما يضمن أساسًا صلبًا وتقدمًا حقيقيًا.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "أي معايير يتبعها البرنامج؟",
+       "يتبع المنهج معايير CEFR الدولية في الإنجليزية، وهي الإطار نفسه الذي تستخدمه المدارس والاختبارات العالمية.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "كيف يضمن البرنامج التقدم؟",
+       "دورة Preview ثم Class ثم Review، واختبارات الوحدة والمستوى، ولقطات التقدم في Magic Mirror، وملاحظات المدرس بعد كل درس.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "وماذا لو رأى ولي الأمر أن الدروس تتكرر؟",
+       "التكرار جزء من استراتيجية التعلّم لا خلل في النظام: يقوّي الذاكرة ويضمن الإتقان، خاصة للمتعلمين الصغار.",
+       "CEJ Curriculum FAQs"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "أسئلة أولياء الأمور عن المنهج · 2 من 2",
+   "kick": "9 · المنهج · أسئلة أولياء الأمور",
+   "when": "CEJ Curriculum FAQs · الأسئلة كما هي",
+   "source": {
+    "text": "المصدر: CEJ Curriculum FAQs · ومعها CM Parents Handbook وMaterial knowledge",
+    "url": "https://alidocs.dingtalk.com/i/nodes/X6GRezwJlAvgOpGkSgYNM4n68dqbropQ"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "كيف يشرح المدرسون التقدم؟",
+       "ملاحظات الحصة، وتقارير التقدم، وتوجيه المستوى، ومتابعة الخدمة. وولي الأمر يرى سجل الدروس والملاحظات داخل التطبيق.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "ما الذي يجعل المدرسين مؤهلين؟",
+       "المدرسون الأجانب مدرَّبون مهنيًا على المتعلمين الصغار، وحاصلون على TESOL، ومُدقَّق خلفيتهم، ويتبعون طريقة تدريس منظمة مصممة للأطفال.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "هل يحتاج ولي الأمر لدعم التعلّم في البيت؟",
+       "نعم: تحضير قبل الحصة من 2 إلى 5 دقائق، ومراجعة بعدها، وتشجيع الثقة والممارسة.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "كيف أدعم ولي أمر قلق من بطء التقدم؟",
+       "طمئنه بشرح منحنى التعلّم، وطريقة Spiral Rise، ومراجعة عادات التحضير والمراجعة، وعرض ورقة خدمة أو ملخص Magic Mirror، واقتراح نصائح تدريب.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "هل يمكن للطفل أن يتقدم في المستويات أسرع؟",
+       "الانتقال بين المستويات يعتمد على الإتقان لا على الوقت وحده، ونتأكد أن الطفل جاهز تمامًا قبل أن يتقدم.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "وماذا لو كانت الحصة سهلة جدًا أو صعبة جدًا؟",
+       "نستطيع ترتيب تقييم شفهي، أو تقييم قواعد، أو مراجعة مستوى مع الفريق الأكاديمي. الهدف التصنيف الصحيح لا الاستعجال في المستويات.",
+       "CEJ Curriculum FAQs"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "مكافآت الترشيح كما طُبعت في دليل ولي الأمر",
+   "kick": "10 · الترشيح",
+   "when": "CM Parents Handbook · صفحة 29",
+   "source": {
+    "text": "المصدر: CM Parents Handbook · صفحة 29",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "الحصص المجانية",
+       "مقابل كل صديق يشترك عن طريقك، تحصل فورًا على 20 حصة إضافية مجانية [أو كاش باك].",
+       "CM Parents Handbook"
+      ],
+      [
+       "الهدايا الشهرية",
+       "2 اشتراك: قسيمة شرائية من جرير بقيمة 200 ريال · 3 اشتراكات: قسيمة شرائية من جرير بقيمة 400 ريال · 4 اشتراكات: جهاز PlayStation 5 · 5 اشتراكات: جهاز iPhone 16 الجديد [لأول 5 مبادرين].",
+       "CM Parents Handbook"
+      ],
+      ["خصم الصديق", "وصديقك اللي يشترك عن طريقك يحصل على خصم يصل حتى 45%.", "CM Parents Handbook"],
+      [
+       "من أين تأتي بالرابط",
+       "من التطبيق: «حسابي» [My Account] ثم «كود الترشيح» [Referral Code] وانسخ الرابط. أو من المستشار التعليمي أو مشرف الصف الخاص بطفلك.",
+       "CM Parents Handbook"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "note",
+     "text": "تنويه الصفحة: قد تختلف الجوائز من شهر لآخر. وقائمة الهدايا كما طُبعت تبدأ من «2 اشتراك» ولا صفّ فيها لاشتراك واحد، فلم يُضَف صفّ من عندنا."
+    }
+   ]
+  },
+  {
+   "title": "أسئلة منهج الكبار · 1 من 2",
+   "kick": "9 · المنهج · أسئلة الكبار",
+   "when": "CE Curriculum FAQs · الأسئلة كما هي",
+   "source": {
+    "text": "المصدر: CE Curriculum FAQs",
+    "url": "https://alidocs.dingtalk.com/i/nodes/GZLxjv9VGqKl0mPvH62eMbYr86EDybno"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "ما محور منهج الكبار؟",
+       "يبني مهارات إنجليزية عملية للحياة اليومية والعمل والسفر والتواصل العالمي، وفق معايير CEFR.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "لمن هذا البرنامج؟",
+       "للمراهقين والكبار الذين يريدون تحسين مهارات التواصل، والثقة في التحدث، والإنجليزية المهنية، وأداء التحدث في الآيلتس. ويصلح من المبتدئ إلى المتقدم.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "ما المهارات التي يطورها؟",
+       "التحدث والطلاقة، والاستماع، وبناء المفردات (chunks)، والقواعد والتعبيرات المفيدة، والاستخدام الواقعي وثقة التواصل.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "أي طريقة تعلّم تستخدم 51Talk للكبار؟",
+       "نظام Spiral Learning: الموضوعات تتكرر باستراتيجية، والصعوبة تزيد تدريجيًا، ويتقوى الحفظ وثقة التحدث. الهدف الإتقان بالممارسة المستمرة.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "ما أنواع دورات الكبار؟",
+       "المنهج الأساسي يشمل Classic English (البرنامج الرئيسي)، وBusiness English (مهارات العمل)، وIELTS Speaking، وFree Talk (طلاقة وراحة).",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "كيف يُقاس التقدم؟",
+       "بأداء الحصة، وملاحظات الصف، وممارسة التحدث والمشاركة، والانتظام في التعلّم، واختبارات المستوى. وطلاب الكبار لا يستخدمون اختبارات الوحدة كمسار الصغار؛ التقدم يُقاس بتحسن التواصل والثقة.",
+       "CE Curriculum FAQs"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "أسئلة منهج الكبار · 2 من 2",
+   "kick": "9 · المنهج · أسئلة الكبار",
+   "when": "CE Curriculum FAQs · الأسئلة كما هي",
+   "source": {
+    "text": "المصدر: CE Curriculum FAQs",
+    "url": "https://alidocs.dingtalk.com/i/nodes/GZLxjv9VGqKl0mPvH62eMbYr86EDybno"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "لماذا تتكرر بعض الموضوعات؟",
+       "التكرار مقصود: تعلّم أعمق، وبناء ثقة، وحفظ أفضل، وتحسن حقيقي في مهارات التحدث.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "هل يمكن للكبار تسريع الترقية؟",
+       "نعم، إذا أظهروا إتقانًا وأداءً منتظمًا. والانتقال يعتمد على الطلاقة والدقة والمشاركة وإتمام الدراسة واستقرار التعلّم.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "وماذا لو وجد الطالب الدروس سهلة أو صعبة؟",
+       "نرتب تقييم تحدث، وتوجيهًا للمنهج، ومراجعة تصنيف عبر فرق الدعم. الهدف المستوى الصحيح للتقدم والراحة.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "ما هو Free Talk ومتى يُستخدم؟",
+       "Free Talk تدريب على مواضيع مفتوحة للتحدث الواقعي، وهو مناسب لمن في Level 6 وما فوق، ولمن لديه أساس ويريد الطلاقة والثقة.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "هل يتبع المدرسون طريقة تدريس موحدة؟",
+       "نعم: المدرسون حاصلون على TESOL، ومدرَّبون مهنيًا، ويسيرون على إطار الدرس وأهداف التحدث، وكل الدروس تتبع طريقة منظمة لتعظيم ممارسة التحدث.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "ماذا يفعل الطالب خارج الحصة ليتقدم أسرع؟",
+       "ممارسة التحدث يوميًا، ومراجعة المفردات والتعبيرات، ومشاهدة محتوى إنجليزي، واستخدام الإنجليزية في مواقف حقيقية. الانتظام والتكرار يعنيان تقدمًا أسرع.",
+       "CE Curriculum FAQs"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "المراحل الخمس لاكتساب اللغة الثانية، ومدتها",
+   "kick": "6 · المنهج",
+   "when": "CM Parents Handbook · صفحة 17",
+   "source": {
+    "text": "المصدر: CM Parents Handbook · صفحة 17",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "t": "note",
+     "text": "نص الصفحة: «تعلم اللغة لا يحدث بين ليلة وضحاها، بل يمر بخمس مراحل، يبدأ بمرحلة ما قبل الإنتاج والتي تعرف بفترة الصمت، وينتهي بمرحلة الطلاقة الكاملة. ويمكن أن تنخفض المدة الزمنية التي تستغرقها كل مرحلة بشكل ملحوظ مع الممارسة المنتظمة للغة الثانية»."
+    },
+    {
+     "items": [
+      [
+       "1",
+       "ما قبل الإنتاج (فترة الصمت) · 0–6 أشهر",
+       "المفردات الاستقبالية تصل إلى 500 كلمة، يستمعون بانتباه، ويكررون ما يسمعون دون فهم كامل، ويستجيبون جسديًا للإيماءات (TPR)."
+      ],
+      [
+       "2",
+       "الإنتاج المبكر · 6–12 شهرًا",
+       "المفردات تصل إلى 1000 كلمة، عبارات من كلمة أو كلمتين بعضها محفوظ، ويشاركون بالصور والدعم البصري."
+      ],
+      [
+       "3",
+       "ظهور اللغة · 1–3 سنوات",
+       "المفردات تتوسع إلى نحو 3000 كلمة، جمل وأسئلة بسيطة ومحادثات قصيرة، وقصص سهلة بالصور، والأخطاء شائعة ولا تعيق الفهم."
+      ],
+      [
+       "4",
+       "الطلاقة المتوسطة · 3–5 سنوات",
+       "المفردات تصل إلى نحو 6000 كلمة، جمل أكثر تعقيدًا في الكلام والكتابة، وفهم الأفكار والتفاصيل، والتفكير باللغة والتعبير عن الرأي."
+      ],
+      [
+       "5",
+       "الطلاقة المتقدمة · 5–7 سنوات",
+       "يشبهون الناطقين الأصليين، ويتواصلون بطلاقة في السياقات الاجتماعية والأكاديمية، والأخطاء قليلة."
+      ]
+     ],
+     "t": "steps",
+     "wrap": true
+    }
+   ]
+  },
+  {
+   "title": "مراحل الصفوف الدراسية وسلسلة كامبريدج",
+   "kick": "6 · المنهج",
+   "when": "CM Parents Handbook · صفحة 20",
+   "source": {
+    "text": "المصدر: CM Parents Handbook · صفحة 20",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "المراحل كما يسميها الدليل",
+       "رياض الأطفال · الصفوف الابتدائية · الصفوف المتوسطة، في جدول وزارة التعليم بالمملكة العربية السعودية.",
+       "CM Parents Handbook"
+      ],
+      [
+       "سلسلة كامبريدج لصغار المتعلمين",
+       "Pre A1 Starters · A1 Movers · A2 Flyers / A2 KET for Schools · B1 Preliminary for Schools PET، ومعها Cambridge 1 و2 و3.",
+       "CM Parents Handbook"
+      ],
+      [
+       "المهارات المقاسة",
+       "استماع وتحدث وقراءة وكتابة، ولكل مرحلة وصف لما يقيسه: الحروف والأصوات، وتقديم النفس، وقراءة الحروف الـ26، وتهجئة الكلمات.",
+       "CM Parents Handbook"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "note",
+     "text": "الصفحة تعرض أيضًا درجات TOEFL Junior لكل مرحلة وسلسلة كامبريدج المقابلة، وهي منقولة كما تُطبع في الصفحة التالية."
+    }
+   ]
+  },
+  {
+   "title": "درجات TOEFL Junior لكل مرحلة، وسلسلة كامبريدج، كما تُطبع",
+   "kick": "6 · المنهج",
+   "when": "CM Parents Handbook · صفحة 20 · منقولة كما هي",
+   "source": {
+    "text": "المصدر: CM Parents Handbook · صفحة 20",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "cols": ["الاستماع", "القراءة", "اللغة والمفردات", "المحادثة"],
+     "corner": "المستويات",
+     "rows": [
+      ["Level 1–3", "أقل من 225", "أقل من 210", "أقل من 210", "1 - 7"],
+      ["Level 4–6", "245-225", "210 - 240", "245-210", "8 - 10"],
+      ["Level 7–9", "285-250", "275-245", "275-250", "11 - 13"],
+      ["Level S · Level 0", "—", "—", "—", "—"]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "كل نطاق مطبوع مرة واحدة ويغطي ثلاثة مستويات. ورياض الأطفال (Level S وLevel 0) لا نطاق لها في الصفحة: الخانة فارغة، ولا نقدّر لها شيئًا. والأرقام منقولة بترتيب الصفحة نفسه: بعضها من الأعلى إلى الأدنى مثل «245-225»، وبعضها من الأدنى إلى الأعلى مثل «210 - 240»، ولا تُصحَّح من عندنا."
+    },
+    {
+     "cols": ["سلسلة كامبريدج"],
+     "corner": "المستويات",
+     "rows": [
+      ["Level S", "— · الخانة فارغة"],
+      ["Level 0", "Pre A1 Starters · كامبريدج 1"],
+      ["Level 1–3", "Pre A1 Starters إلى A1 Movers · كامبريدج 1 و2"],
+      ["Level 4–6", "A2 Flyers · A2 KET for Schools · كامبريدج KET 3"],
+      ["Level 7–9", "B1 Preliminary for Schools · PET"]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "المستويات كما تجمعها الصفحة: رياض الأطفال Level S وLevel 0 · الصفوف الابتدائية Level 1 إلى Level 6، ولها نطاقان · الصفوف المتوسطة Level 7 إلى Level 9، ولها نطاق واحد. وتجميع كامبريدج أقل يقينًا من أرقام TOEFL: ننقله كما تعرضه الصفحة، ولا نقرأه كحكم قاطع."
+    }
+   ]
+  },
+  {
+   "title": "إزاي نتمرن في البيت: النطق والطلاقة",
+   "kick": "6 · المنهج",
+   "when": "Learning Suggestions · صفحتا 1 و2 · ملخّص أمين، بلا اقتباس",
+   "source": {
+    "text": "المصدر: Learning Suggestions (اقتراحات التحسين) · صفحتا 1 و2",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QPGYqjpJYr7qjAzGiBPg7Ky48akx1Z5N"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "النطق: الاستماع أولًا",
+       "استمع بعناية لكلمة أو جملة، ثم قلّد النطق والتنغيم والإيقاع. الاستماع الدقيق هو أساس التحدث الدقيق.",
+       "Learning Suggestions · صفحة 1"
+      ],
+      [
+       "التقليد والتسجيل الذاتي",
+       "اقرأ بصوت عالٍ وسجّل نفسك، وقارن تسجيلك بالصوت الأصلي، وحدّد الفرق، وتدرّب مرة بعد مرة.",
+       "Learning Suggestions · صفحة 1"
+      ],
+      [
+       "خمس دقائق كل يوم",
+       "نص قصير أو كتاب مصور أو كلمات أغنية يُقرأ بصوت عالٍ خمس دقائق يوميًا، مع التركيز على الوضوح والنطق والتنغيم والطلاقة.",
+       "Learning Suggestions · صفحة 1"
+      ],
+      [
+       "لعب الأدوار والذكاء الاصطناعي",
+       "محادثة إنجليزية مع الأسرة أو الأصدقاء أو مع مرشد الصف، وأدوات صوتية مثل وضع الصوت في ChatGPT وأحاديث 51Talk القائمة على السيناريوهات.",
+       "Learning Suggestions · صفحة 1"
+      ],
+      [
+       "فكر بالإنجليزية، ولا تخف من الخطأ",
+       "حوّل حديثك الداخلي إلى الإنجليزية وصفًا لما تراه؛ وفي المراحل المبكرة الأولوية للتعبير عن الفكرة لا لدقة القواعد.",
+       "Learning Suggestions · صفحة 1"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "section",
+     "title": "الطلاقة: أربع عادات"
+    },
+    {
+     "items": [
+      [
+       "1",
+       "مدخلات 30–60 دقيقة يوميًا",
+       "استمع أولًا، ثم كرّر بصوت عالٍ حتى تتقن، ثم قلّد وأعد السرد، ثم قل الجملة بنفسك."
+      ],
+      [
+       "2",
+       "اجمع أنماط الجمل",
+       "المتلازمات والعبارات الشائعة تُجمع مبكرًا؛ والاحتفاظ بالمفردات يأتي من التكرار والاستخدام في الحياة."
+      ],
+      ["3", "حصص عالية التردد", "الحصة مع مدرس أجنبي أسرع طريق للطلاقة؛ الطلاقة تأتي من التحدث الكثير."],
+      ["4", "القراءة اليومية بصوت عالٍ", "نفس العادة: خمس دقائق كل يوم، بتركيز على الوضوح والتنغيم."]
+     ],
+     "t": "steps",
+     "wrap": true
+    },
+    {
+     "t": "note",
+     "text": "الوثيقة بلا طبقة نص صالحة، فقُرئت من صور الصفحات: المعنى أمين، والصياغة صياغتنا. ولا تُقتبس منها جملة لولي أمر قبل التحقق من الصفحة نفسها."
+    }
+   ]
+  },
+  {
+   "title": "إزاي نتمرن في البيت: إتقان المفردات",
+   "kick": "6 · المنهج",
+   "when": "Learning Suggestions · صفحات 2 و3 · ملخّص أمين، بلا اقتباس",
+   "source": {
+    "text": "المصدر: Learning Suggestions (اقتراحات التحسين) · صفحات 2 و3",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QPGYqjpJYr7qjAzGiBPg7Ky48akx1Z5N"
+   },
+   "blocks": [
+    {
+     "t": "section",
+     "title": "أربع علامات أن الكلمة صارت ملكه"
+    },
+    {
+     "items": [
+      ["1", "ينطقها ويتهجّاها", "قراءة سلسة، ثم تغطية الكلمة وكتابتها من الذاكرة للتحقق من الإملاء."],
+      ["2", "يعرف معناها", "يذكر المعنى عند رؤيتها."],
+      ["3", "يستخدمها في جملة", "جملة واحدة على الأقل بها."],
+      ["4", "يستخدمها في حياته", "استخدام طبيعي في حديث أو كتابة، وفهم فوري بلا ترجمة."]
+     ],
+     "t": "steps",
+     "wrap": true
+    },
+    {
+     "t": "section",
+     "title": "دورة المراجعة: منحنى النسيان لإنجهاوس"
+    },
+    {
+     "items": [
+      ["1", "اليوم الأول", "عشر كلمات جديدة."],
+      ["2", "اليوم الثاني", "مراجعة العشر، ومعها خمس جديدة."],
+      ["3", "اليوم السابع", "مراجعة كل الكلمات مرة أخرى."],
+      ["4", "اليوم الثلاثون", "نظرة على الكلمات للتأكد أنها ما زالت حاضرة."]
+     ],
+     "t": "steps",
+     "wrap": true
+    },
+    {
+     "items": [
+      [
+       "التعلّم في سياق",
+       "لا تُحفظ الكلمة وحدها بل في جملة أو محادثة؛ ولكل كلمة جملتان إلى ثلاث، أو قصة قصيرة بخمس كلمات جديدة.",
+       "Learning Suggestions · صفحة 3"
+      ],
+      [
+       "التصنيف والخرائط الذهنية",
+       "تُصنّف الكلمات بالموضوع: طعام، سفر، عمل، رياضة، طقس. والخرائط الذهنية تربطها في الذاكرة.",
+       "Learning Suggestions · صفحة 3"
+      ],
+      [
+       "الصورة والصوت معًا",
+       "ادمج الصورة والفيديو والصوت مع الكلمة: ترى الشكل وتسمع النطق وتتخيل المعنى في وقت واحد.",
+       "Learning Suggestions · صفحة 3"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "note",
+     "text": "وفي الوثيقة أيضًا الانغماس: أن تصبح الكلمات جزءًا من الحياة اليومية بالرسوم والأغاني والكتب، ومراجعة سريعة خمس إلى عشر دقائق يوميًا للكلمات القديمة."
+    }
+   ]
+  },
+  {
+   "title": "إزاي نتمرن في البيت: أنماط الجمل",
+   "kick": "6 · المنهج",
+   "when": "Learning Suggestions · صفحة 4 · ملخّص أمين، بلا اقتباس",
+   "source": {
+    "text": "المصدر: Learning Suggestions (اقتراحات التحسين) · صفحة 4",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QPGYqjpJYr7qjAzGiBPg7Ky48akx1Z5N"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "1",
+       "اقرأ بصوت عالٍ بعد كل حصة",
+       "بعد كل حصة في المدرسة وكل حصة على منصة 51Talk، راجع وثبّت في وقتها، واقرأ الجمل بصوت عالٍ حتى تتقنها، والأفضل أن تعيد سرد الجمل الأساسية."
+      ],
+      [
+       "2",
+       "اجمع العبارات الشائعة",
+       "أنماط مثل: أحب أن أفعل، وأريد أن أفعل، وهل تود أن، وأحتاج شيئًا لأفعله — وتُستخدم بمرونة في الكلام."
+      ],
+      [
+       "3",
+       "أتقن الهياكل الخمسة",
+       "خمسة أنماط أساسية تكفي للتعبير عن الجمل الأساسية بسهولة، ثم يأتي التوسع عليها."
+      ]
+     ],
+     "t": "steps"
+    },
+    {
+     "cols": ["الجملة", "البنية", "لمن"],
+     "corner": "النمط",
+     "rows": [
+      ["1", "Birds fly.", "فاعل + فعل", "للمبتدئين"],
+      ["2", "She likes coffee.", "فاعل + فعل + مفعول به", "للمبتدئين"],
+      ["3", "He is smart.", "فاعل + فعل + مكمل فاعل", "للمبتدئين"],
+      ["4", "She gave me a gift.", "فاعل + فعل + مفعول غير مباشر + مفعول مباشر", "للمتعلمين المتقدمين"],
+      ["5", "They made me happy.", "فاعل + فعل + مفعول به + مكمّل مفعول به", "للمتعلمين المتقدمين"]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "في موضعين تكتب الوثيقة كلمة الحمل حيث تعني الجمل؛ نكتب المعنى ولا ننقل الخطأ. وسطر واحد فيها ينتهي عند كلمة برنامج بلا اسم برنامج، ولا نكمله من عندنا."
+    }
+   ]
+  },
+  {
+   "title": "أسئلة ستُسأل، وليست في هذه المستندات",
+   "kick": "ما لا تجيبه القاعدة",
+   "when": "تُقال كما هي: لا يوجد جواب معتمد",
+   "source": {
+    "text": "المصدر: فهرس الاستخراج 00-INDEX",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "سؤال مطروح بلا جواب في مستند الكبار",
+       "CE Curriculum FAQs يطرح في آخره سؤال «ماذا لو كانت الحصة سهلة أو صعبة جدًا؟» بلا جواب تحته، والمستند ينتهي عنده. لا يوجد جواب معتمد في هذا المستند، والجواب الموجود في مستند الصغار لا يُنقل إليه.",
+       "—"
+      ],
+      [
+       "الاسترداد والإلغاء",
+       "لا يوجد في المستندات التي على المكتب نص عن الاسترداد أو الإلغاء. لا يوجد جواب معتمد، ويُصعَّد.",
+       "—"
+      ],
+      ["سياسة الحضور والغياب", "غير موجودة في هذه المستندات. لا يوجد جواب معتمد.", "—"],
+      ["مدة الصلاحية والتمديد", "غير موجودة. لا يوجد جواب معتمد.", "—"],
+      [
+       "ماذا يحدث للصفوف عند التجميد",
+       "المستند يذكر الورقة والشهر التالي فقط، ولا يذكر مصير الصفوف. لا يوجد جواب معتمد.",
+       "—"
+      ],
+      [
+       "ما زال غير مقروء",
+       "Useful Scripts.xlsx (٣٠ ورقة، يحتاج تمريرة تقريب على الصور) · مجلد Oral Test Levels S-6 (٩ ملفات PDF ومجلد صور، لم يُفتح) · تبويب Sales في موقع المنهج (محمي بكلمة مرور) · تبويبات جدول الأسعار Freeze Count وAdult CC Referral وKids CC Referral (لم تُفتح). وكل ما سواه صار على المكتب ببطاقاته.",
+       "—"
+      ],
+      [
+       "ما هو غير منشور في الأسعار",
+       "خلايا unknown في تبويبي KSA، وصفوف Family 75 في GCC: تُقال «غير منشور»، ولا تُقدَّر.",
+       "—"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "note",
+     "text": "قاعدة المكتب: بطاقة بلا مصدر لا تُنشر. والسؤال الذي لا جواب له في القاعدة يذهب إلى قائمة النقاط المفتوحة بصفته سؤالًا بلا بطاقة، ويقرّر مالك القواعد."
+    }
+   ]
+  },
+  {
+   "title": "كل جواب هنا له مصدر",
+   "kick": "51Talk · مكتب الإجابات",
+   "when": "بُني من قاعدة معرفة 51Talk، وما لا مصدر له يُقال إنه بلا جواب معتمد",
+   "source": {
+    "text": "قاعدة المعرفة: 51talk Glossary space في DingTalk · والقاعدة: بطاقة بلا مصدر لا تُنشر.",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "t": "note",
+     "text": "هذا المكتب لمن يجيب العميل: مستشار العمليات يفتحه داخل المكالمة، فيجد الجواب المعتمد، والمستند الذي جاء منه، وما لا جواب له في القاعدة يُقال إنه بلا جواب معتمد."
+    },
+    {
+     "items": [
+      "51talk Placment Test FAQs — اختبار تحديد المستوى: ستة أسئلة وأجوبة",
+      "51talk Installments usage & Rules — الأقساط: ست حالات، والسبب، وفحص حساب الأسرة، وقواعد التجميد",
+      "Freeze Count — عدد مرات التجميد حسب الباقة",
+      "EC Mock Class IDs — أربعة عشر معرّفًا للصفوف التجريبية",
+      "Price list — أربعة تبويبات: GCC وKSA، ترقية وتجديد",
+      "Material knowledge — مستويات المنهج، والدورات الأربع، والمهمة والقيم",
+      "CM Parents Handbook — منهج CEJ، وأعداد الدروس، وكامبريدج، والتعلّم الحلزوني، ومكافآت الترشيح",
+      "CEJ Curriculum FAQs — اثنا عشر سؤالًا عن منهج الصغار بأجوبتها",
+      "CE Curriculum FAQs — اثنا عشر سؤالًا عن منهج الكبار بأجوبتها",
+      "Customer Concerns and Solutions — عشر شكاوى وجواب الشركة",
+      "EA Guide book — خطوات مكالمة الأبجريد السبع",
+      "Oral Test Practice Worksheets · Levels S–6 — الاختبار الشفهي: أربعة تمارين، وما في كل ورقة، وعيوبها المطبوعة",
+      "محمود (خبير العمليات) — طرق الدفع، وليست من مستند"
+     ],
+     "label": "مصادر المكتب",
+     "t": "outcome"
+    }
+   ]
+  }
+ ],
+ "en": [
+  {
+   "title": "One approved answer, in their hand, inside the call",
+   "kick": "Answer Desk · 51Talk",
+   "when": "Every card quoted from 51Talk's own knowledge base, with the document named on it",
+   "source": {
+    "text": "Overall source: 51talk Glossary space in DingTalk",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "branches": [
+      ["Placement test", "6 questions and answers", ""],
+      ["Installments", "6 scenarios plus the reason", ""],
+      ["Freeze", "eligibility and count", ""],
+      ["Prices and IDs", "4 tabs · 14 IDs", ""],
+      ["The curriculum", "levels · courses · CEJ", ""],
+      ["The call and concerns", "7 steps · 10 concerns", ""]
+     ],
+     "label": "What this desk is",
+     "t": "whole",
+     "text": "Twelve documents from 51Talk's knowledge base, quoted as they are: the placement test, installments, freeze, EC mock class IDs, the price list, the curriculum and its courses, the parent handbook, the curriculum FAQs, customer concerns, the EA guide, and the oral test practice worksheets. Payment methods come from the owner's own account, not a document. Every card carries its source, and where the base has no answer the card says so plainly."
+    },
+    {
+     "items": [
+      ["12", "source documents"],
+      ["6", "placement questions"],
+      ["6", "installment scenarios"],
+      ["14", "EC class IDs"]
+     ],
+     "t": "figures"
+    }
+   ]
+  },
+  {
+   "title": "Six questions, six answers from the document",
+   "kick": "1 · Placement test",
+   "when": "51talk Placment Test FAQs · quoted",
+   "source": {
+    "text": "Source: 51talk Placment Test FAQs",
+    "url": "https://alidocs.dingtalk.com/i/nodes/9bN7RYPWdM5q79o4HRMqGeZ1VZd1wyK0"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "Is it necessary to book a trial class if the student completes the placement test?",
+       "No. For eligible new students without an assigned level or previous trial class, the placement test can be used to determine the appropriate starting level instead.",
+       "Placement Test FAQs"
+      ],
+      [
+       "Can a child who has never learned English take the placement test?",
+       "No. The consultant should arrange an entry-level onboarding discussion instead.",
+       "Placement Test FAQs"
+      ],
+      [
+       "Can children outside the recommended age range take the test?",
+       "Children aged 5 or 10–11 may take the test subject to consultant evaluation. Children outside these age ranges are not regular assessment targets.",
+       "Placement Test FAQs"
+      ],
+      [
+       "Can parents help their children answer the questions?",
+       "No. Parents may provide technical assistance only.",
+       "Placement Test FAQs"
+      ],
+      [
+       "What should the parent do if the audio is not working?",
+       "Resolve the technical issue before continuing. The child should not guess the listening answers because of an audio issue.",
+       "Placement Test FAQs"
+      ],
+      [
+       "What happens after the student completes the assessment?",
+       "The parent shares the result with the academic consultant, who reviews it and confirms the appropriate starting level.",
+       "Placement Test FAQs"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "Six scenarios as they arrive, EA's answer as written",
+   "kick": "2 · Installments",
+   "when": "51talk Installments usage & Rules · quoted verbatim",
+   "source": {
+    "text": "Source: 51talk Installments usage & Rules",
+    "url": "https://alidocs.dingtalk.com/i/nodes/b9Y4gmKWrPNpBnG0sr9kGbYQJGXn6lpz"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "Customer paid for S1 want continu by using tabby & tamarra to continue his installment!",
+       "customer can not use tabby / tamary",
+       "Installments"
+      ],
+      [
+       "Customer did no want to continue the installment want new pk!",
+       "old installment can // new installment can not",
+       "Installments"
+      ],
+      [
+       "using split link for the installment",
+       "can not use split , just use the insatllment link directly",
+       "Installments"
+      ],
+      ["old installment using tabby or tammar... by using the link", "can not use", "Installments"],
+      [
+       "using split to finish the installment and buy a new PK",
+       "installment link paid , then can give the customer new pk & new paymenbt link",
+       "Installments"
+      ],
+      ["for the freez", "no freez on the system for 51talk installment", "Installments"]
+     ],
+     "t": "objections"
+    },
+    {
+     "t": "note",
+     "text": "The answers above are the document's own spelling, kept as written. The Arabic set carries a faithful translation of the same six answers."
+    }
+   ]
+  },
+  {
+   "title": "Why the internal plan, and which account pays",
+   "kick": "2 · Installments",
+   "when": "Reason and benefit · family account check",
+   "source": {
+    "text": "Source: 51talk Installments usage & Rules",
+    "url": "https://alidocs.dingtalk.com/i/nodes/b9Y4gmKWrPNpBnG0sr9kGbYQJGXn6lpz"
+   },
+   "blocks": [
+    {
+     "branches": [
+      ["No Tabby", "eligibility or a high limit", ""],
+      ["No Tamara", "strict limits", ""],
+      ["The result", "affordable price, deal closed", ""]
+     ],
+     "label": "Reason and benefit (quoted)",
+     "t": "whole",
+     "text": "To assist customers who cannot use Tabby or Tamara (due to eligibility issues, or because third-party providers offer them excessively high installment amounts / strict limits). By providing our internal plan, we bridge the financial gap, ensure the customer can afford the package, and successfully close the deal without losing them."
+    },
+    {
+     "t": "section",
+     "title": "Family account check"
+    },
+    {
+     "items": [
+      [
+       "1",
+       "Which account paid the first installment?",
+       "On family accounts, check this before anything else"
+      ],
+      [
+       "2",
+       "Query the bills",
+       "The installment query works only on the same account that paid the first installment"
+      ],
+      ["3", "Do not assume", "A family account is not necessarily one account"]
+     ],
+     "t": "steps"
+    }
+   ]
+  },
+  {
+   "title": "No freeze on the system — the freeze is a sheet, and the count by package",
+   "kick": "3 · Freeze",
+   "when": "Freeze Count · the sheet as it is · the rules from the document",
+   "source": {
+    "text": "Source: Freeze Count · and the freeze rules: 51talk Installments usage & Rules",
+    "url": "https://alidocs.dingtalk.com/i/nodes/yQod3RxJKGDly0PASY2BG4raJkb4Mw9r"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "The freeze in one card",
+       "No freeze on the system for a 51Talk installment: fill the freeze sheet after the customer loses the 12 classes, and the customer gets the classes back the next month. How many freezes a package allows is in the table below this card.",
+       "Freeze Count · 51talk Installments usage & Rules"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "cols": ["Freeze count"],
+     "corner": "Package",
+     "rows": [
+      ["75", "1"],
+      ["90", "2"],
+      ["105", "2"],
+      ["150", "3"],
+      ["225", "5"],
+      ["300", "6"],
+      ["375", "8"]
+     ],
+     "t": "matrix"
+    },
+    {
+     "items": [
+      ["1", "Finish every installment", "No freeze before the customer completes all installments"],
+      ["2", "Fill the freeze sheet", "After the customer loses 12 classes"],
+      [
+       "3",
+       "Timing",
+       "Lost 12 classes in July and asked for a freeze in July: fill the sheet at the end of July"
+      ],
+      ["4", "Return", "Classes come back the following month — August in this case"]
+     ],
+     "t": "steps"
+    },
+    {
+     "t": "note",
+     "text": "Document text: \"no freez on the system for 51talk installment: fill the (freez-sheet) after the customer loose the 12 classes, and customer can get back the classes next month\""
+    }
+   ]
+  },
+  {
+   "title": "GCC · Upgrade · every market",
+   "kick": "4 · Prices",
+   "when": "Price list · tab GCC Upgrade",
+   "source": {
+    "text": "Source: Price list · tab GCC Upgrade",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QBnd5ExVEvEl7ZPKiaDDMExQJyeZqMmz"
+   },
+   "blocks": [
+    {
+     "cols": ["USD", "AED", "OMR", "KWD", "QAR", "BHD"],
+     "corner": "Type · package",
+     "rows": [
+      [
+       "Individual · 75",
+       ["632", "2401.60", "256.44", "202.24", "2319.44", "265.44"]
+      ],
+      [
+       "Individual · 90",
+       ["700", "2660", "294", "224", "2569", "294"]
+      ],
+      [
+       "Individual · 105",
+       ["800", "3040", "336", "256", "2936", "336"]
+      ],
+      [
+       "Individual · 150",
+       ["880", "3344", "369.6", "281.6", "3229.60", "369.6"]
+      ],
+      [
+       "Individual · 225",
+       ["1280", "4864", "537.6", "409.6", "4697.60", "537.6"]
+      ],
+      [
+       "Individual · 300",
+       ["1660", "6308", "697.2", "531.2", "6092.20", "697.2"]
+      ],
+      [
+       "Individual · 375",
+       ["2080", "7904", "873.6", "665.6", "7633.60", "873.6"]
+      ],
+      [
+       "Family 2 (A,B) · 75",
+       [
+        "not published",
+        "not published",
+        "not published",
+        "not published",
+        "not published",
+        "not published"
+       ]
+      ],
+      [
+       "Family 2 (A,B) · 90",
+       ["1184", "4499.20", "497.28", "378.88", "4345.28", "497.28"]
+      ],
+      [
+       "Family 2 (A,B) · 105",
+       ["1308", "4970.40", "549.36", "418.56", "4800.36", "549.36"]
+      ],
+      [
+       "Family 2 (A,B) · 150",
+       ["1660", "6308", "697.20", "531.2", "6092.20", "697.2"]
+      ],
+      [
+       "Family 2 (A,B) · 225",
+       ["2340", "8892", "982.8", "748.8", "8587.80", "982.8"]
+      ],
+      [
+       "Family 3 (A,B,C) · 75",
+       [
+        "not published",
+        "not published",
+        "not published",
+        "not published",
+        "not published",
+        "not published"
+       ]
+      ],
+      [
+       "Family 3 (A,B,C) · 90",
+       ["1608", "6110.40", "675.36", "514.56", "5901.36", "675.36"]
+      ],
+      [
+       "Family 3 (A,B,C) · 105",
+       ["1788", "6794.40", "750.96", "572.16", "6561.96", "750.96"]
+      ],
+      [
+       "Family 3 (A,B,C) · 150",
+       ["2352", "8937.60", "987.84", "752.64", "8631.84", "987.84"]
+      ],
+      [
+       "Family 3 (A,B,C) · 225",
+       ["3312", "12585.60", "1391.04", "1059.84", "12155.04", "1391.04"]
+      ]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "Cells the sheet leaves empty show as \"not published\"; nothing here is estimated. Figures are copied as the tab has them, and the currency is on every column. Footnote on the Individual · 75 row: the OMR figure reads 256.44 in the sheet, while the sheet's own OMR rate gives 265.44, so it looks like a typo in the source. It is printed as the sheet has it; confirm before quoting it to a customer."
+    }
+   ]
+  },
+  {
+   "title": "GCC · Renew · every market",
+   "kick": "4 · Prices",
+   "when": "Price list · tab GCC Renew",
+   "source": {
+    "text": "Source: Price list · tab GCC Renew",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QBnd5ExVEvEl7ZPKiaDDMExQJyeZqMmz"
+   },
+   "blocks": [
+    {
+     "cols": ["USD", "AED", "OMR", "KWD", "QAR", "BHD"],
+     "corner": "Type · package",
+     "rows": [
+      [
+       "Individual · 75",
+       ["660", "2508", "277.2", "211.2", "2422.20", "277.2"]
+      ],
+      [
+       "Individual · 90",
+       ["720", "2736", "302.4", "230.4", "2642.40", "302.4"]
+      ],
+      [
+       "Individual · 105",
+       ["800", "3040", "336", "256", "2936", "336"]
+      ],
+      [
+       "Individual · 150",
+       ["1020", "3876", "428.4", "326.4", "3743.40", "428.4"]
+      ],
+      [
+       "Individual · 225",
+       ["1460", "5548", "613.2", "467.2", "5358.20", "613.2"]
+      ],
+      [
+       "Individual · 300",
+       ["1820", "6916", "764.4", "582.4", "6679.40", "764.4"]
+      ],
+      [
+       "Individual · 375",
+       ["2160", "8208", "907.2", "691.2", "7927.20", "907.2"]
+      ],
+      [
+       "Family 2 (A,B) · 75",
+       [
+        "not published",
+        "not published",
+        "not published",
+        "not published",
+        "not published",
+        "not published"
+       ]
+      ],
+      [
+       "Family 2 (A,B) · 90",
+       ["1220", "4636", "512.4", "390.4", "4477.40", "512.4"]
+      ],
+      [
+       "Family 2 (A,B) · 105",
+       ["1340", "5092", "562.8", "428.8", "4917.80", "562.8"]
+      ],
+      [
+       "Family 2 (A,B) · 150",
+       ["1750", "6650", "735", "560", "6422.50", "735"]
+      ],
+      [
+       "Family 2 (A,B) · 225",
+       ["2460", "9348", "1033.20", "787.2", "9028.20", "1033.20"]
+      ],
+      [
+       "Family 3 (A,B,C) · 75",
+       [
+        "not published",
+        "not published",
+        "not published",
+        "not published",
+        "not published",
+        "not published"
+       ]
+      ],
+      [
+       "Family 3 (A,B,C) · 90",
+       ["1644", "6247.20", "690.48", "526.08", "6033.48", "690.48"]
+      ],
+      [
+       "Family 3 (A,B,C) · 105",
+       ["1836", "6976.80", "771.12", "587.52", "6738.12", "771.12"]
+      ],
+      [
+       "Family 3 (A,B,C) · 150",
+       ["2430", "9234", "1020.60", "777.6", "8918.10", "1020.60"]
+      ],
+      [
+       "Family 3 (A,B,C) · 225",
+       ["3420", "12996", "1436.40", "1094.40", "12551.40", "1436.40"]
+      ]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "Cells the sheet leaves empty show as \"not published\"; nothing here is estimated."
+    }
+   ]
+  },
+  {
+   "title": "KSA · Upgrade · riyal and dollar",
+   "kick": "4 · Prices",
+   "when": "Price list · tab KSA Upgrade",
+   "source": {
+    "text": "Source: Price list · tab KSA Upgrade",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QBnd5ExVEvEl7ZPKiaDDMExQJyeZqMmz"
+   },
+   "blocks": [
+    {
+     "cols": [
+      "after discount (SAR)",
+      "after discount (USD)",
+      "price/class (USD)",
+      "price/class (SAR)",
+      "open classes"
+     ],
+     "corner": "Type · package",
+     "rows": [
+      [
+       "Individual · 75",
+       ["2175", "580", "7.7", "29", "25"]
+      ],
+      [
+       "Individual · 90",
+       ["2370", "632", "not published", "not published", "25"]
+      ],
+      [
+       "Individual · 105",
+       ["2625", "700", "not published", "not published", "38"]
+      ],
+      [
+       "Individual · 150",
+       ["3300", "880", "5.9", "22", "25"]
+      ],
+      [
+       "Individual · 225",
+       ["4800", "1280", "5.7", "21.3", "37"]
+      ],
+      [
+       "Individual · 300",
+       ["6225", "1660", "5.5", "20.8", "50"]
+      ],
+      [
+       "Individual · 375",
+       ["7800", "2080", "5.5", "20.8", "62"]
+      ],
+      [
+       "Family x2 · FP-150 (SKU75*2)",
+       ["4050", "1080", "7.2", "27", "62"]
+      ],
+      [
+       "Family x2 · FP-180 (SKU90*2)",
+       ["4440", "not published", "not published", "not published", "62"]
+      ],
+      [
+       "Family x2 · FP-210 (SKU105*2)",
+       ["4905", "not published", "not published", "not published", "62"]
+      ],
+      [
+       "Family x2 · FP-300 (SKU150*2)",
+       ["6225", "1660", "5.5", "20.8", "62"]
+      ],
+      [
+       "Family x2 · FP-450 (SKU225*2)",
+       ["8775", "2340", "5.2", "19.5", "62"]
+      ],
+      [
+       "Family x3 · FP-225 (SKU75*3)",
+       ["5445", "1452", "6.5", "24.2", "62"]
+      ],
+      [
+       "Family x3 · FP-270 (SKU90*3)",
+       ["6030", "not published", "not published", "not published", "62"]
+      ],
+      [
+       "Family x3 · FP-315 (SKU105*3)",
+       ["6705", "not published", "not published", "not published", "62"]
+      ],
+      [
+       "Family x3 · FP-450 (SKU150*3)",
+       ["8820", "2360", "5.2", "19.6", "62"]
+      ],
+      [
+       "Family x3 · FP-675 (SKU225*3)",
+       ["12420", "3312", "4.9", "18.4", "62"]
+      ]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "\"not published\" means the cell is marked unknown in the file. KSA family rows carry an after-discount price only in the renew tab."
+    }
+   ]
+  },
+  {
+   "title": "KSA · Renew · family rows carry a deal price",
+   "kick": "4 · Prices",
+   "when": "Price list · tab KSA Renew",
+   "source": {
+    "text": "Source: Price list · tab KSA Renew",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QBnd5ExVEvEl7ZPKiaDDMExQJyeZqMmz"
+   },
+   "blocks": [
+    {
+     "cols": [
+      "deal price (SAR)",
+      "after discount (USD)",
+      "price/class (USD)",
+      "price/class (SAR)",
+      "open classes"
+     ],
+     "corner": "Type · package",
+     "rows": [
+      [
+       "Individual · 75",
+       ["2475", "660", "8.8", "33", "25"]
+      ],
+      [
+       "Individual · 90",
+       ["2700", "720", "not published", "not published", "25"]
+      ],
+      [
+       "Individual · 105",
+       ["3000", "800", "not published", "not published", "38"]
+      ],
+      [
+       "Individual · 150",
+       ["3825", "1020", "6.8", "25.5", "25"]
+      ],
+      [
+       "Individual · 225",
+       ["5475", "1460", "6.5", "24.3", "37"]
+      ],
+      [
+       "Individual · 300",
+       ["6825", "1820", "6.1", "22.8", "50"]
+      ],
+      [
+       "Individual · 375",
+       ["8100", "2160", "5.8", "21.6", "62"]
+      ],
+      [
+       "Family x2 · FP-150 (SKU75*2)",
+       ["4350", "1160", "7.7", "29", "62"]
+      ],
+      [
+       "Family x2 · FP-180 (SKU90*2)",
+       ["4575", "not published", "not published", "not published", "62"]
+      ],
+      [
+       "Family x2 · FP-210 (SKU105*2)",
+       ["5025", "not published", "not published", "not published", "62"]
+      ],
+      [
+       "Family x2 · FP-300 (SKU150*2)",
+       ["6562.50", "1750", "5.8", "21.9", "62"]
+      ],
+      [
+       "Family x2 · FP-450 (SKU225*2)",
+       ["9225", "2460", "5.5", "20.5", "62"]
+      ],
+      [
+       "Family x3 · FP-225 (SKU75*3)",
+       ["5895", "1572", "7", "26.2", "62"]
+      ],
+      [
+       "Family x3 · FP-270 (SKU90*3)",
+       ["6165", "not published", "not published", "not published", "62"]
+      ],
+      [
+       "Family x3 · FP-315 (SKU105*3)",
+       ["6885", "not published", "not published", "not published", "62"]
+      ],
+      [
+       "Family x3 · FP-450 (SKU150*3)",
+       ["9112.50", "2430", "5.4", "20.3", "62"]
+      ],
+      [
+       "Family x3 · FP-675 (SKU225*3)",
+       ["12825", "3420", "5.1", "19", "62"]
+      ]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "In the renew tab the family rows carry a deal price in SAR, and individual rows carry the after-discount price. Whatever the file marks unknown shows as \"not published\"."
+    }
+   ]
+  },
+  {
+   "title": "EC mock class IDs",
+   "kick": "5 · IDs",
+   "when": "EC Mock Class IDs · the sheet as it is",
+   "source": {
+    "text": "Source: EC Mock Class IDs",
+    "url": "https://alidocs.dingtalk.com/i/nodes/MyQA2dXW7eRlDK7jt1DvjY1BJzlwrZgb"
+   },
+   "blocks": [
+    {
+     "cols": ["Level 0 and 1", "Level 2 and 3"],
+     "corner": "Month · theme",
+     "rows": [
+      ["Jun · World Cup", "L0&1", "1892611"],
+      ["Jun · World Cup", "L2&3", "1893381"],
+      ["Jul · Wild Life", "L0&1", "1901671"],
+      ["Jul · Wild Life", "L2&3", "1902701"],
+      ["Aug · Back To School", "L0&1", "1902691"],
+      ["Aug · Back To School", "L2&3", "1903541"],
+      ["Sep · School Trip", "L0&1", "1901701"],
+      ["Sep · School Trip", "L2&3", "1903551"],
+      ["Oct · A Walk In The Garden", "L0&1", "1902711"],
+      ["Oct · From Plants To Food", "L2&3", "1901681"],
+      ["Nov · Food Fun with Toki", "L0&1", "1902721"],
+      ["Nov · Yummy Food Adventure", "L2&3", "1903561"],
+      ["Dec · Healthy Me", "L0&1", "1903571"],
+      ["Dec · Taking Care of My Self", "L2&3", "1901691"]
+     ],
+     "small": true,
+     "t": "matrix"
+    }
+   ]
+  },
+  {
+   "title": "The ladder: Level S to Level 6, with classes and ages",
+   "kick": "6 · Curriculum",
+   "when": "Material knowledge · Academic tab · Course Levels",
+   "source": {
+    "text": "Source: Material knowledge · Academic tab",
+    "url": "https://alidocs.dingtalk.com/i/nodes/14dA3GK8gjBKbMrDin3xLgXZJ9ekBD76"
+   },
+   "blocks": [
+    {
+     "cols": ["CEFR", "Classes", "Ages"],
+     "corner": "Level",
+     "rows": [
+      ["Level S", "Pre-A1", "148", "3–5"],
+      ["Level 0", "Pre-A1", "144", "5–7"],
+      ["Level 1", "A1", "144", "6–8"],
+      ["Level 2", "A1", "144", "7–9"],
+      ["Level 3", "A1+", "144", "8–10"],
+      ["Level 4", "A2", "144", "9–11"],
+      ["Level 5", "A2", "144", "10–12"],
+      ["Level 6", "A2+", "144", "11–13"]
+     ],
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "Page text: \"Ages 4–18 · Levels S → Level 6 · Pre-A1 → A2+ · 25-Min Sessions\"."
+    }
+   ]
+  },
+  {
+   "title": "The oral test: four exercises in two parts, same order at every level",
+   "kick": "6 · Curriculum",
+   "when": "Oral Test Practice Worksheets · Levels S and 0–6 · the sheets' own instructions, quoted in English",
+   "source": {
+    "text": "Source: Oral Test Practice Worksheets · Levels S and 0–6",
+    "url": "https://alidocs.dingtalk.com/i/nodes/PwkYGxZV3ZaeKo1NT9R2ZyGOWAgozOKL"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "1",
+       "Part one · Exercise 1",
+       "Reading a word list aloud. The sheet says: “Please read the following words clearly.”"
+      ],
+      [
+       "2",
+       "Part one · Exercise 2",
+       "Explaining a word’s meaning. The sheet says: “I will say a word, and please explain its meaning.” The examiner says a word; the student explains it."
+      ],
+      [
+       "3",
+       "Part two · Exercise 1",
+       "Reading sentences aloud. The sheet says: “Read the following sentences clearly.”"
+      ],
+      [
+       "4",
+       "Part two · Exercise 2",
+       "A dialogue read together: “Let’s read this dialogue together”. Each line is printed in English with its Arabic translation beneath it, examiner line then student line."
+      ]
+     ],
+     "t": "steps"
+    },
+    {
+     "t": "note",
+     "text": "Every sheet opens with: “This worksheet contains exercises to help you prepare for your upcoming oral test. Practice answering the following questions clearly and completely.” The eight files are student practice worksheets: they carry no marking criteria and no marks, so “how is the test scored?” has no answer in these files."
+    }
+   ]
+  },
+  {
+   "title": "Level by level: what each sheet carries, and what is printed as it is",
+   "kick": "6 · Curriculum",
+   "when": "Oral Test Practice Worksheets · counted from the sheets themselves",
+   "source": {
+    "text": "Source: Oral Test Practice Worksheets · Levels S and 0–6",
+    "url": "https://alidocs.dingtalk.com/i/nodes/PwkYGxZV3ZaeKo1NT9R2ZyGOWAgozOKL"
+   },
+   "blocks": [
+    {
+     "cols": ["Pages", "Exercise 1 words", "Sentences printed", "Dialogue lines", "Examiner label as printed"],
+     "corner": "Level",
+     "rows": [
+      ["Level S", "3", "12", "12", "8", "مشرف الصف"],
+      ["Level 0", "3", "10", "11", "8", "مشرف الصف"],
+      ["Level 1", "3", "10", "3", "4", "المرشد الطالبي"],
+      ["Level 2", "3", "10", "4", "8", "مشرف الصف"],
+      ["Level 3", "3", "10", "1", "2", "المرشد الطالبي"],
+      ["Level 4", "3", "10", "2", "10", "مشرف الصف"],
+      ["Level 5", "4", "12", "4", "9", "مرشد الصف"],
+      ["Level 6", "3", "10", "1", "3", "مرشد الصف"]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "The examiner label is printed in three forms across the eight sheets: مشرف الصف in Levels S, 0, 2 and 4 · المرشد الطالبي in Levels 1 and 3 · مرشد الصف in Levels 5 and 6. None of the three contains a lam-alef pair, so each is reproduced as printed."
+    },
+    {
+     "t": "note",
+     "text": "The examiner label is not one label across the eight sheets: some print مشرف الصف, others المرشد الطالبي, and the last two levels print مرشد الصف. What is printed is what is reproduced; nothing is harmonised."
+    },
+    {
+     "t": "section",
+     "title": "What you will notice in the sheets, and nothing here is tidied"
+    },
+    {
+     "items": [
+      [
+       "1",
+       "Level S · a word twice",
+       "“mouth” is printed twice in the Exercise 1 list, second and fifth."
+      ],
+      [
+       "2",
+       "Levels 0–2 · the second list",
+       "Exercise 2 says “The words are listed as above”, but its list sits at the foot of the page, after the first dialogue line."
+      ],
+      [
+       "3",
+       "Level 2 · a line labelled wrong",
+       "One English line is marked Student, while its Arabic translation carries the examiner’s label."
+      ],
+      [
+       "4",
+       "Level 3 · singular heading",
+       "“Read the following sentence clearly” is singular over one sentence, and “adventure” is printed twice."
+      ],
+      [
+       "5",
+       "Level 4 · exercise on the next page",
+       "The second word list closes page 2; the sentence exercise opens page 3."
+      ],
+      [
+       "6",
+       "Level 5 · singular again",
+       "“Read the following sentence clearly” is singular over four sentences."
+      ],
+      [
+       "7",
+       "Level 6 · no sentence list",
+       "One sentence only, and it is the dialogue’s own instruction: “I will assign the roles, and let’s read this dialogue together to simulate a real-life conversation.” “role” is printed twice."
+      ]
+     ],
+     "t": "steps",
+     "wrap": true
+    }
+   ]
+  },
+  {
+   "title": "Four extended courses, all inside the platform",
+   "kick": "6 · Curriculum",
+   "when": "Material knowledge · Extended Courses",
+   "source": {
+    "text": "Source: Material knowledge · Academic tab · Extended Courses",
+    "url": "https://alidocs.dingtalk.com/i/nodes/14dA3GK8gjBKbMrDin3xLgXZJ9ekBD76"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "New Concept English (NCE)",
+       "72 units · 144 lessons · 4 books · each unit has 2 classified lessons: lesson 1 is vocabulary + listening, lesson 2 is grammar + text + speaking.",
+       "Material knowledge"
+      ],
+      [
+       "Grammar Course · Phonics Course · 36 Tips",
+       "The other three: grammar, phonics, and 36 tips. The page lists them as extended courses with no further detail in the extracted text.",
+       "Material knowledge"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "note",
+     "text": "Page text: \"All courses are inside the 51Talk platform — no external studying required\"."
+    }
+   ]
+  },
+  {
+   "title": "The mission and the four core values, in the platform's words",
+   "kick": "6 · Curriculum",
+   "when": "Material knowledge · Home tab",
+   "source": {
+    "text": "Source: Material knowledge · Home tab",
+    "url": "https://alidocs.dingtalk.com/i/nodes/14dA3GK8gjBKbMrDin3xLgXZJ9ekBD76"
+   },
+   "blocks": [
+    {
+     "t": "note",
+     "text": "Page text: \"Our mission: To make high-quality English education accessible, effective, and inspiring for every child — from their very first word to their first confident conversation.\""
+    },
+    {
+     "items": [
+      [
+       "Customer Focus",
+       "We put our students and families first. Every lesson is designed to help clients achieve their English learning goals with confidence and joy.",
+       "Material knowledge"
+      ],
+      [
+       "Passion",
+       "We believe in living a quality life and working with enthusiasm. Our love for teaching English shines through in every class we deliver.",
+       "Material knowledge"
+      ],
+      [
+       "Game Changer",
+       "We choose the attitude to initiate and welcome change. Innovation is at the heart of everything we do — every day, every class.",
+       "Material knowledge"
+      ],
+      [
+       "Camaraderie",
+       "We practice mutual trust and friendship — with our students, colleagues, and community. Together we grow stronger every day.",
+       "Material knowledge"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "The CEJ curriculum, as the parent handbook sets it out",
+   "kick": "6 · Curriculum",
+   "when": "CM Parents Handbook · pages 19, 20 and 25",
+   "source": {
+    "text": "Source: CM Parents Handbook · pages 19, 20 and 25 · with CEJ Curriculum FAQs",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "What it is",
+       "A comprehensive English programme designed for young learners, built on fully immersive teaching by experienced foreign teachers.",
+       "CM Parents Handbook"
+      ],
+      [
+       "The philosophy",
+       "Learner-centred education that takes the child's age stage and cognitive ability into account, and focuses on each learner's needs individually.",
+       "CM Parents Handbook"
+      ],
+      [
+       "The outcome",
+       "The child can use English effectively across school and daily life, with critical thinking strengthened and the ability to keep learning.",
+       "CM Parents Handbook"
+      ],
+      [
+       "Cambridge",
+       "The programme supports students aiming at Cambridge exams: training on the core skills, live one-to-one correction of pronunciation, speaking practice that mirrors the exam, a progressive curriculum, and continuous assessment with mock tests.",
+       "CM Parents Handbook"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "cols": ["Lessons"],
+     "corner": "Level",
+     "rows": [
+      ["Level S", "148"],
+      ["Level 0", "144"],
+      ["Level 1", "144"],
+      ["Level 2", "144"],
+      ["Level 3", "144"],
+      ["Level 4", "144"],
+      ["Level 5", "144"],
+      ["Level 6", "144"],
+      ["Level 7", "48"],
+      ["Level 8", "48"],
+      ["Level 9", "48"]
+     ],
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "Both sources agree on Level S to Level 6 at 144 lessons per level, 148 for Level S; the parent handbook adds Level 7, 8 and 9 at 48 lessons each."
+    }
+   ]
+  },
+  {
+   "title": "Spiral learning, with the food theme as the handbook gives it",
+   "kick": "6 · Curriculum",
+   "when": "CM Parents Handbook · page 26",
+   "source": {
+    "text": "Source: CM Parents Handbook · page 26",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "t": "note",
+     "text": "Page text: a knowledge point or skill is never taught in full in one lesson or unit; the related content is spread across different units or levels, organised by degree of difficulty, so children deepen understanding through repeated exposure and continuous practice."
+    },
+    {
+     "items": [
+      ["0", "Level 0", "Common foods through English rhymes"],
+      ["1", "Level 1", "More food vocabulary, and simple preferences in conversation"],
+      ["2", "Level 2", "More words such as kitchen tools and tableware"],
+      ["3", "Level 3", "Talking simply about calories and ingredients"],
+      ["4", "Level 4", "Using it in daily life: ordering food, nutritional value"],
+      ["5", "Level 5", "Food culture in different countries"],
+      ["6", "Level 6", "Discussions about eating habits and personal opinions"]
+     ],
+     "t": "steps",
+     "wrap": true
+    }
+   ]
+  },
+  {
+   "title": "The upgrade call, seven steps by the guide's own names",
+   "kick": "7 · The call",
+   "when": "EA Guide · the step names in English",
+   "source": {
+    "text": "Source: EA Guide book · Upgrade Script",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "items": [
+      ["1", "Ice Breaking", "Open the call and put the parent at ease"],
+      [
+       "2",
+       "Build Trust + Collect Feedback + Provide Feedback",
+       "Build trust, take the parent's view, give the report back"
+      ],
+      ["3", "Sharing Good News", "Share the good news of the student's progress"],
+      ["4", "Set Study Plan + Explain Levels", "Set the plan and explain the levels"],
+      ["5", "Emphasize Elite Upgrade Package", "Present the Elite upgrade package"],
+      ["6", "Objection Handling", "Handle hesitation"],
+      ["7", "Closing", "Close the sale"]
+     ],
+     "t": "steps",
+     "wrap": true
+    },
+    {
+     "t": "note",
+     "text": "The guide's Arabic text has a broken lam-alef encoding (words such as خلال print as خالل), so its Arabic is not quoted here. The English step names are quoted; the descriptions are a faithful reading."
+    }
+   ]
+  },
+  {
+   "title": "Ten concerns and the company's answer · 1 of 2",
+   "kick": "8 · Customer concerns",
+   "when": "Customer Concerns and Solutions · the table as it is",
+   "source": {
+    "text": "Source: Customer Concerns and Solutions",
+    "url": "https://alidocs.dingtalk.com/i/nodes/P0MALyR8kl4DxXd2TYXjG5DNW3bzYmDO"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "Class Scheduling or Cancellation",
+       "Explain the cancellation policy and guide them to confirm or rebook. Share the tutorial video if needed.",
+       "Customer Concerns"
+      ],
+      [
+       "Teacher Change or Availability",
+       "Clarify that Fixed Teacher ensures consistent class time, not the same teacher every session. Reassure that all teachers are qualified and follow the same curriculum.",
+       "Customer Concerns"
+      ],
+      [
+       "No Improvement in Student Level",
+       "Use Magic Mirror and explain the learning curve stages and suggest consistent preview/review. Offer strategy tips for improvement, and assess their level by conducting an oral test.",
+       "Customer Concerns"
+      ],
+      [
+       "Repeated Information During Classes",
+       "Clarify that repetition strengthens understanding and supports mastery. Check the lesson assignment, and explain the Spiral Learning Model.",
+       "Customer Concerns"
+      ],
+      [
+       "Level Too Easy / Too High",
+       "Verify the latest placement test and teacher feedback. Offer a new Oral or Grammar Test to recalibrate the level if needed.",
+       "Customer Concerns"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "Ten concerns and the company's answer · 2 of 2",
+   "kick": "8 · Customer concerns",
+   "when": "Customer Concerns and Solutions · the table as it is",
+   "source": {
+    "text": "Source: Customer Concerns and Solutions",
+    "url": "https://alidocs.dingtalk.com/i/nodes/P0MALyR8kl4DxXd2TYXjG5DNW3bzYmDO"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "Class Duration Not as Promised",
+       "Clarify that all class durations are the same and that they follow the same model of 25 minutes in class.",
+       "Customer Concerns"
+      ],
+      [
+       "Customer Doesn't Want the Referral to Know They Were the Referrer",
+       "Respect the customer's request fully. Process the referral internally without disclosure.",
+       "Customer Concerns"
+      ],
+      [
+       "Referral / Reward Inquiry",
+       "Explain the Referral Process, including check-in steps and tracking via the App → Referral Page.",
+       "Customer Concerns"
+      ],
+      [
+       "Camera / Microphone Not Working",
+       "Follow the Troubleshooting Process (Check Device → Start Checking). Escalate to Tech Support if unresolved.",
+       "Customer Concerns"
+      ],
+      [
+       "Payment or Upgrade Confusion",
+       "Review Order Information and clarify the upgrade layout. Coordinate with SS for follow-up if an upgrade is possible.",
+       "Customer Concerns"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "The approved payment methods, in his own words",
+   "kick": "9 · Payment methods",
+   "when": "His own account, not a knowledge base document",
+   "source": {
+    "text": "Source: Mahmoud (operations expert) — not from the knowledge base documents.",
+    "url": ""
+   },
+   "blocks": [
+    {
+     "t": "note",
+     "text": "Source: Mahmoud (operations expert) — not from the knowledge base documents."
+    },
+    {
+     "items": [
+      [
+       "The approved payment methods",
+       "Cash · Credit card · 51Talk installment · Tabby · Tamara. On the 51Talk installment: it is available in the app and in every country, and any customer can split the payment through the platform. The tenure is not fixed; it is set by the customer's credit limit.",
+       "Mahmoud (operations expert)"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "note",
+     "text": "No fees, no limits and no market by method are added: he did not say them and none of it is in the documents. One further method is being clarified with him and will be added once he confirms it."
+    }
+   ]
+  },
+  {
+   "title": "Parents' curriculum questions · 1 of 2",
+   "kick": "9 · Curriculum questions",
+   "when": "CEJ Curriculum FAQs · the questions as written",
+   "source": {
+    "text": "Source: CEJ Curriculum FAQs · alongside CM Parents Handbook and Material knowledge",
+    "url": "https://alidocs.dingtalk.com/i/nodes/X6GRezwJlAvgOpGkSgYNM4n68dqbropQ"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "What age group is this program for?",
+       "Ages 3–15 years old. The youth curriculum is structured to match each developmental stage and learning ability.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "What skills will my child learn?",
+       "Four key English skills: listening, speaking, reading, writing. Plus confidence, communication habits, and independent learning skills.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "What learning system does 51Talk use?",
+       "A Spiral Rise Learning System: topics repeat for reinforcement, difficulty increases gradually, skills strengthen step by step. This ensures solid foundations and real progress.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "Which standards does the program follow?",
+       "The curriculum follows CEFR international English standards, the same framework used by global schools and tests.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "How does the program ensure progress?",
+       "Preview → Class → Review cycle, unit tests and level tests, Magic Mirror progress snapshots, and teacher feedback after each lesson.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "What if parents feel lessons are repeated?",
+       "Repetition is part of the learning strategy, not a system issue. It strengthens memory and ensures mastery, especially for young learners.",
+       "CEJ Curriculum FAQs"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "Parents' curriculum questions · 2 of 2",
+   "kick": "9 · Curriculum questions",
+   "when": "CEJ Curriculum FAQs · the questions as written",
+   "source": {
+    "text": "Source: CEJ Curriculum FAQs · alongside CM Parents Handbook and Material knowledge",
+    "url": "https://alidocs.dingtalk.com/i/nodes/X6GRezwJlAvgOpGkSgYNM4n68dqbropQ"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "How do teachers communicate progress?",
+       "Class feedback, progress reports, level guidance and service check-ins. Parents can also view lesson history and feedback inside the app.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "What makes your teachers qualified?",
+       "Our foreign teachers are professionally trained for young learners, TESOL-certified, background-checked and service-oriented, and follow a structured teaching method designed for kids.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "Do parents need to support learning at home?",
+       "Yes: preview before class (2–5 minutes), review after class, and encouraging confidence and practice.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "How do I support a parent worried about slow progress?",
+       "Reassure them with the learning curve explanation, the spiral rise method, checking preview and review habits, offering a service sheet or Magic Mirror progress summary, and suggesting practice tips.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "Can a child move levels faster?",
+       "Level movement depends on mastery, not time only. We ensure the child is fully ready before advancing.",
+       "CEJ Curriculum FAQs"
+      ],
+      [
+       "What if the class seems too easy or too hard?",
+       "We can schedule an oral assessment, a grammar assessment, or a level review with the academic team. The goal is correct placement, not rushing levels.",
+       "CEJ Curriculum FAQs"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "Referral rewards, exactly as the parent handbook prints them",
+   "kick": "10 · Referral",
+   "when": "CM Parents Handbook · page 29",
+   "source": {
+    "text": "Source: CM Parents Handbook · page 29",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "Free classes",
+       "For every friend who subscribes through you, you get 20 extra free classes straight away [or cashback].",
+       "CM Parents Handbook"
+      ],
+      [
+       "Monthly gifts",
+       "2 subscriptions: a Jarir voucher worth 200 SAR · 3 subscriptions: a Jarir voucher worth 400 SAR · 4 subscriptions: a PlayStation 5 · 5 subscriptions: the new iPhone 16 [for the first five].",
+       "CM Parents Handbook"
+      ],
+      [
+       "The friend's discount",
+       "Your friend who subscribes through your link gets a discount of up to 45%.",
+       "CM Parents Handbook"
+      ],
+      [
+       "Where the link comes from",
+       "In the app: My Account, then Referral Code, and copy the link. Or from the education consultant or your child's class supervisor.",
+       "CM Parents Handbook"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "note",
+     "text": "The page notes that prizes may differ from month to month. The printed list starts at 2 subscriptions and has no row for a single subscription, so none has been added here."
+    }
+   ]
+  },
+  {
+   "title": "Adult curriculum questions · 1 of 2",
+   "kick": "9 · Adult curriculum",
+   "when": "CE Curriculum FAQs · the questions as written",
+   "source": {
+    "text": "Source: CE Curriculum FAQs",
+    "url": "https://alidocs.dingtalk.com/i/nodes/GZLxjv9VGqKl0mPvH62eMbYr86EDybno"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "What is the focus of the adult curriculum?",
+       "The adult program builds practical English skills for everyday life, work, travel and global communication, following CEFR standards.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "Who is the adult program for?",
+       "Teens and adults who want to improve communication skills, confidence in speaking, professional or business English, and academic or IELTS speaking performance. Suitable for beginners to advanced learners.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "What skills does the program develop?",
+       "Speaking and fluency, listening, vocabulary building (chunks), grammar and useful expressions, and real-life usage and communication confidence.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "What learning method does 51Talk use for adults?",
+       "A Spiral Learning System: topics repeat strategically, difficulty increases gradually, and it reinforces memory and speaking confidence. The goal is mastery through consistent practice.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "What are the different adult course types?",
+       "Classic English (the main program), Business English (career skills), IELTS Speaking preparation, and Free Talk (fluency and comfort).",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "How is progress measured?",
+       "Lesson performance, class feedback, speaking practice and participation, learning consistency, and Level Tests. Adult students do not use unit tests like youth: progress focuses on communication improvement and confidence.",
+       "CE Curriculum FAQs"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "Adult curriculum questions · 2 of 2",
+   "kick": "9 · Adult curriculum",
+   "when": "CE Curriculum FAQs · the questions as written",
+   "source": {
+    "text": "Source: CE Curriculum FAQs",
+    "url": "https://alidocs.dingtalk.com/i/nodes/GZLxjv9VGqKl0mPvH62eMbYr86EDybno"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "Why do some topics repeat?",
+       "Repetition is intentional: deep learning, confidence building, better retention, and real improvement in speaking skills.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "Can adults accelerate level upgrades?",
+       "Yes, if they show mastery and consistent performance. Level movement is based on fluency, accuracy, participation, completion and learning stability.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "What if a student finds lessons too easy or too hard?",
+       "We can arrange a speaking assessment, curriculum guidance, and a placement review through support teams. The goal is the right level for progress and comfort.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "What is Free Talk and when to use it?",
+       "Free Talk is open-topic practice for real-life speaking, ideal for learners at Level 6 and above and those who already have a foundation and want fluency and confidence.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "Do teachers follow a standard teaching method?",
+       "Yes: teachers are TESOL certified, professionally trained, and guided by the lesson framework and speaking goals. All lessons follow a structured method to maximise speaking practice.",
+       "CE Curriculum FAQs"
+      ],
+      [
+       "What should students do outside class to progress faster?",
+       "Practice speaking daily, review vocabulary and chunks, watch English content, and use English in real situations. Frequency and consistency mean faster progress.",
+       "CE Curriculum FAQs"
+      ]
+     ],
+     "t": "cards"
+    }
+   ]
+  },
+  {
+   "title": "The five stages of second-language learning, with their durations",
+   "kick": "6 · Curriculum",
+   "when": "CM Parents Handbook · page 17",
+   "source": {
+    "text": "Source: CM Parents Handbook · page 17",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "t": "note",
+     "text": "Page text: language learning does not happen overnight; it passes through five stages, from the pre-production stage known as the silent period to full fluency, and the time each stage takes can fall noticeably with regular practice."
+    },
+    {
+     "items": [
+      [
+       "1",
+       "Pre-production (silent period) · 0–6 months",
+       "Receptive vocabulary up to 500 words; learners listen carefully, may repeat what they hear without full understanding, and respond physically to gestures (TPR)."
+      ],
+      [
+       "2",
+       "Early production · 6–12 months",
+       "Vocabulary up to 1000 words; short one- or two-word phrases, some memorised; they join class activities with pictures and visual support."
+      ],
+      [
+       "3",
+       "Speech emergence · 1–3 years",
+       "Vocabulary expands to about 3000 words; simple sentences and questions, short conversations, easy picture-supported stories; errors are common and do not block understanding."
+      ],
+      [
+       "4",
+       "Intermediate fluency · 3–5 years",
+       "Vocabulary reaches about 6000 words; more complex sentences in speech and writing, main ideas and detail, thinking in the language and expressing opinions."
+      ],
+      [
+       "5",
+       "Advanced fluency · 5–7 years",
+       "Close to native speakers, fluent in social and academic settings, with few errors."
+      ]
+     ],
+     "t": "steps",
+     "wrap": true
+    }
+   ]
+  },
+  {
+   "title": "School grade stages and the Cambridge series",
+   "kick": "6 · Curriculum",
+   "when": "CM Parents Handbook · page 20",
+   "source": {
+    "text": "Source: CM Parents Handbook · page 20",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "The stages the handbook names",
+       "Kindergarten, primary grades, intermediate grades, in the Saudi Ministry of Education table.",
+       "CM Parents Handbook"
+      ],
+      [
+       "The Cambridge series for young learners",
+       "Pre A1 Starters · A1 Movers · A2 Flyers / A2 KET for Schools · B1 Preliminary for Schools PET, with Cambridge 1, 2 and 3.",
+       "CM Parents Handbook"
+      ],
+      [
+       "The skills measured",
+       "Listening, speaking, reading and writing, with a description per stage: letter sounds, introducing yourself, reading the 26 letters, spelling words.",
+       "CM Parents Handbook"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "note",
+     "text": "The page also prints TOEFL Junior bands per stage and the Cambridge series beside them; both are carried, as printed, on the next page."
+    }
+   ]
+  },
+  {
+   "title": "TOEFL Junior bands per stage, and the Cambridge series, as printed",
+   "kick": "6 · Curriculum",
+   "when": "CM Parents Handbook · page 20 · carried as printed",
+   "source": {
+    "text": "Source: CM Parents Handbook · page 20",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "cols": ["الاستماع · listening", "القراءة · reading", "اللغة والمفردات · language", "المحادثة · speaking"],
+     "corner": "Levels",
+     "rows": [
+      ["Level 1–3", "أقل من 225", "أقل من 210", "أقل من 210", "1 - 7"],
+      ["Level 4–6", "245-225", "210 - 240", "245-210", "8 - 10"],
+      ["Level 7–9", "285-250", "275-245", "275-250", "11 - 13"],
+      ["Level S · Level 0", "—", "—", "—", "—"]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "Each band is printed once and covers three levels. Kindergarten (Level S and Level 0) has no band on the page: the cell is empty, and nothing is estimated for it. The ranges keep the page’s own order: some high to low, as “245-225”, some low to high, as “210 - 240”; none is normalised."
+    },
+    {
+     "cols": ["The Cambridge series"],
+     "corner": "Levels",
+     "rows": [
+      ["Level S", "— · the cell is empty"],
+      ["Level 0", "Pre A1 Starters · كامبريدج 1"],
+      ["Level 1–3", "Pre A1 Starters to A1 Movers · كامبريدج 1 and 2"],
+      ["Level 4–6", "A2 Flyers · A2 KET for Schools · كامبريدج KET 3"],
+      ["Level 7–9", "B1 Preliminary for Schools · PET"]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "The stages as the page groups them: kindergarten, Level S and Level 0 · primary, Levels 1 to 6, with two bands · middle school, Levels 7 to 9, with one band. The Cambridge grouping carries a notch less certainty than the TOEFL numbers: it is reproduced as the page shows it, not read as a settled mapping."
+    }
+   ]
+  },
+  {
+   "title": "Home practice: pronunciation and fluency",
+   "kick": "6 · Curriculum",
+   "when": "Learning Suggestions · pages 1 and 2 · a faithful summary, nothing quoted",
+   "source": {
+    "text": "Source: Learning Suggestions (اقتراحات التحسين) · pages 1 and 2",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QPGYqjpJYr7qjAzGiBPg7Ky48akx1Z5N"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "Pronunciation starts with listening",
+       "Listen closely to a word or a sentence, then copy the sounds, the intonation and the rhythm. Careful listening is the base of careful speaking.",
+       "Learning Suggestions · page 1"
+      ],
+      [
+       "Shadowing and recording yourself",
+       "Read aloud, record it, compare your recording with the original, find the difference, and go again.",
+       "Learning Suggestions · page 1"
+      ],
+      [
+       "Five minutes every day",
+       "A short text, a picture book or song lyrics, read aloud five minutes a day, aiming at clarity, pronunciation, intonation and fluency.",
+       "Learning Suggestions · page 1"
+      ],
+      [
+       "Role play and AI practice",
+       "English conversation with family, friends or the class guide, plus voice tools such as ChatGPT voice mode and 51Talk scenario dialogues.",
+       "Learning Suggestions · page 1"
+      ],
+      [
+       "Think in English, and do not fear mistakes",
+       "Turn the inner monologue into English and describe what you see; early on, getting the idea out matters more than grammar accuracy.",
+       "Learning Suggestions · page 1"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "section",
+     "title": "Fluency: four habits"
+    },
+    {
+     "items": [
+      [
+       "1",
+       "30–60 minutes of input a day",
+       "Listen first, repeat aloud until it is solid, then shadow and retell, then say the sentence yourself."
+      ],
+      [
+       "2",
+       "Collect sentence patterns",
+       "Chunks and common phrases are collected early; vocabulary stays through repetition and real use."
+      ],
+      [
+       "3",
+       "Frequent classes",
+       "A class with a foreign teacher is the fastest route to fluency: fluency comes from speaking a lot."
+      ],
+      ["4", "Daily read-aloud", "The same habit: five minutes every day, on clarity and intonation."]
+     ],
+     "t": "steps",
+     "wrap": true
+    },
+    {
+     "t": "note",
+     "text": "The document has no usable text layer, so it was read off the page images: the meaning is solid, the wording here is ours. No sentence from it should be quoted to a parent before it is checked against the page."
+    }
+   ]
+  },
+  {
+   "title": "Home practice: vocabulary mastery",
+   "kick": "6 · Curriculum",
+   "when": "Learning Suggestions · pages 2 and 3 · a faithful summary, nothing quoted",
+   "source": {
+    "text": "Source: Learning Suggestions (اقتراحات التحسين) · pages 2 and 3",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QPGYqjpJYr7qjAzGiBPg7Ky48akx1Z5N"
+   },
+   "blocks": [
+    {
+     "t": "section",
+     "title": "Four signs a word is his"
+    },
+    {
+     "items": [
+      [
+       "1",
+       "He says it and spells it",
+       "Reads it smoothly, then covers it and writes it from memory to check the spelling."
+      ],
+      ["2", "He knows the meaning", "Gives the meaning when he sees the word."],
+      ["3", "He uses it in a sentence", "Builds at least one sentence with it."],
+      [
+       "4",
+       "He uses it in his life",
+       "Uses it naturally in real speech or writing, and understands it at once without translating."
+      ]
+     ],
+     "t": "steps",
+     "wrap": true
+    },
+    {
+     "t": "section",
+     "title": "The review cycle: the Ebbinghaus forgetting curve"
+    },
+    {
+     "items": [
+      ["1", "Day one", "Ten new words."],
+      ["2", "Day two", "Review the ten, with five new ones."],
+      ["3", "Day seven", "Review every word again."],
+      ["4", "Day thirty", "Look at the words once more to see they are still there."]
+     ],
+     "t": "steps",
+     "wrap": true
+    },
+    {
+     "items": [
+      [
+       "Learn in context",
+       "A word is learned in a sentence or a conversation, not alone: two or three sentences per word, or a short story built on five new words.",
+       "Learning Suggestions · page 3"
+      ],
+      [
+       "Grouping and mind maps",
+       "Group words by topic: food, travel, work, sport, weather. Mind maps link them in memory.",
+       "Learning Suggestions · page 3"
+      ],
+      [
+       "Picture and sound together",
+       "Combine image, video and audio with the word: see the shape, hear the sound, picture the meaning at once.",
+       "Learning Suggestions · page 3"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "note",
+     "text": "The document also carries immersion: make words part of daily life through cartoons, songs and books, with a five to ten minute quick review of old words each day."
+    }
+   ]
+  },
+  {
+   "title": "Home practice: sentence patterns",
+   "kick": "6 · Curriculum",
+   "when": "Learning Suggestions · page 4 · a faithful summary, nothing quoted",
+   "source": {
+    "text": "Source: Learning Suggestions (اقتراحات التحسين) · page 4",
+    "url": "https://alidocs.dingtalk.com/i/nodes/QPGYqjpJYr7qjAzGiBPg7Ky48akx1Z5N"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "1",
+       "Read aloud after every class",
+       "After each school lesson and each 51Talk class: review and fix it right away, read the sentences aloud until they are solid, and better still, retell the key sentences."
+      ],
+      [
+       "2",
+       "Collect the common chunks",
+       "Patterns such as I like to do, I want to do, Would you like to, I need something to do, used flexibly in speech."
+      ],
+      [
+       "3",
+       "Master the five structures",
+       "Five basic patterns carry the basic sentences with ease; everything else extends them."
+      ]
+     ],
+     "t": "steps"
+    },
+    {
+     "cols": ["Sentence", "Structure", "For"],
+     "corner": "Pattern",
+     "rows": [
+      ["1", "Birds fly.", "subject + verb", "beginners"],
+      ["2", "She likes coffee.", "subject + verb + object", "beginners"],
+      ["3", "He is smart.", "subject + verb + predicative", "beginners"],
+      [
+       "4",
+       "She gave me a gift.",
+       "subject + verb + indirect object + direct object",
+       "advanced learners"
+      ],
+      ["5", "They made me happy.", "subject + verb + object + object complement", "advanced learners"]
+     ],
+     "small": true,
+     "t": "matrix"
+    },
+    {
+     "t": "note",
+     "text": "In two places the document writes the Arabic word for “load” where it means sentence patterns; the meaning is written here, not the slip. One bullet ends at the word for “program” with no program named, and it is not filled in from our side."
+    }
+   ]
+  },
+  {
+   "title": "Questions that will be asked and are not in these documents",
+   "kick": "What the base does not answer",
+   "when": "Said as it is: there is no approved answer",
+   "source": {
+    "text": "Source: extraction index 00-INDEX",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "items": [
+      [
+       "A question the adult document raises and does not answer",
+       "CE Curriculum FAQs prints, at its very end, \"What if the class seems too easy or too hard?\" with no answer under it; the document ends there. No approved answer in that document, and the youth document's answer is not carried over.",
+       "—"
+      ],
+      [
+       "Refunds and cancellation",
+       "No text on refunds or cancellation in the documents on this desk. No approved answer; escalate.",
+       "—"
+      ],
+      ["Attendance and absence policy", "Not in these documents. No approved answer.", "—"],
+      ["Validity period and extension", "Not in these documents. No approved answer.", "—"],
+      [
+       "What happens to the classes on a freeze",
+       "The document covers the sheet and the following month only, and does not say what happens to the classes. No approved answer.",
+       "—"
+      ],
+      [
+       "Still not read",
+       "Useful Scripts.xlsx (30 sheets, needs a zoom pass over the images) · the Oral Test Levels S-6 folder (9 PDFs and a screenshots folder, not opened) · the Sales tab of the curriculum site (password-gated) · the price list tabs Freeze Count, Adult CC Referral and Kids CC Referral (not opened). Everything else is on the desk with its cards.",
+       "—"
+      ],
+      [
+       "What is not published in the prices",
+       "The unknown cells in the two KSA tabs and the Family 75 rows in GCC: said as \"not published\", never estimated.",
+       "—"
+      ]
+     ],
+     "t": "cards"
+    },
+    {
+     "t": "note",
+     "text": "Desk rule: no card without a source. A question the base cannot answer goes to the open-points list as a question with no card, and the rules owner decides."
+    }
+   ]
+  },
+  {
+   "title": "Every answer here has a source",
+   "kick": "51Talk · Answer Desk",
+   "when": "Built from the 51Talk knowledge base, and what has none is called what it is: no approved answer",
+   "source": {
+    "text": "Knowledge base: 51talk Glossary space in DingTalk · Desk rule: no card without a source.",
+    "url": "https://alidocs.dingtalk.com/i/spaces/9JOGOYZKjYveRX4Q/overview"
+   },
+   "blocks": [
+    {
+     "t": "note",
+     "text": "This desk is for the person answering the customer: the operations consultant opens it inside the call and finds the approved answer, the document it came from, and, where the base has no answer, that there is no approved answer."
+    },
+    {
+     "items": [
+      "51talk Placment Test FAQs — the placement test: six questions and answers",
+      "51talk Installments usage & Rules — installments: six scenarios, the reason, the family account check, the freeze rules",
+      "Freeze Count — freeze count by package",
+      "EC Mock Class IDs — fourteen mock class IDs",
+      "Price list — four tabs: GCC and KSA, upgrade and renew",
+      "Material knowledge — the level ladder, the four extended courses, the mission and values",
+      "CM Parents Handbook — the CEJ curriculum, lesson counts, Cambridge, spiral learning, referral rewards",
+      "CEJ Curriculum FAQs — twelve youth curriculum questions with their answers",
+      "CE Curriculum FAQs — twelve adult curriculum questions with their answers",
+      "Customer Concerns and Solutions — ten concerns and the company answer",
+      "EA Guide book — the seven upgrade call steps",
+      "Oral Test Practice Worksheets, Levels S and 0–6 — the oral test: four exercises, what each sheet carries, and its printed defects",
+      "Mahmoud (operations expert) — payment methods, not from a document"
+     ],
+     "label": "What this desk cites",
+     "t": "outcome"
+    }
+   ]
+  }
+ ]
+};
+
+</script>
+<script>
+// @ts-nocheck
+const DATA = window.DESK_DATA;
+const AR_DIACRITICS = /[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED]/g;
+const TATWEEL = /\u0640/g;
+const AR_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/g;
+function normalize(input) {
+    let s = String(input || '').toLowerCase();
+    s = s.replace(AR_DIGITS, (d) => {
+        const c = d.charCodeAt(0);
+        return String(c >= 0x06f0 ? c - 0x06f0 : c - 0x0660);
+    });
+    s = s.replace(AR_DIACRITICS, '').replace(TATWEEL, '');
+    s = s.replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+    s = s.replace(/[^\p{L}\p{N}]+/gu, ' ');
+    const words = s.split(' ').filter(Boolean).map((w) => {
+        if (w.length > 3 && w.startsWith('ال'))
+            return w.slice(2);
+        return w;
+    });
+    return words.join(' ');
+}
+const STOP = new Set(['في', 'من', 'على', 'عن', 'الى', 'إلى', 'هو', 'هي', 'the', 'a', 'an', 'of', 'to', 'in', 'on', 'is', 'and', 'for', 'with', 'لو', 'مش', 'مع', 'ان', 'أن', 'او', 'أو', 'ده', 'دي', 'عميل', 'بيقول', 'بيقولي', 'عارف', 'عليه', 'قال', 'فتره', 'لي', 'فيه', 'فيها', 'منه', 'عنه',
+    // advice and question filler: the request for a recommendation, not its subject
+    'رشحلي', 'رشح', 'ترشيح', 'تنصحني', 'انصحني', 'نصحني', 'نصيحه', 'نصايح', 'نصيحة', 'انصح',
+    'احسن', 'أحسن', 'افضل', 'أفضل', 'اعمل', 'أعمل', 'بعمل', 'أقول', 'اقول', 'ارد', 'أرد', 'اجاوب', 'أجاوب',
+    'ايه', 'إيه', 'ايه؟', 'محتاج', 'محتاجه', 'عايز', 'عاوزه', 'ممكن', 'حاجه', 'حاجة', 'حد', 'واحد',
+    'recommend', 'suggest', 'advice', 'advise', 'best', 'should', 'what', 'which', 'how', 'do',
+    'أتعامل', 'اتعامل', 'بتتعامل', 'أتصرف', 'اتصرف', 'أشرح', 'اشرح', 'أوضح', 'اوضح',
+]);
+
+// colloquial and cross-language forms mapped to one canonical token
+const SYN = {
+    'ايه': '', 'ايش': '', 'شنو': '', 'ازاي': '', 'كيف': '', 'امتي': '', 'بقى': '', 'بقا': '', 'يعني': '',
+    'عايزة': 'عايز', 'عاوز': 'عايز', 'اريد': 'عايز', 'محتاج': 'عايز', 'محتاجه': 'عايز', 'عايزين': 'عايز',
+    'ممكن': 'ينفع', 'هل': 'ينفع', 'يمكن': 'ينفع',
+    'بياخد': 'مده', 'ياخد': 'مده', 'تاخد': 'مده', 'يستغرق': 'مده', 'دقيقه': 'دقيقه', 'دقايق': 'دقيقه', 'دقيقتين': 'دقيقه',
+    'واقف': 'مشكله', 'بايظ': 'مشكله', 'مشكلة': 'مشكله', 'عطل': 'مشكله',
+    'بيدفع': 'سداد', 'يدفع': 'سداد', 'سداد': 'سداد', 'بيسأل': 'سأل', 'يسأل': 'سأل', 'بيسال': 'سأل',
+    'بيتجمد': 'تجميد', 'التجميد': 'تجميد', 'اوقف': 'ايقاف', 'يوقف': 'ايقاف', 'توقف': 'ايقاف', 'وقف': 'ايقاف',
+    'بيلغي': 'استرداد', 'يلغي': 'استرداد', 'الغاء': 'استرداد', 'استرد': 'استرداد', 'يرجع': 'استرداد',
+    'لماذا': 'سبب', 'ليه': 'سبب',
+    'كم': 'كام', 'للكبار': 'كبار', 'للصغار': 'صغار', 'ايلتس': 'ايلتس',
+    'يمتحن': 'امتحان', 'الامتحان': 'امتحان',
+    'tabby': 'تابي', 'tamara': 'تمارا', 'cash': 'كاش', 'card': 'كارت', 'credit': 'كارت', 'visa': 'كارت',
+    'installment': 'تقسيط', 'installments': 'تقسيط', 'payment': 'دفع', 'pay': 'دفع',
+    'عيله': 'family', 'عيلة': 'family', 'عيال': 'family', 'اهل': 'family', 'اسره': 'family', 'أسرة': 'family',
+    'لعيله': 'family', 'لعيلة': 'family', 'بالعيله': 'family', 'بالعيلة': 'family', 'والعيله': 'family', 'والعيلة': 'family',
+    'لاسره': 'family', 'للاسره': 'family', 'بالاسره': 'family', 'والاسره': 'family',
+    'فرد': 'individual', 'فردي': 'individual',
+    'يقسط': 'تقسيط', 'بيسقط': 'تقسيط',
+    'هفكر': 'فكر', 'سنفكر': 'فكر', 'نفكر': 'فكر', 'بفكر': 'فكر', 'هيفكر': 'فكر',
+};
+function tokens(text) {
+    return normalize(text)
+        .split(' ')
+        .map((w) => (Object.prototype.hasOwnProperty.call(SYN, w) ? SYN[w] : w))
+        .filter((w) => w && !STOP.has(w));
+}
+// topic keywords per page: the ways staff actually ask about that page
+const PAGE_KEYS = {
+    ar: [
+        [],
+        ['اختبار', 'تحديد', 'مستوي', 'امتحان', 'placement', 'test', 'level', 'مبتدئ', 'صفر', 'يقرا', 'يكتب', 'يتكلم', 'اول', 'مره', 'تمهيدي'],
+        ['تقسيط', 'اقساط', 'قسط', 'تابي', 'تمارا', 'تقسيم', 'installment', 'installments', 'tabby', 'tamara', 'split', 'link'],
+        ['سبب', 'اسباب', 'فايده', 'فائده', 'حساب', 'اسره', 'reason', 'benefit', 'family', 'account'],
+        ['تجميد', 'بيتجمد', 'يتجمد', 'تتجمد', 'ايقاف', 'تاجيل', 'ورقه', 'حصص', 'كام', 'مره', 'مرات', 'عدد', 'freeze', 'freez', 'sheet', 'classes', 'count'],
+        ['سعر', 'اسعار', 'ترقيه', 'الخليج', 'كويت', 'امارات', 'قطر', 'بحرين', 'عمان', 'درهم', 'دينار', 'باقه', 'باقات', 'كام', 'upgrade', 'price', 'gcc', 'package'],
+        ['سعر', 'اسعار', 'تجديد', 'الخليج', 'كويت', 'امارات', 'قطر', 'بحرين', 'عمان', 'درهم', 'دينار', 'باقه', 'باقات', 'كام', 'renew', 'renewal', 'price', 'gcc', 'package'],
+        ['سعر', 'اسعار', 'ترقيه', 'السعوديه', 'سعودي', 'ريال', 'باقه', 'باقات', 'كام', 'upgrade', 'price', 'ksa', 'sar', 'saudi', 'package'],
+        ['سعر', 'اسعار', 'تجديد', 'السعوديه', 'سعودي', 'ريال', 'صفقه', 'باقه', 'باقات', 'كام', 'renew', 'renewal', 'price', 'ksa', 'sar', 'deal', 'saudi', 'package'],
+        ['ec', 'mock', 'صف', 'صفوف', 'معرف', 'كود', 'class', 'id', 'مستوي', 'level'],
+        ['شفهي', 'اورال', 'oral', 'test', 'اختبار', 'شفوي', 'اجزاء', 'جزء', 'تمارين', 'تمرين', 'قراءه', 'كلمات', 'جمل', 'حوار', 'dialogue', 'reading', 'words', 'sentences', 'worksheet', 'ورقه', 'كيف', 'بيتعمل', 'بيمشي', 'structure', 'role', 'roles'],
+        ['شفهي', 'oral', 'level', 'levels', 'مستوي', 'مستويات', 'كلمات', 'جمل', 'حوار', 'dialogue', 'صفحات', 'pages', 'لقب', 'مشرف', 'المرشد', 'مرشد', 'مكرر', 'يتكرر', 'repeat', 'defect', 'عيوب', 'sentence', 'singular', 'تمارين', 'تمرين'],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        ['toefl', 'junior', 'درجات', 'نطاق', 'نطاقات', 'كامبردج', 'كامبريدج', 'cambridge', 'starters', 'movers', 'flyers', 'ket', 'pet', 'استماع', 'قراءه', 'محادثه', 'مفردات', 'bands', 'scores', 'رياض', 'اطفال', 'ابتدائيه', 'متوسطه'],
+        ['بيت', 'البيت', 'home', 'تمرين', 'نتمرن', 'practice', 'ممارسه', 'نطق', 'pronunciation', 'طلاقة', 'fluency', 'ازاي', 'اقتراحات', 'suggestions', 'shadowing', 'تسجيل', 'لياقة'],
+        ['مفردات', 'vocabulary', 'كلمات', 'حفظ', 'مراجعه', 'review', 'اينجهاوس', 'ebbinghaus', 'نسيان', 'forgetting', 'دورة', 'سياق', 'context'],
+        ['انماط', 'جمله', 'جمل', 'patterns', 'sentence', 'sentences', 'structures', 'هياكل', 'خمسة', 'five', 'basic'],
+        [],
+        []
+    ],
+    en: [
+        [],
+        ['placement', 'test', 'level', 'اختبار', 'تحديد', 'مستوي', 'امتحان'],
+        ['installment', 'installments', 'tabby', 'tamara', 'split', 'link', 'تقسيط', 'اقساط', 'قسط', 'تابي', 'تمارا', 'تقسيم'],
+        ['reason', 'benefit', 'family', 'account', 'سبب', 'فايده', 'حساب', 'اسره'],
+        ['freeze', 'freez', 'sheet', 'classes', 'count', 'تجميد', 'بيتجمد', 'ورقه', 'حصص'],
+        ['price', 'upgrade', 'gcc', 'سعر', 'اسعار', 'ترقيه', 'الخليج'],
+        ['price', 'renew', 'renewal', 'gcc', 'سعر', 'تجديد', 'الخليج'],
+        ['price', 'upgrade', 'ksa', 'sar', 'saudi', 'سعر', 'ترقيه', 'السعوديه'],
+        ['price', 'renew', 'renewal', 'ksa', 'sar', 'saudi', 'سعر', 'تجديد', 'السعوديه'],
+        ['ec', 'mock', 'class', 'id', 'level', 'معرف', 'صف'],
+        ['شفهي', 'اورال', 'oral', 'test', 'اختبار', 'شفوي', 'اجزاء', 'جزء', 'تمارين', 'تمرين', 'قراءه', 'كلمات', 'جمل', 'حوار', 'dialogue', 'reading', 'words', 'sentences', 'worksheet', 'ورقه', 'كيف', 'بيتعمل', 'بيمشي', 'structure', 'role', 'roles'],
+        ['شفهي', 'oral', 'level', 'levels', 'مستوي', 'مستويات', 'كلمات', 'جمل', 'حوار', 'dialogue', 'صفحات', 'pages', 'لقب', 'مشرف', 'المرشد', 'مرشد', 'مكرر', 'يتكرر', 'repeat', 'defect', 'عيوب', 'sentence', 'singular', 'تمارين', 'تمرين'],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        ['toefl', 'junior', 'درجات', 'نطاق', 'نطاقات', 'كامبردج', 'كامبريدج', 'cambridge', 'starters', 'movers', 'flyers', 'ket', 'pet', 'استماع', 'قراءه', 'محادثه', 'مفردات', 'bands', 'scores', 'رياض', 'اطفال', 'ابتدائيه', 'متوسطه'],
+        ['بيت', 'البيت', 'home', 'تمرين', 'نتمرن', 'practice', 'ممارسه', 'نطق', 'pronunciation', 'طلاقة', 'fluency', 'ازاي', 'اقتراحات', 'suggestions', 'shadowing', 'تسجيل', 'لياقة'],
+        ['مفردات', 'vocabulary', 'كلمات', 'حفظ', 'مراجعه', 'review', 'اينجهاوس', 'ebbinghaus', 'نسيان', 'forgetting', 'دورة', 'سياق', 'context'],
+        ['انماط', 'جمله', 'جمل', 'patterns', 'sentence', 'sentences', 'structures', 'هياكل', 'خمسة', 'five', 'basic'],
+        [],
+        []
+    ],
+};
+// card-level keywords: the ways staff ask about one specific card, Arabic and English together
+const CARD_KEYS = {
+    '1-0-0': ['trial', 'book', 'booking', 'تجريبي', 'حجز', 'حجزه', 'حصة', 'حصه'],
+    '1-0-1': ['never', 'learned', 'beginner', 'zero', 'ابتدائي', 'مبتدئ', 'تمهيدي', 'لم', 'يتعلم', 'onboarding',
+        'صفر', 'مستواه', 'اول', 'مره', 'أول', 'مرة', 'بيقرا', 'يقرا', 'يقرأ', 'قراءه', 'قراءة', 'بيقراش',
+        'يكتب', 'كتب', 'يعرف', 'بيعرف', 'مبيعرفش', 'معرفش', 'بيتكلم', 'يتكلم', 'كلام', 'انجليزي', 'إنجليزي',
+        'ابدا', 'أبدا', 'من', 'الصفر', 'سنين', 'سنه', 'سنة', 'اربع', '٤', 'لا', 'حاجه', 'حاجة', 'مش'],
+    '1-0-2': ['5', '10', '11', 'age', 'years', 'old', 'سنين', 'سنه', 'عمر', 'خمسه', 'فئه', 'عمريه', 'ينفع', 'سن'],
+    '1-0-3': ['parent', 'help', 'answer', 'مساعده', 'يساعد', 'ولي', 'الام', 'غش', 'help'],
+    '1-0-4': ['audio', 'sound', 'not', 'working', 'صوت', 'شغال', 'مش', 'مشكله', 'تكنيكال', 'استماع', 'سماع', 'واقف', 'بايظ'],
+    '1-0-5': ['result', 'after', 'share', 'consultant', 'نتيجه', 'بعد', 'مستشار', 'يشارك'],
+    '2-0-0': ['tabby', 'tamara', 'continue', 'paid', 'first', 'installment', 'تابي', 'بتابي', 'تمارا', 'بتمارا', 'يكمل', 'عايز', 'متابعه', 'قسط', 'اول', 'دفع'],
+    '2-0-1': ['new', 'package', 'old', 'continue', 'باقه', 'جديد', 'جديده', 'قديم', 'متابعه'],
+    '2-0-2': ['split', 'link', 'installment', 'تقسيم', 'سبليت', 'رابط', 'تقسيط'],
+    '2-0-3': ['old', 'tabby', 'tamara', 'link', 'قديم', 'تابي', 'تمارا', 'رابط'],
+    '2-0-4': ['split', 'finish', 'new', 'package', 'payment', 'link', 'تقسيم', 'اكمال', 'باقه', 'جديده', 'دفع', 'رابط'],
+    '2-0-5': ['freeze', 'installment', 'تجميد', 'تقسيط'],
+    '20-1-0': ['سداد', 'دفع', 'payment', 'pay', 'طريقه', 'method', 'كاش', 'cash', 'سأل', 'كارت', 'تقسيط', 'تابي', 'تمارا', 'طرق'],
+    '20-9-1': ['سداد', 'دفع', 'payment', 'pay', 'طريقه', 'method', 'كارت', 'card', 'credit', 'فيزا', 'سأل'],
+    '20-9-2': ['سداد', 'دفع', 'payment', 'pay', 'طريقه', 'method', 'تقسيط', 'installment', 'سأل'],
+    '20-9-3': ['سداد', 'دفع', 'payment', 'pay', 'طريقه', 'method', 'تابي', 'tabby', 'سأل'],
+    '20-9-4': ['سداد', 'دفع', 'payment', 'pay', 'طريقه', 'method', 'تمارا', 'tamara', 'سأل'],
+    '18-0-4': ['مستوي', 'عالي', 'سهل', 'صعب', 'طفل', 'level', 'easy', 'high', 'hard', 'كبير'],
+    '4-0-0': ['تجميد', 'freeze', 'freez', 'ورقه', 'sheet', '12', 'ايقاف', 'حصص'],
+    '27-0-0': ['كامبريدج', 'cambridge', 'صفوف', 'grades', 'يبدا', 'كام', 'مراحل'],
+    '27-0-1': ['كامبريدج', 'cambridge', 'starters', 'movers', 'flyers', 'ket', 'pet', 'يبدا', 'كام'],
+    '27-0-2': ['كامبريدج', 'cambridge', 'skills', 'مهارات', 'يبدا', 'كام'],
+    '26-1-0': ['مراحل', 'خمس', 'طفل', 'يتكلم', 'يبدا', 'شهر', 'اشهر', 'سنه', 'stage', 'months', 'silent'],
+    '26-1-1': ['مراحل', 'طفل', 'يتكلم', 'يبدا', 'شهر', 'stage', 'months'],
+    '26-1-2': ['مراحل', 'طفل', 'يتكلم', 'يبدا', 'سنه', 'سنوات', 'stage', 'years'],
+    '26-1-3': ['مراحل', 'طفل', 'يتكلم', 'يبدا', 'سنه', 'سنوات', 'stage', 'years'],
+    '26-1-4': ['مراحل', 'طفل', 'يتكلم', 'يبدا', 'سنه', 'سنوات', 'stage', 'years'],
+    '24-0-4': ['ايلتس', 'ielts', 'دورات', 'courses', 'كبار', 'adult', 'speaking'],
+    '23-0-0': ['ترشيح', 'مكافات', 'حصص', 'حصه', '20', 'referral', 'reward', 'classes', 'free'],
+    '23-0-1': ['ترشيح', 'مكافات', 'هدايا', 'هديه', 'قسيمه', 'voucher', 'gift', 'playstation', 'iphone', 'referral', 'reward', 'ريال', 'sar'],
+    '23-0-2': ['ترشيح', 'خصم', 'discount', 'referral', '45', 'صديق', 'friend'],
+    '23-0-3': ['ترشيح', 'رابط', 'referral', 'link', 'code', 'كود', 'كيف', 'ازاي', 'where'],
+    '25-0-2': ['كبار', 'كبير', 'adult', 'سهل', 'صعب', 'easy', 'hard', 'مستوي', 'level'],
+    '19-0-0': ['مده', 'دقيقه', '25', 'دقايق', 'duration', 'minutes', 'وقت', 'بتاعتنا'],
+    '1-0-2b': [],
+    '18-0-3': ['repetition', 'repeated', 'same', 'again', 'بيتكرر', 'يتكرر', 'مكرر', 'نفس', 'كلام', 'تكرار', 'ملل'],
+    '32-0-1': ['refund', 'cancel', 'cancelled', 'cancellation', 'money', 'back', 'policy', 'package', 'استرداد', 'يسترد', 'الغاء', 'ويلغي', 'فلوس', 'ارجاع', 'يرجع'],
+    '32-0-2': ['attendance', 'absence', 'حضور', 'غياب'],
+    '32-0-3': ['validity', 'extension', 'extend', 'صلاحيه', 'تمديد', 'مده'],
+    '32-0-4': ['classes', 'freeze', 'صفوف', 'حصص', 'تجميد', 'مصير'],
+    '4-1-0': ['finish', 'installments', 'اكمل', 'اقساط', 'قسط', 'كل'],
+    '4-1-1': ['sheet', 'fill', 'ورقه', 'املا', 'املأ', '12', 'حصه', 'حصص'],
+    '4-1-2': ['timing', 'july', 'end', 'الوقت', 'يوليو', 'نهايه', 'شهر'],
+    '4-1-3': ['return', 'next', 'month', 'august', 'العوده', 'تعود', 'الشهر', 'التالي', 'اغسطس'],
+    '11-0-0': ['شفهي', 'oral', 'اختبار', 'كلمات', 'قراءه', 'تمرين', 'words'],
+    '11-0-1': ['شفهي', 'oral', 'اختبار', 'معني', 'شرح', 'كلمه', 'meaning'],
+    '11-0-2': ['شفهي', 'oral', 'اختبار', 'جمل', 'قراءه', 'sentences'],
+    '11-0-3': ['شفهي', 'oral', 'اختبار', 'حوار', 'dialogue', 'تمثيل'],
+    '12-0-0': ['شفهي', 'oral', 'مستوي', 'level', 'ورقه', 'جمل', 'كلمات', 'حوار'],
+    '12-0-1': ['شفهي', 'oral', 'مستوي', 'level', 'ورقه', 'جمل', 'كلمات', 'حوار'],
+    '12-0-2': ['شفهي', 'oral', 'مستوي', 'level', 'ورقه', 'جمل', 'كلمات', 'حوار'],
+    '12-0-3': ['شفهي', 'oral', 'مستوي', 'level', 'ورقه', 'جمل', 'كلمات', 'حوار'],
+    '12-0-4': ['شفهي', 'oral', 'مستوي', 'level', 'ورقه', 'جمل', 'كلمات', 'حوار'],
+    '12-0-5': ['شفهي', 'oral', 'مستوي', 'level', 'ورقه', 'جمل', 'كلمات', 'حوار'],
+    '12-0-6': ['شفهي', 'oral', 'مستوي', 'level', 'ورقه', 'جمل', 'كلمات', 'حوار'],
+    '12-0-7': ['شفهي', 'oral', 'مستوي', 'level', 'ورقه', 'جمل', 'كلمات', 'حوار'],
+    '12-3-0': ['شفهي', 'oral', 'عيوب', 'مكرر', 'يتكرر', 'level', 'جمل', 'كلمات'],
+    '12-3-1': ['شفهي', 'oral', 'عيوب', 'مكرر', 'يتكرر', 'level', 'جمل', 'كلمات'],
+    '12-3-2': ['شفهي', 'oral', 'عيوب', 'مكرر', 'يتكرر', 'level', 'جمل', 'كلمات'],
+    '12-3-3': ['شفهي', 'oral', 'عيوب', 'مكرر', 'يتكرر', 'level', 'جمل', 'كلمات'],
+    '12-3-4': ['شفهي', 'oral', 'عيوب', 'مكرر', 'يتكرر', 'level', 'جمل', 'كلمات'],
+    '12-3-5': ['شفهي', 'oral', 'عيوب', 'مكرر', 'يتكرر', 'level', 'جمل', 'كلمات'],
+    '12-3-6': ['شفهي', 'oral', 'عيوب', 'مكرر', 'يتكرر', 'level', 'جمل', 'كلمات'],
+    '5-0-7': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '5-0-8': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '5-0-9': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '5-0-10': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '5-0-11': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '5-0-12': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '5-0-13': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '5-0-14': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '5-0-15': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '5-0-16': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '6-0-7': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '6-0-8': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '6-0-9': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '6-0-10': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '6-0-11': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '6-0-12': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '6-0-13': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '6-0-14': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '6-0-15': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '6-0-16': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '7-0-7': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '7-0-8': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '7-0-9': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '7-0-10': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '7-0-11': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '7-0-12': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '7-0-13': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '7-0-14': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '7-0-15': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '7-0-16': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '8-0-7': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '8-0-8': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '8-0-9': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '8-0-10': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '8-0-11': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'اتنين', 'طفلين', '2'],
+    '8-0-12': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '8-0-13': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '8-0-14': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '8-0-15': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '8-0-16': ['عيله', 'عيلة', 'family', 'اسره', 'أسرة', 'عيال', 'تلاته', 'ثلاثه', 'تلات', '3'],
+    '29-0-0': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '29-0-1': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '29-0-2': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '29-0-3': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '29-0-4': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '29-2-0': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '29-2-1': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '29-2-2': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '29-2-3': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '30-1-0': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '30-1-1': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '30-1-2': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '30-1-3': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '30-3-0': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '30-3-1': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '30-3-2': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '30-3-3': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '30-4-0': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '30-4-1': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '30-4-2': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '31-0-0': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '31-0-1': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '31-0-2': ['بيت', 'البيت', 'نتمرن', 'ازاي', 'home', 'practice', 'ممارسه', 'تمرين', 'اقتراحات', 'suggestions'],
+    '28-0-0': ['toefl', 'junior', 'درجات', 'نطاق', 'نطاقات', 'كامبريدج', 'كامبردج', 'cambridge', 'scores', 'bands'],
+    '28-0-1': ['toefl', 'junior', 'درجات', 'نطاق', 'نطاقات', 'كامبريدج', 'كامبردج', 'cambridge', 'scores', 'bands'],
+    '28-0-2': ['toefl', 'junior', 'درجات', 'نطاق', 'نطاقات', 'كامبريدج', 'كامبردج', 'cambridge', 'scores', 'bands'],
+    '28-0-3': ['toefl', 'junior', 'درجات', 'نطاق', 'نطاقات', 'كامبريدج', 'كامبردج', 'cambridge', 'scores', 'bands'],
+    '28-2-0': ['toefl', 'junior', 'درجات', 'كامبريدج', 'كامبردج', 'cambridge', 'starters', 'movers', 'flyers', 'ket', 'pet'],
+    '28-2-1': ['toefl', 'junior', 'درجات', 'كامبريدج', 'كامبردج', 'cambridge', 'starters', 'movers', 'flyers', 'ket', 'pet'],
+    '28-2-2': ['toefl', 'junior', 'درجات', 'كامبريدج', 'كامبردج', 'cambridge', 'starters', 'movers', 'flyers', 'ket', 'pet'],
+    '28-2-3': ['toefl', 'junior', 'درجات', 'كامبريدج', 'كامبردج', 'cambridge', 'starters', 'movers', 'flyers', 'ket', 'pet'],
+    '28-2-4': ['toefl', 'junior', 'درجات', 'كامبريدج', 'كامبردج', 'cambridge', 'starters', 'movers', 'flyers', 'ket', 'pet'],
+};
+// topic keywords for the pages added from the second batch of documents
+const EXTRA = {
+    10: ['منهج', 'مستويات', 'مستوي', 'level', 'levels', 'cefr', 'حصص', 'عمر', 'curriculum', 'ladder', 'kids', 'اطفال', 'منصه', 'platform', 'ماشيه', 'عليه', 'كورس', 'المنهج'],
+    13: ['دورات', 'كورسات', 'دوره', 'course', 'courses', 'nce', 'new', 'concept', 'grammar', 'phonics', 'قواعد', 'صوتيات', 'نصائح', 'tips', '36', 'منصه', 'platform'],
+    14: ['مهمه', 'mission', 'قيم', 'values', 'قيمه', 'company', 'شركه', 'ثقافه', 'culture'],
+    15: ['cej', 'كامبريدج', 'cambridge', 'فلسفه', 'philosophy', 'منهج', 'curriculum', 'دروس', 'lessons', 'كلاسيكيه', 'منصه', 'platform', 'المنهج'],
+    16: ['حلزوني', 'spiral', 'تكرار', 'repetition', 'طعام', 'food', 'تدرج', 'بيتكرر', 'يتكرر', 'مكرر', 'نفس', 'كلام'],
+    17: ['مكالمه', 'call', 'خطوات', 'steps', 'ابجريد', 'upgrade', 'ice', 'closing', 'اعتراض', 'objection', 'سكريبت', 'script'],
+    18: ['شكوي', 'شكاوى', 'اعتراض', 'concern', 'concerns', 'complaint', 'مشكله', 'problem', 'حل', 'solution', 'معالجه', 'handle', 'بيتكرر', 'يتكرر', 'مكرر', 'نفس', 'كلام'],
+    19: ['شكوي', 'شكاوى', 'اعتراض', 'concern', 'concerns', 'complaint', 'مشكله', 'problem', 'حل', 'solution', 'معالجه', 'handle', 'بيتكرر', 'يتكرر', 'مكرر', 'نفس', 'كلام', 'ملل'],
+    20: ['دفع', 'طرق', 'payment', 'pay', 'methods', 'method', 'كاش', 'كارت', 'فيزا', 'تابي', 'تمارا', 'سداد', 'تقسيط', 'cash', 'card', 'installment', 'سأل'],
+    11: ['شفهي', 'اورال', 'oral', 'اختبار', 'شفوي', 'تمارين', 'تمرين', 'قراءه', 'كلمات', 'جمل', 'حوار', 'dialogue', 'كيف', 'بيتعمل', 'worksheet', 'structure'],
+    12: ['شفهي', 'oral', 'level', 'levels', 'مستوي', 'مستويات', 'كلمات', 'جمل', 'حوار', 'dialogue', 'صفحات', 'لقب', 'مشرف', 'مرشد', 'مكرر', 'يتكرر', 'عيوب', 'sentence'],
+    32: ['استرداد', 'الغاء', 'حضور', 'غياب', 'صلاحيه', 'تمديد', 'refund', 'cancel', 'cancellation', 'attendance', 'absence', 'validity', 'extension', 'policy'],
+    28: ['toefl', 'junior', 'درجات', 'نطاق', 'كامبردج', 'كامبريدج', 'cambridge', 'starters', 'movers', 'flyers', 'ket', 'pet', 'bands', 'scores'],
+    29: ['بيت', 'البيت', 'home', 'نتمرن', 'practice', 'نطق', 'pronunciation', 'طلاقة', 'fluency', 'اقتراحات', 'suggestions'],
+    30: ['مفردات', 'vocabulary', 'كلمات', 'حفظ', 'مراجعه', 'review', 'اينجهاوس', 'ebbinghaus', 'نسيان'],
+    31: ['انماط', 'جمل', 'patterns', 'sentence', 'structures', 'هياكل', 'خمسة'],
+};
+function blockText(b) {
+    const parts = [];
+    if (b.text)
+        parts.push(b.text);
+    if (b.title)
+        parts.push(b.title);
+    if (b.label)
+        parts.push(b.label);
+    if (b.cols)
+        parts.push(b.cols.join(' '));
+    if (b.rows)
+        b.rows.forEach((r) => parts.push(r.join(' ')));
+    if (b.items)
+        b.items.forEach((it) => parts.push(Array.isArray(it) ? it.join(' ') : String(it)));
+    if (b.branches)
+        b.branches.forEach((br) => parts.push(br.join(' ')));
+    return parts.join(' ');
+}
+function itemText(b, it) {
+    if (Array.isArray(it))
+        return it.join(' ');
+    return String(it);
+}
+function collect(lang) {
+    const out = [];
+    DATA[lang].forEach((page, pi) => {
+        // the cover and the closing card name the sources; they are not answers
+        if (pi === 0 || pi === DATA[lang].length - 1)
+            return;
+        page.blocks.forEach((b, bi) => {
+            if (b.t === 'cards' || b.t === 'objections' || b.t === 'steps' || b.t === 'matrix' || b.t === 'outcome') {
+                (b.items || b.rows || []).forEach((it, ii) => {
+                    const extra = CARD_KEYS[`${pi}-${bi}-${ii}`] || [];
+                    out.push({ page: pi, block: bi, item: ii, kind: b.t, title: Array.isArray(it) ? it[0] : String(it), text: itemText(b, it), cardKeys: new Set(tokens(extra.join(' '))), pageKeys: new Set(tokens((PAGE_KEYS[lang][pi] || []).concat(EXTRA[pi] || []).join(' '))) });
+                });
+            }
+        });
+    });
+    return out;
+}
+const INDEX = { ar: collect('ar'), en: collect('en') };
+INDEX.ar.forEach((it) => { it.toks = new Set(tokens(it.text)); });
+INDEX.en.forEach((it) => { it.toks = new Set(tokens(it.text)); });
+function stem(w) {
+    if (w.length > 4) {
+        for (const suf of ['ات', 'ين', 'ون', 'ها', 'هم']) {
+            if (w.endsWith(suf) && w.length - suf.length >= 3)
+                return w.slice(0, -suf.length);
+        }
+    }
+    if (w.length > 5 && w.endsWith('ed'))
+        return w.slice(0, -2);
+    return w;
+}
+const THRESHOLD = 0.25;
+const MARKET_WORDS = ['ksa', 'saudi', 'السعوديه', 'سعوديه', 'سعودي', 'ريال', 'sar', 'gcc', 'الخليج', 'خليج', 'كويت', 'امارات', 'قطر', 'بحرين', 'عمان', 'درهم', 'دينار', 'aed', 'omr', 'kwd', 'qar', 'bhd'];
+const PRICE_WORDS = ['سعر', 'اسعار', 'price', 'كام', 'باقه', 'باقات', 'باكدج', 'package', 'تكلفه'];
+const KSA_PAGES = [7, 8];
+const GCC_PAGES = [5, 6];
+function search(query) {
+    const q = tokens(query).map(stem);
+    if (!q.length)
+        return { results: [], q: [] };
+    const scored = [];
+    ['ar', 'en'].forEach((lang) => {
+        INDEX[lang].forEach((it) => {
+            let hit = 0;
+            let score = 0;
+            let keyScore = 0;
+            const toks = Array.from(it.toks).map(stem);
+            const ck = Array.from(it.cardKeys).map(stem);
+            const pk = Array.from(it.pageKeys).map(stem);
+            const near = (arr, w) => arr.some((t) => t.length > 3 && (t.startsWith(w) || w.startsWith(t)));
+            q.forEach((w) => {
+                let wgt = 0;
+                if (toks.includes(w))
+                    wgt = 3;
+                else if (ck.includes(w)) {
+                    wgt = 4.0;
+                    keyScore += 1;
+                }
+                else if (pk.includes(w))
+                    wgt = 1;
+                else if (w.length > 3 && near(toks, w))
+                    wgt = 1.6;
+                else if (w.length > 3 && near(ck, w)) {
+                    wgt = 1.6;
+                    keyScore += 1;
+                }
+                else if (w.length > 3 && near(pk, w))
+                    wgt = 0.7;
+                if (wgt) {
+                    hit += 1;
+                    score += wgt;
+                }
+            });
+            if (q.includes('family') && toks.includes('family'))
+                score += 6;
+            if (q.includes('individual') && toks.includes('individual'))
+                score += 6;
+            const coverage = hit / q.length;
+            const value = score / (3 * Math.min(q.length, 4));
+            if (coverage >= 0.4 && value >= THRESHOLD)
+                scored.push({ key: `${it.page}-${it.block}-${it.item}`, page: it.page, block: it.block, item: it.item, kind: it.kind, lang, score: value, coverage, keyScore });
+        });
+    });
+    scored.sort((a, b) => b.score - a.score || b.keyScore - a.keyScore || b.coverage - a.coverage);
+    const seen = new Set();
+    const best = scored.filter((r) => (seen.has(r.key) ? false : (seen.add(r.key), true))).slice(0, 3);
+    // a price question with no market named: show both markets rather than pick one silently
+    const hasMarket = q.some((w) => MARKET_WORDS.includes(w));
+    const isPrice = q.some((w) => PRICE_WORDS.includes(w));
+    if (!hasMarket && isPrice && best.length && [5, 6, 7, 8].includes(best[0].page)) {
+        const pick = (pages) => scored.find((r) => pages.includes(r.page) && /^\d{2,3}$/.test(String(r.key.split('-')[2] === undefined ? '' : '')) === false && pages.includes(r.page));
+        const ksa = scored.find((r) => KSA_PAGES.includes(r.page));
+        const gcc = scored.find((r) => GCC_PAGES.includes(r.page));
+        if (ksa && gcc) {
+            return { results: [{ ...ksa, market: 'ksa' }, { ...gcc, market: 'gcc' }], q, noMarket: true };
+        }
+    }
+    return { results: best, q };
+}
+// resolve a result to the card in the language on screen (identical page/block/item order in both sets)
+function cardFor(result, lang) {
+    const page = DATA[lang][result.page];
+    if (!page)
+        return null;
+    const b = page.blocks[result.block];
+    if (!b)
+        return null;
+    const rows = b.items || b.rows || [];
+    const it = rows[result.item];
+    if (!it)
+        return null;
+    return { page, block: b, item: it, kind: b.t };
+}
+// ---------------------------------------------------------------------------
+// Discrimination: when a question comes back empty, say which of two things it
+// is. A content gap is not in the loaded material at all. A matching failure is
+// in the material but the wording missed it, and that one is ours to fix.
+// ---------------------------------------------------------------------------
+const TOPIC_DOCS = [
+    { toks: ['سعر', 'اسعار', 'باقه', 'باقات', 'price', 'package', 'ريال', 'درهم'], doc: 'Price list (GCC / KSA Upgrade and Renew tabs)' },
+    { toks: ['تقسيط', 'قسط', 'اقساط', 'تابي', 'تمارا', 'installment', 'tabby', 'tamara'], doc: '51talk Installments usage & Rules' },
+    { toks: ['تجميد', 'ايقاف', 'freeze'], doc: 'Freeze Count sheet' },
+    { toks: ['اختبار', 'تحديد', 'مستوي', 'placement', 'level'], doc: '51talk Placement Test FAQs' },
+    { toks: ['منهج', 'درس', 'دروس', 'مستويات', 'curriculum', 'lesson'], doc: 'Material knowledge (Academic tab)' },
+    { toks: ['شفهي', 'اورال', 'oral', 'worksheet'], doc: 'Oral Test Practice Worksheets folder' },
+    { toks: ['شهاده', 'شهادات', 'certificate'], doc: 'Certificate templates and Certificate folder' },
+    { toks: ['سكريبت', 'سكربت', 'script', 'scripts'], doc: 'Useful Scripts workbook' },
+    { toks: ['اعتراض', 'objection', 'شكوي', 'complaint'], doc: 'Customer Concerns and Solutions' },
+    { toks: ['ولي', 'الاهل', 'handbook', 'parent'], doc: 'CM Parents Handbook' },
+    { toks: ['ترقيه', 'تجديد', 'upgrade', 'renewal', 'مكالمه', 'call'], doc: 'EA Guide book (upgrade and renewal calls)' },
+    { toks: ['ec', 'mock', 'صف'], doc: 'EC Mock Class IDs' },
+];
+const PAGE_DF = (() => {
+    const df = {};
+    ['ar', 'en'].forEach((lang) => {
+        INDEX[lang].forEach((it) => {
+            const set = new Set([...Array.from(it.toks), ...Array.from(it.cardKeys)]);
+            set.forEach((w) => { (df[w] = df[w] || new Set()).add(lang + ':' + it.page); });
+        });
+    });
+    const out = {};
+    Object.keys(df).forEach((k) => { out[k] = df[k].size; });
+    return out;
+})();
+function allTokensOf(it) {
+    return [it.toks, it.cardKeys, it.pageKeys];
+}
+const TOPIC = new Set();
+['ar', 'en'].forEach((lang) => {
+    INDEX[lang].forEach((it) => {
+        it.pageKeys.forEach((w) => TOPIC.add(stem(w)));
+        it.cardKeys.forEach((w) => TOPIC.add(stem(w)));
+    });
+});
+function topicalOf(query) {
+    const q = tokens(query).map(stem);
+    return q.map((w) => ({ w, topical: TOPIC.has(w) }));
+}
+// the same scoring as search(), but with no threshold cut: the best candidates
+// a miss came close to, which is how a matching failure is told from a gap.
+const CARD_DF = (() => {
+    const df = {};
+    ['ar', 'en'].forEach((lang) => {
+        INDEX[lang].forEach((it) => {
+            it.cardKeys.forEach((w) => { df[w] = (df[w] || 0) + 1; });
+        });
+    });
+    return df;
+})();
+function rankAll(query) {
+    const q = tokens(query).map(stem);
+    if (!q.length)
+        return [];
+    const scored = [];
+    ['ar', 'en'].forEach((lang) => {
+        INDEX[lang].forEach((it) => {
+            let hit = 0;
+            let score = 0;
+            let cardHits = 0;
+            const toks = Array.from(it.toks).map(stem);
+            const ck = Array.from(it.cardKeys).map(stem);
+            const pk = Array.from(it.pageKeys).map(stem);
+            const near = (arr, w) => arr.some((t) => t.length > 3 && (t.startsWith(w) || w.startsWith(t)));
+            q.forEach((w) => {
+                let wgt = 0;
+                const onCard = ck.includes(w) && (CARD_DF[w] || 0) <= 4;
+                if (toks.includes(w))
+                    wgt = 3;
+                else if (ck.includes(w))
+                    wgt = 4.0;
+                else if (pk.includes(w))
+                    wgt = 1;
+                else if (w.length > 3 && near(toks, w))
+                    wgt = 1.6;
+                else if (w.length > 3 && near(ck, w))
+                    wgt = 1.6;
+                else if (w.length > 3 && near(pk, w))
+                    wgt = 0.7;
+                if (onCard)
+                    cardHits += 1;
+                if (wgt) {
+                    hit += 1;
+                    score += wgt;
+                }
+            });
+            const coverage = hit / q.length;
+            const value = score / (3 * Math.min(q.length, 4));
+            if (hit)
+                scored.push({ page: it.page, block: it.block, item: it.item, coverage, value, cardHits, title: it.title });
+        });
+    });
+    scored.sort((a, b) => b.value - a.value || b.coverage - a.coverage);
+    return scored;
+}
+function diagnose(query) {
+    const q = tokens(query).map(stem);
+    if (!q.length)
+        return { bucket: 'empty', q };
+    const found = search(query);
+    if (found.results && found.results.length)
+        return { bucket: 'answered', q, results: found.results };
+    const ranked = rankAll(query);
+    const best = ranked[0];
+    const near = ranked.slice(0, 3).map((r) => ({ page: r.page, title: (DATA.ar[r.page] && DATA.ar[r.page].title) || '', coverage: r.coverage }));
+    if (!best) {
+        const docs = [];
+        TOPIC_DOCS.forEach((t) => {
+            if (q.some((w) => t.toks.some((x) => x === w || (x.length > 3 && w.startsWith(x)))))
+                docs.push(t.doc);
+        });
+        return { bucket: 'content', q, docs: docs.slice(0, 3), near: [] };
+    }
+    // a curated card keyword matched: the material has a card on this subject,
+    // so the wording missed it rather than the material lacking it
+    if (best.cardHits >= 1 && best.coverage >= 0.2)
+        return { bucket: 'matching', q, near, best: { page: best.page, cardHits: best.cardHits, coverage: best.coverage } };
+    if (best.coverage >= 0.5)
+        return { bucket: 'unsure', q, near, best: { page: best.page, cardHits: best.cardHits, coverage: best.coverage } };
+    const docs = [];
+    TOPIC_DOCS.forEach((t) => {
+        if (q.some((w) => t.toks.some((x) => x === w || (x.length > 3 && w.startsWith(x)))))
+            docs.push(t.doc);
+    });
+    return { bucket: 'content', q, docs: docs.slice(0, 3), near };
+}
+
+window.DeskSearch = { normalize, search, cardFor, diagnose, rankAll, topicalOf, THRESHOLD };
+
+</script>
+<script>
+// The questions the desk could not answer, kept on this device between visits.
+// Three states, never two: answered, content gap, matching failure - plus the
+// honest "not sure", which keeps the question rather than guessing at a bucket.
+const KEY = 'ad.pending.v1';
+// The hosted File runs inside a sandboxed frame without allow-same-origin, so
+// localStorage throws here. Keep the list in memory for the session, and let the
+// copy control plus the send-to-owner button carry it out of the page.
+let memory = [];
+let storageWorks = null;
+function canStore() {
+    if (storageWorks !== null)
+        return storageWorks;
+    try {
+        localStorage.setItem('__probe', '1');
+        localStorage.removeItem('__probe');
+        storageWorks = true;
+    }
+    catch (e) {
+        storageWorks = false;
+    }
+    return storageWorks;
+}
+function storageAvailable() {
+    return canStore();
+}
+function loadPending() {
+    if (!canStore())
+        return memory.slice();
+    try {
+        const raw = localStorage.getItem(KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+    }
+    catch (e) {
+        return memory.slice();
+    }
+}
+function savePending(items) {
+    memory = items.slice(-300);
+    if (!canStore())
+        return false;
+    try {
+        localStorage.setItem(KEY, JSON.stringify(memory));
+        return true;
+    }
+    catch (e) {
+        return false;
+    }
+}
+function addPending(item) {
+    const all = loadPending();
+    const q = item.q.trim().toLowerCase();
+    if (all.some((x) => x.q.trim().toLowerCase() === q))
+        return all;
+    const next = all.concat([item]);
+    savePending(next);
+    return next;
+}
+function dropPending(id) {
+    const next = loadPending().filter((x) => x.id !== id);
+    savePending(next);
+    return next;
+}
+function clearPending() {
+    savePending([]);
+    return [];
+}
+function pendingAsText(items) {
+    return items
+        .map((x) => `${x.at}\t${x.bucket}\t${x.q}${x.docs && x.docs.length ? '\t' + x.docs.join(' / ') : ''}`)
+        .join('\n');
+}
+function counts(items) {
+    const out = { total: items.length, answered: 0, content: 0, matching: 0, unsure: 0 };
+    items.forEach((x) => { out[x.bucket] = (out[x.bucket] || 0) + 1; });
+    return out;
+}
+
+window.DeskPending = { storageAvailable, loadPending, savePending, addPending, dropPending, clearPending, pendingAsText, counts };
+
+</script>
+<script>
+/* Answer Desk: the page itself. You do not need to edit this file to change answers. */
+(function () {
+    var DATA = window.DESK_DATA;
+    var S = window.DeskSearch;
+    var P = window.DeskPending;
+
+    var TXT = {
+        ar: {
+            title: 'مكتب الإجابات: جواب معتمد لكل سؤال',
+            fact: DATA.ar.length + ' صفحة · عربي وإنجليزي',
+            intro: 'كل جواب هنا مقتبس من مستند في قاعدة معرفة 51Talk، واسم المستند ورابطه على كل بطاقة. وحيث لا يوجد جواب معتمد في القاعدة، تقول البطاقة ذلك.',
+            search: 'ابحث عن سؤال أو كلمة',
+            empty: 'لا يوجد في هذا المكتب ما يطابق هذا البحث.',
+            source: 'المصدر',
+            count: function (n, m) { return n + ' من ' + m + ' صفحة'; },
+            all: 'المكتب كله',
+            closing: 'قاعدة المكتب: بطاقة بلا مصدر لا تُنشر · وما لا جواب له في القاعدة يُقال إنه بلا جواب معتمد.',
+            tabDesk: 'المكتب',
+            tabPending: 'الأسئلة المعلّقة',
+            tabSources: 'مصادر المعرفة',
+            pendIntro: 'كل سؤال لم يجد جوابًا معتمدًا يُحفظ هنا ويُعاد على الفهرس في كل تحديث للمكتب. والقائمة تُحفظ على جهازك إن كان المتصفح يسمح، وإلا فعيش مع الجلسة: انسخها قبل أن تُغلق الصفحة.',
+            pendEmpty: 'لا يوجد سؤال معلّق بعد. حين يسأل أحد سؤالًا لا جواب له، يظهر هنا.',
+            pendCounts: 'المجموع',
+            pendAnswered: 'صار له جواب',
+            pendGap: 'ناقص من المادة',
+            pendMatching: 'موجود وصياغته أخطأت',
+            pendUnsure: 'لا أدري',
+            pendCopy: 'انسخ القائمة',
+            pendCopied: 'نُسخت القائمة',
+            pendRemove: 'احذف',
+            pendClear: 'امسح القائمة',
+            gapTitle: 'ناقص من المادة',
+            gapBody: 'هذا السؤال لا يوجد له جواب في المواد المحمّلة. سُجّل، ويُعاد على كل تحديث للمكتب.',
+            gapDoc: 'المستند الذي سيحسمه',
+            matchTitle: 'موجود في المادة، والصياغة أخطأته',
+            matchBody: 'المادة فيها ما يجيب عن هذا، لكن البحث لم يصل إليه. هذا خلل عندنا لا عندك، والسؤال محفوظ.',
+            unsureTitle: 'لا أدري',
+            unsureBody: 'لا أستطيع أن أقول أهذا ناقص من المادة أم موجود وصياغته أخطأته. السؤال محفوظ على أي حال.',
+            kept: 'محفوظ في قائمة المعلّقة',
+            pendSession: 'المتصفح لا يسمح بالتخزين على الجهاز، فالقائمة تعيش مع الجلسة: انسخها قبل أن تُغلق الصفحة.',
+            srcIntro: 'ضع هنا رابط مستند من قاعدة المعرفة، واسمه، وسطرًا واحدًا عمّا يجيب. لا تُقرأ الروابط مباشرة: ما يُرسل هنا يصل إلى المسؤول كطلب قيد المراجعة، ويُحوَّل إلى بطاقات بعد التأكد من المستند.',
+            ownerOnly: 'إضافة المصادر تظهر لمالك هذا المكتب فقط.',
+            closest: 'أقرب إجابة',
+            approx: 'مطابقة تقريبية',
+            back: 'الصورة الكاملة',
+            noMarket: 'السؤال لم يحدد السوق، فالسعران معروضان: السعودية والخليج. اختر سوق العميل قبل أن تقتبس رقمًا.',
+            marketKsa: 'السعودية',
+            marketGcc: 'الخليج'
+        },
+        en: {
+            title: 'Answer Desk: one approved answer per question',
+            fact: DATA.en.length + ' pages · Arabic and English',
+            intro: "Every answer here is quoted from a document in 51Talk's knowledge base, with the document named and linked on the card. Where the base has no approved answer, the card says so.",
+            search: 'Search a question or a word',
+            empty: 'Nothing in this desk matches that search.',
+            source: 'Source',
+            count: function (n, m) { return n + ' of ' + m + ' pages'; },
+            all: 'The whole desk',
+            closing: 'Desk rule: no card without a source · and what the base cannot answer is called what it is: no approved answer.',
+            tabDesk: 'The desk',
+            tabPending: 'Pending questions',
+            tabSources: 'Knowledge sources',
+            pendIntro: 'Every question with no approved answer is kept here and re-run against the index at every update of the desk. The list is saved on this device when the browser allows it, and lives with the session when it does not.',
+            pendEmpty: 'No pending question yet. When someone asks something the desk cannot answer, it appears here.',
+            pendCounts: 'Total',
+            pendAnswered: 'answered now',
+            pendGap: 'missing from the material',
+            pendMatching: 'in the material, wording missed',
+            pendUnsure: 'not sure',
+            pendCopy: 'Copy the list',
+            pendCopied: 'List copied',
+            pendRemove: 'Remove',
+            pendClear: 'Clear the list',
+            gapTitle: 'Missing from the material',
+            gapBody: 'Nothing in the loaded material answers this. It is saved, and it is re-run at every update of the desk.',
+            gapDoc: 'The document that would settle it',
+            matchTitle: 'In the material, and the wording missed it',
+            matchBody: 'The material answers this, but the search did not reach it. That is our defect, not yours, and the question is kept.',
+            unsureTitle: 'Not sure',
+            unsureBody: 'I cannot say whether this is missing from the material or phrased differently. The question is kept either way.',
+            kept: 'Kept in the pending list',
+            pendSession: 'This browser cannot store on the device, so the list lives with the session: copy it before closing the page.',
+            srcIntro: 'Paste a link to a knowledge base document, its name, and one line on what it answers. Links are not read live: what you send reaches the owner as a request held for review, and becomes cards once the document is checked.',
+            ownerOnly: 'Adding sources shows only to the owner of this desk.',
+            closest: 'Closest answer',
+            approx: 'approximate match',
+            back: 'The whole picture',
+            noMarket: 'The question did not name a market, so both are shown: Saudi Arabia and the GCC. Pick the customer market before quoting a number.',
+            marketKsa: 'Saudi Arabia',
+            marketGcc: 'GCC'
+        }
+    };
+
+    var lang = 'ar';
+    var tab = 'desk';
+    var q = '';
+    var copied = false;
+
+    function esc(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    var LATRUN = /[«"]?\s*[A-Za-z][^\u0621-\u064A\n]*?(?=[\u0621-\u064A]|$)/g;
+    function bi(text) {
+        var t = esc(text);
+        var out = '';
+        var last = 0;
+        var m;
+        LATRUN.lastIndex = 0;
+        while ((m = LATRUN.exec(t)) !== null) {
+            if (m.index > last) out += t.slice(last, m.index);
+            out += '<bdi dir="ltr">' + m[0].trim() + '</bdi>';
+            last = m.index + m[0].length;
+        }
+        if (last < t.length) out += t.slice(last);
+        return out;
+    }
+
+    function textOf(b) {
+        var parts = [];
+        if (b.text) parts.push(b.text);
+        if (b.title) parts.push(b.title);
+        if (b.label) parts.push(b.label);
+        if (b.cols) parts.push(b.cols.join(' '));
+        if (b.rows) b.rows.forEach(function (r) { parts.push(r.join(' ')); });
+        if (b.items) b.items.forEach(function (it) { parts.push(Array.isArray(it) ? it.join(' ') : String(it)); });
+        if (b.branches) b.branches.forEach(function (br) { parts.push(br.join(' ')); });
+        return parts.join(' ');
+    }
+
+    function blockHTML(b) {
+        if (b.t === 'whole') {
+            var brs = (b.branches || []).map(function (br) {
+                return '<div class="ad-br"><div class="ad-brt">' + bi(br[0]) + '</div><div class="ad-brh">' + bi(br[1]) + '</div></div>';
+            }).join('');
+            return '<div class="ad-whole">' + (b.label ? '<div class="ad-lab">' + bi(b.label) + '</div>' : '') +
+                '<p>' + bi(b.text || '') + '</p><div class="ad-brs">' + brs + '</div></div>';
+        }
+        if (b.t === 'figures') {
+            return '<div class="ad-figs">' + (b.items || []).map(function (it) {
+                return '<div class="ad-fig"><div class="ad-fign">' + bi(it[0]) + '</div><div class="ad-figl">' + bi(it[1]) + '</div></div>';
+            }).join('') + '</div>';
+        }
+        if (b.t === 'section') return '<h3 class="ad-h3">' + bi(b.title) + '</h3>';
+        if (b.t === 'note') return '<div class="ad-note">' + bi(b.text || '') + '</div>';
+        if (b.t === 'steps') {
+            return '<div class="ad-steps">' + (b.items || []).map(function (it) {
+                return '<div class="ad-step"><div class="ad-stepn">' + bi(it[0]) + '</div><div class="ad-stept">' + bi(it[1]) + '</div><div class="ad-stepx">' + bi(it[2]) + '</div></div>';
+            }).join('') + '</div>';
+        }
+        if (b.t === 'cards' || b.t === 'objections') {
+            return '<div class="ad-cards">' + (b.items || []).map(function (it) {
+                return '<div class="ad-card"><div class="ad-q">' + bi(it[0]) + '</div><div class="ad-a">' + bi(it[1]) + '</div>' +
+                    (it[2] && it[2] !== '—' ? '<div class="ad-tag">' + bi(it[2]) + '</div>' : '') + '</div>';
+            }).join('') + '</div>';
+        }
+        if (b.t === 'outcome') {
+            return '<div class="ad-out"><div class="ad-outl">' + bi(b.label) + '</div>' + (b.items || []).map(function (x, i) {
+                return '<div class="ad-outi"><span class="ad-outn">' + (i + 1) + '</span><span>' + bi(x) + '</span></div>';
+            }).join('') + '</div>';
+        }
+        if (b.t === 'matrix') {
+            var cols = b.cols || [];
+            var style = 'grid-template-columns:minmax(9rem,1.6fr) repeat(' + Math.max(cols.length, 1) + ',minmax(0,1fr))';
+            var head = '<div class="ad-mc ad-mh">' + bi(b.corner) + '</div>' + cols.map(function (c) {
+                return '<div class="ad-mc ad-mh">' + bi(c) + '</div>';
+            }).join('');
+            var rows = (b.rows || []).map(function (r) {
+                return '<div class="ad-mc ad-ml">' + bi(r[0]) + '</div>' + cols.map(function (_, j) {
+                    return '<div class="ad-mc">' + bi(r[j + 1] == null ? '' : r[j + 1]) + '</div>';
+                }).join('');
+            }).join('');
+            return '<div class="ad-mx" style="' + style + '">' + head + rows + '</div>';
+        }
+        return '';
+    }
+
+    function backButton() {
+        return '<div class="ad-backrow"><button type="button" class="ad-back" data-act="top">' +
+            '<span class="ad-backar">' + (lang === 'ar' ? '→' : '←') + '</span>' + esc(TXT[lang].back) + '</button></div>';
+    }
+
+    function resultHTML(result) {
+        var t = TXT[lang];
+        var found = S.cardFor(result, lang);
+        if (!found) return '';
+        var page = found.page, block = found.block, item = found.item;
+        var pct = Math.min(99, Math.round(result.score * 100));
+        var body;
+        if (block.t === 'matrix') {
+            var cols = block.cols || [];
+            body = '<div class="ad-rrow"><div class="ad-rlabel">' + bi(item[0]) + '</div><div class="ad-rvals">' +
+                cols.map(function (c, i) {
+                    return '<span class="ad-rval"><span class="ad-rcol">' + bi(c) + '</span><span class="ad-rnum">' + bi(item[i + 1] == null ? '' : item[i + 1]) + '</span></span>';
+                }).join('') + '</div></div>';
+        } else if (block.t === 'steps') {
+            body = '<div class="ad-q">' + bi(item[1]) + '</div><div class="ad-a">' + bi(item[2]) + '</div>';
+        } else if (block.t === 'outcome') {
+            body = '<div class="ad-a">' + bi(item) + '</div>';
+        } else {
+            body = '<div class="ad-q">' + bi(item[0]) + '</div><div class="ad-a">' + bi(item[1]) + '</div>' +
+                (item[2] && item[2] !== '—' ? '<div class="ad-tag">' + bi(item[2]) + '</div>' : '');
+        }
+        return '<div class="ad-result"><div class="ad-rhead"><span class="ad-badge">' + esc(t.closest) + '</span>' +
+            (result.market ? '<span class="ad-market">' + esc(result.market === 'ksa' ? t.marketKsa : t.marketGcc) + '</span>' : '') +
+            '<span class="ad-score">' + esc(t.approx) + ' · ' + pct + '%</span></div>' + body +
+            '<div class="ad-rsrc"><span class="ad-kick">' + esc(page.kick) + '</span><span class="ad-rtitle">' + esc(page.title) + '</span>' +
+            (page.source.url ? '<a href="' + esc(page.source.url) + '" target="_blank" rel="noreferrer">' + esc(page.source.text) + '</a>' : '') +
+            '</div>' + backButton() + '</div>';
+    }
+
+    function noAnswerHTML(query) {
+        var t = TXT[lang];
+        var d = S.diagnose(query) || {};
+        var bucket = d.bucket === 'answered' ? 'matching' : d.bucket;
+        P.addPending({
+            id: Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+            q: query.trim(), lang: lang,
+            at: new Date().toISOString().slice(0, 16).replace('T', ' '),
+            bucket: bucket, docs: d.docs || [],
+            near: (d.near || []).map(function (n) { return { page: n.page, title: n.title }; })
+        });
+        var title = bucket === 'content' ? t.gapTitle : bucket === 'unsure' ? t.unsureTitle : t.matchTitle;
+        var body = bucket === 'content' ? t.gapBody : bucket === 'unsure' ? t.unsureBody : t.matchBody;
+        var docs = '';
+        if (bucket === 'content' && d.docs && d.docs.length) {
+            docs = '<div class="ad-docs"><div class="ad-docsl">' + esc(t.gapDoc) + '</div>' +
+                d.docs.map(function (x) { return '<div class="ad-doc">' + esc(x) + '</div>'; }).join('') + '</div>';
+        } else if (bucket !== 'content' && d.near && d.near.length) {
+            docs = '<div class="ad-docs">' + d.near.slice(0, 3).map(function (n) {
+                return '<div class="ad-doc">' + esc(n.title) + '</div>';
+            }).join('') + '</div>';
+        }
+        return '<div class="ad-noanswer"><div class="ad-nah">' + esc(title) + '</div><p>' + esc(body) + '</p>' + docs +
+            '<p class="ad-status">' + esc(t.kept) + '</p></div>';
+    }
+
+    function resultsHTML(query) {
+        var found = S.search(query) || {};
+        var results = found.results || [];
+        if (!results.length) return noAnswerHTML(query);
+        return '<div class="ad-results" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">' +
+            (found.noMarket ? '<div class="ad-banner">' + esc(TXT[lang].noMarket) + '</div>' : '') +
+            results.map(resultHTML).join('') + '</div>';
+    }
+
+    function pendingHTML() {
+        var t = TXT[lang];
+        var items = P.loadPending().map(function (x) {
+            var d = S.diagnose(x.q) || {};
+            var b = d.bucket === 'answered' ? 'answered' : d.bucket;
+            return { id: x.id, q: x.q, lang: x.lang, at: x.at, bucket: b, docs: (d.docs && d.docs.length) ? d.docs : x.docs };
+        });
+        var c = P.counts(items);
+        return '<div class="ad-pending-tab" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">' +
+            '<p class="ad-intro">' + esc(t.pendIntro) + '</p>' +
+            '<div class="ad-counts">' +
+            '<span class="ad-count-i"><b>' + c.total + '</b>' + esc(t.pendCounts) + '</span>' +
+            '<span class="ad-count-i"><b>' + c.answered + '</b>' + esc(t.pendAnswered) + '</span>' +
+            '<span class="ad-count-i"><b>' + c.content + '</b>' + esc(t.pendGap) + '</span>' +
+            '<span class="ad-count-i"><b>' + c.matching + '</b>' + esc(t.pendMatching) + '</span>' +
+            '<span class="ad-count-i"><b>' + c.unsure + '</b>' + esc(t.pendUnsure) + '</span></div>' +
+            (!P.storageAvailable() ? '<p class="ad-status">' + esc(t.pendSession) + '</p>' : '') +
+            '<div class="ad-actions"><button type="button" class="ad-btn" data-act="copy">' + esc(copied ? t.pendCopied : t.pendCopy) + '</button>' +
+            (items.length ? '<button type="button" class="ad-btn ghost" data-act="clear">' + esc(t.pendClear) + '</button>' : '') + '</div>' +
+            (!items.length ? '<p class="ad-status">' + esc(t.pendEmpty) + '</p>' : '') +
+            items.map(function (x) {
+                var label = x.bucket === 'content' ? t.pendGap : x.bucket === 'unsure' ? t.pendUnsure : x.bucket === 'answered' ? t.pendAnswered : t.pendMatching;
+                return '<div class="ad-pitem"><div class="ad-pq">' + bi(x.q) + '</div><div class="ad-pmeta">' +
+                    '<span class="ad-bucket b-' + esc(x.bucket) + '">' + esc(label) + '</span>' +
+                    '<span class="ad-pat">' + esc(x.at) + '</span>' +
+                    '<button type="button" class="ad-x" data-act="drop" data-id="' + esc(x.id) + '">' + esc(t.pendRemove) + '</button></div></div>';
+            }).join('') + '</div>';
+    }
+
+    function sourcesHTML() {
+        var t = TXT[lang];
+        return '<div class="ad-sources" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">' +
+            '<p class="ad-intro">' + esc(t.srcIntro) + '</p>' +
+            '<p class="ad-status">' + esc(t.ownerOnly) + '</p></div>';
+    }
+
+    function filterPages(pages, needle) {
+        return pages.map(function (p) {
+            var head = (p.title + ' ' + p.kick + ' ' + p.when).toLowerCase();
+            var blocks = p.blocks.filter(function (b) {
+                if (b.t === 'cards' || b.t === 'objections' || b.t === 'steps') {
+                    return (b.items || []).some(function (it) { return it.join(' ').toLowerCase().indexOf(needle) >= 0; });
+                }
+                if (b.t === 'matrix') {
+                    return (b.rows || []).some(function (r) { return r.join(' ').toLowerCase().indexOf(needle) >= 0; });
+                }
+                return textOf(b).toLowerCase().indexOf(needle) >= 0;
+            });
+            if (!blocks.length && head.indexOf(needle) < 0) return null;
+            return { page: p, blocks: blocks.length ? blocks : p.blocks };
+        }).filter(Boolean);
+    }
+
+    function deskHTML() {
+        var t = TXT[lang];
+        var pages = DATA[lang];
+        var needle = q.trim().toLowerCase();
+        var shown = needle ? filterPages(pages, needle) : pages.map(function (p) { return { page: p, blocks: p.blocks }; });
+        var count = needle ? t.count(shown.length, pages.length) : t.all;
+        var body = needle ? resultsHTML(q) : shown.map(function (x) {
+            var page = x.page;
+            return '<section class="ad-page"><div class="ad-kick">' + esc(page.kick) + '</div>' +
+                '<h2 class="ad-h2">' + esc(page.title) + '</h2>' +
+                (page.when ? '<div class="ad-when">' + esc(page.when) + '</div>' : '') +
+                x.blocks.map(blockHTML).join('') +
+                '<div class="ad-src"><span class="ad-src-l">' + esc(t.source) + '</span>' +
+                (page.source.url ? '<a href="' + esc(page.source.url) + '" target="_blank" rel="noreferrer">' + esc(page.source.text) + '</a>' : esc(page.source.text)) +
+                '</div>' + backButton() + '</section>';
+        }).join('');
+        return '<div class="ad-bar"><div class="ad-langs" role="group" aria-label="Language">' +
+            '<button type="button" class="' + (lang === 'ar' ? 'ad-on' : '') + '" data-act="lang" data-lang="ar">العربية</button>' +
+            '<button type="button" class="' + (lang === 'en' ? 'ad-on' : '') + '" data-act="lang" data-lang="en">English</button>' +
+            '</div><input class="ad-input" type="search" id="ad-q" value="' + esc(q) + '" placeholder="' + esc(t.search) + '" aria-label="' + esc(t.search) + '">' +
+            '<div class="ad-count">' + esc(count) + '</div></div>' +
+            '<div class="ad-desk" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '" lang="' + lang + '">' + body + '</div>';
+    }
+
+    function render() {
+        var t = TXT[lang];
+        var tabs = '<div class="ad-tabs" role="tablist">' +
+            '<button type="button" role="tab" class="' + (tab === 'desk' ? 'ad-ton' : '') + '" data-act="tab" data-tab="desk">' + esc(t.tabDesk) + '</button>' +
+            '<button type="button" role="tab" class="' + (tab === 'pending' ? 'ad-ton' : '') + '" data-act="tab" data-tab="pending">' + esc(t.tabPending) + '</button>' +
+            '<button type="button" role="tab" class="' + (tab === 'sources' ? 'ad-ton' : '') + '" data-act="tab" data-tab="sources">' + esc(t.tabSources) + '</button>' +
+            '<span class="ad-tabspacer"></span>' +
+            '<button type="button" class="ad-back" data-act="top"><span class="ad-backar">' + (lang === 'ar' ? '→' : '←') + '</span>' + esc(t.back) + '</button></div>';
+
+        document.getElementById('ad-root').innerHTML =
+            '<header class="ds-head"><div class="ds-brand">51Talk · Answer Desk</div>' +
+            '<h1 class="ds-title">' + esc(t.title) + '</h1>' +
+            '<div class="ds-fact">' + esc(t.fact) + '</div>' +
+            '<p class="ds-intro">' + esc(t.intro) + '</p></header>' +
+            tabs +
+            (tab === 'sources' ? sourcesHTML() : tab === 'pending' ? pendingHTML() : deskHTML()) +
+            '<footer class="ds-close">' + esc(t.closing) + '</footer>';
+
+        var input = document.getElementById('ad-q');
+        if (input) {
+            input.addEventListener('input', function () {
+                q = input.value;
+                var needle = q.trim().toLowerCase();
+                var wrap = document.querySelector('.ad-desk');
+                var count = document.querySelector('.ad-count');
+                if (!wrap) return;
+                var pages = DATA[lang];
+                if (needle) {
+                    wrap.innerHTML = resultsHTML(q);
+                    if (count) count.textContent = TXT[lang].count(filterPages(pages, needle).length, pages.length);
+                } else {
+                    var keep = input.value;
+                    render();
+                    var again = document.getElementById('ad-q');
+                    if (again) { again.value = keep; again.focus(); }
+                }
+            });
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-act]');
+        if (!el) return;
+        var act = el.getAttribute('data-act');
+        if (act === 'tab') { tab = el.getAttribute('data-tab'); render(); window.scrollTo(0, 0); }
+        else if (act === 'lang') { lang = el.getAttribute('data-lang'); render(); }
+        else if (act === 'top') { tab = 'desk'; q = ''; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        else if (act === 'copy') {
+            var text = P.pendingAsText(P.loadPending());
+            var done = function () { copied = true; render(); setTimeout(function () { copied = false; }, 2500); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(function () { done(); });
+            } else { done(); }
+        }
+        else if (act === 'clear') { P.clearPending(); render(); }
+        else if (act === 'drop') { P.dropPending(el.getAttribute('data-id')); render(); }
+    });
+
+    render();
+})();
+
+</script>
+</body>
+</html>
