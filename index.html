@@ -4576,11 +4576,11 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
         else if (act === 'goto') {
             var target = document.getElementById('ad-p-' + el.getAttribute('data-p'));
             if (!target) return;
-            var y = target.getBoundingClientRect().top + window.pageYOffset - 8;
+            var y = target.getBoundingClientRect().top + window.pageYOffset - 12;
             try { window.scrollTo({ top: y, behavior: 'smooth' }); }
             catch (err) { window.scrollTo(0, y); }
-            // some browsers ignore smooth scrolling; land there either way
-            setTimeout(function () { if (Math.abs(window.pageYOffset - y) > 4) window.scrollTo(0, y); }, 500);
+            // if smooth scrolling is unsupported or still drifting once it should be done, land there
+            setTimeout(function () { if (Math.abs(window.pageYOffset - y) > 40) window.scrollTo(0, y); }, 1500);
             target.classList.remove('ad-flash');
             void target.offsetWidth;
             target.classList.add('ad-flash');
