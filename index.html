@@ -4579,6 +4579,14 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
             if (!target) return;
             var y = target.getBoundingClientRect().top + window.pageYOffset - 12;
             window.scrollTo(0, y);
+            // measure once more after layout settles: whatever moved, the section head ends at the top
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    var off = target.getBoundingClientRect().top - 12;
+                    if (Math.abs(off) > 6) window.scrollBy(0, off);
+                    syncTopPill();
+                });
+            });
             target.classList.remove('ad-flash');
             void target.offsetWidth;
             target.classList.add('ad-flash');
