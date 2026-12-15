@@ -4589,8 +4589,8 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
             root.style.scrollBehavior = 'auto';   // no easing for this jump
             root.scrollTop = y;
             root.style.scrollBehavior = prev;
-            // one more pass in case the layout moved under us
-            setTimeout(function () {
+            // keep correcting briefly: browsers may still be settling the page under us
+            var settle = function () {
                 var off = head.getBoundingClientRect().top - 12;
                 if (Math.abs(off) > 6) {
                     root.style.scrollBehavior = 'auto';
@@ -4598,7 +4598,10 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
                     root.style.scrollBehavior = prev;
                 }
                 syncTopPill();
-            }, 250);
+            };
+            setTimeout(settle, 150);
+            setTimeout(settle, 350);
+            setTimeout(settle, 600);
             target.classList.remove('ad-flash');
             void target.offsetWidth;
             target.classList.add('ad-flash');
