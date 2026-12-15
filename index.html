@@ -4584,15 +4584,21 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
             // a direct scrollTop ignores any smooth-scroll CSS, so it lands where we ask
             var head = target.querySelector('.ad-kick') || target;
             var y = head.getBoundingClientRect().top + window.pageYOffset - 12;
-            document.documentElement.scrollTop = y;
-            document.body.scrollTop = y;
-            requestAnimationFrame(function () {
+            var root = document.documentElement;
+            var prev = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';   // no easing for this jump
+            root.scrollTop = y;
+            root.style.scrollBehavior = prev;
+            // one more pass in case the layout moved under us
+            setTimeout(function () {
                 var off = head.getBoundingClientRect().top - 12;
                 if (Math.abs(off) > 6) {
-                    document.documentElement.scrollTop = document.documentElement.scrollTop + off;
+                    root.style.scrollBehavior = 'auto';
+                    root.scrollTop = root.scrollTop + off;
+                    root.style.scrollBehavior = prev;
                 }
                 syncTopPill();
-            });
+            }, 250);
             target.classList.remove('ad-flash');
             void target.offsetWidth;
             target.classList.add('ad-flash');
