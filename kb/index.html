@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installments knowledge base · 51Talk</title>
 <style>
@@ -11,7 +10,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:#fff;color:var(--navy)}
 body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
-.kb-wrap{max-width:1000px;margin:0 auto;padding:24px 20px 64px}
+.kb-wrap{max-width:1000px;margin:0 auto;padding:24px 20px 96px}
 .kb-brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:700}
 .kb-title{font-size:32px;line-height:1.15;margin:8px 0 6px;color:var(--navy);letter-spacing:-.01em}
 .kb-fact{font-size:13px;color:var(--ink2);margin:0 0 12px}
@@ -41,9 +40,22 @@ body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica
 .kb-table td:first-child{font-weight:700;color:var(--navy)}
 .kb-src{margin:22px 0 0;font-size:13px;color:var(--ink2)}
 .kb-src b{color:var(--navy)}
+a{color:#0B63A8;text-decoration:underline;text-underline-offset:2px}
+a:hover{color:var(--navy)}
 .kb-close{margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
-
+.kb-back{position:fixed;inset-inline-end:16px;bottom:16px;z-index:20;display:inline-flex;align-items:center;gap:8px;
+  font:inherit;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid var(--navy);
+  background:var(--navy);color:#fff;cursor:pointer;box-shadow:0 8px 22px rgba(11,43,75,.22)}
+.kb-back:hover{background:#0E3A63}
+.kb-back .kb-arrow{font-size:15px;line-height:1}
 @media (max-width:640px){
+ .kb-wrap{padding:18px 14px 84px}
+ .kb-title{font-size:24px}
+ .kb-h2{font-size:21px}
+ .kb-row{flex-direction:column;gap:2px}
+ .kb-row .kb-rn{flex:none}
+ .kb-nav{gap:6px}
+ .kb-nav button{font-size:12px;padding:7px 10px}
  .kb-table{min-width:0;width:100%}
  .kb-table thead{display:none}
  .kb-table tbody tr{display:block;border-bottom:1px solid var(--hair);padding:8px 0}
@@ -51,15 +63,7 @@ body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica
  .kb-table td:first-child{font-size:15px}
  .kb-table td:first-child:before{display:none}
  .kb-table td:before{content:attr(data-label);flex:0 0 42%;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);font-weight:700;padding-top:3px}
-}
-@media (max-width:640px){
- .kb-wrap{padding:18px 14px 48px}
- .kb-title{font-size:24px}
- .kb-h2{font-size:21px}
- .kb-row{flex-direction:column;gap:2px}
- .kb-row .kb-rn{flex:none}
- .kb-nav{gap:6px}
- .kb-nav button{font-size:12px;padding:7px 10px}
+ .kb-back{font-size:12px;padding:9px 14px}
 }
 </style>
 </head>
@@ -69,16 +73,29 @@ body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica
 <script>
 (function () {
   var DATA = window.KB_DATA;
+  var URL_RE = /https?:\/\/[^\s<>"']+/g;
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+
+  // escaped text with any address in it turned into a real link that opens in a new tab
+  function rich(s) {
+    var safe = esc(s);
+    return safe.replace(URL_RE, function (raw) {
+      var trail = '';
+      while (raw.length && /[.,;:)\]]$/.test(raw)) { trail = raw.slice(-1) + trail; raw = raw.slice(0, -1); }
+      return '<a href="' + raw + '" target="_blank" rel="noopener noreferrer">' + raw + '</a>' + trail;
+    });
+  }
+
   function short(t) { return t.length > 24 ? t.slice(0, 23).replace(/\s+$/, '') + '…' : t; }
 
   function rowsHTML(rows, numbered) {
     return '<div class="kb-rows">' + rows.map(function (r, i) {
       return '<div class="kb-row' + (numbered ? ' num' : '') + '">' +
-        '<div class="kb-rn">' + (numbered ? (i + 1) + '.' : esc(r.name)) + '</div>' +
-        '<div class="kb-rd">' + esc(r.detail) + '</div></div>';
+        '<div class="kb-rn">' + (numbered ? (i + 1) + '.' : rich(r.name)) + '</div>' +
+        '<div class="kb-rd">' + rich(r.detail) + '</div></div>';
     }).join('') + '</div>';
   }
 
@@ -86,10 +103,11 @@ body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica
     var head = b.head || [], rows = b.rows || [];
     var even = rows.every(function (r) { return r.length === head.length; });
     if (head.length >= 2 && even) {
-      return '<div class="kb-tablewrap"><table class="kb-table"><caption>' + esc(head[0]) + '</caption><thead><tr><th></th>' +
+      return '<div class="kb-tablewrap"><table class="kb-table"><caption>' + rich(head[0]) + '</caption><thead><tr><th></th>' +
         head.slice(1).map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
         '</tr></thead><tbody>' + rows.map(function (r) {
-          return '<tr><td data-label="' + esc(head[0]) + '">' + esc(r[0]) + '</td>' + r.slice(1).map(function (v, i) { return '<td data-label="' + esc(head[i + 1]) + '">' + esc(v) + '</td>'; }).join('') + '</tr>';
+          return '<tr><td data-label="' + esc(head[0]) + '">' + rich(r[0]) + '</td>' +
+            r.slice(1).map(function (v, i) { return '<td data-label="' + esc(head[i + 1]) + '">' + rich(v) + '</td>'; }).join('') + '</tr>';
         }).join('') + '</tbody></table></div>';
     }
     return rowsHTML(rows.map(function (r) { return { name: r[0], detail: r.slice(1).join(' · ') }; }), false);
@@ -98,22 +116,22 @@ body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica
   function blockHTML(b) {
     switch (b.k) {
       case 'answer':
-        return '<div class="kb-callout"><p class="kb-ct">' + esc(b.label || 'The answer in one line') + '</p><p class="kb-cb">' + esc(b.text) + '</p></div>';
+        return '<div class="kb-callout"><p class="kb-ct">' + rich(b.label || 'The answer in one line') + '</p><p class="kb-cb">' + rich(b.text) + '</p></div>';
       case 'callout':
-        return '<div class="kb-callout' + (b.tone === 'warn' ? ' warn' : '') + '"><p class="kb-ct">' + esc(b.title) + '</p><p class="kb-cb">' + esc(b.text) + '</p></div>';
+        return '<div class="kb-callout' + (b.tone === 'warn' ? ' warn' : '') + '"><p class="kb-ct">' + rich(b.title) + '</p><p class="kb-cb">' + rich(b.text) + '</p></div>';
       case 'p':
-        return '<p class="kb-p">' + esc(b.text) + '</p>';
+        return '<p class="kb-p">' + rich(b.text) + '</p>';
       case 'h':
-        return '<h3 class="kb-h3">' + esc(b.text) + '</h3>';
+        return '<h3 class="kb-h3">' + rich(b.text) + '</h3>';
       case 'rule':
         return rowsHTML([{ name: b.q, detail: [].concat(b.yn, b.why ? [b.why] : []).join(' ') }], false);
       case 'steps':
         return rowsHTML(b.items.map(function (s) { return { name: s.t, detail: s.d }; }), true);
       case 'card':
-        return '<h3 class="kb-h3">' + esc(b.n + '. ' + b.q) + '</h3>' +
+        return '<h3 class="kb-h3">' + rich(b.n + '. ' + b.q) + '</h3>' +
           (b.rows && b.rows.length ? rowsHTML(b.rows.map(function (r) { return { name: r.l, detail: r.v }; }), false) : '');
       case 'uq':
-        return '<h3 class="kb-h3">' + esc(b.n + '. ' + String(b.t).replace(/^\d+\s*/, '')) + '</h3>' +
+        return '<h3 class="kb-h3">' + rich(b.n + '. ' + String(b.t).replace(/^\d+\s*/, '')) + '</h3>' +
           (b.rows && b.rows.length ? rowsHTML(b.rows.map(function (r) { return { name: r.l, detail: r.v }; }), false) : '');
       case 'table':
         return tableHTML(b);
@@ -128,7 +146,7 @@ body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica
       if (b.k === 'src') { src = b; return false; }
       return true;
     }).map(blockHTML).join('');
-    var srcHTML = src ? '<p class="kb-src"><b>Source</b> ' + esc(String(src.text).replace(/^Source:\s*/, '')) + '</p>' : '';
+    var srcHTML = src ? '<p class="kb-src"><b>Source</b> ' + rich(String(src.text).replace(/^Source:\s*/, '')) + '</p>' : '';
     return '<div class="kb-kick">Section ' + esc(sec.num) + '</div>' +
       '<h2 class="kb-h2">' + esc(sec.title) + '</h2>' + body + srcHTML;
   }
@@ -141,6 +159,7 @@ body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica
   function render() {
     var slug = currentSlug();
     var sec = DATA.filter(function (s) { return s.slug === slug; })[0] || DATA[0];
+    var isFirst = sec.slug === DATA[0].slug;
     document.getElementById('kb-root').innerHTML =
       '<div class="kb-wrap">' +
       '<div class="kb-brand">51Talk · Installments knowledge base</div>' +
@@ -155,13 +174,18 @@ body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica
       }).join('') + '</nav>' +
       '<main>' + sectionHTML(sec) + '</main>' +
       '<p class="kb-close">Version 1.1, checked 10 December 2026. Built from the approved installment rules and the scenarios sheet.</p>' +
-      '</div>';
+      '</div>' +
+      (isFirst ? '' :
+        '<button type="button" class="kb-back" data-slug="' + esc(DATA[0].slug) + '" title="Back to section 01">' +
+        '<span class="kb-arrow" aria-hidden="true">↑</span><span>Section 01</span></button>');
   }
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-slug]');
     if (!b) return;
-    location.hash = '/' + b.getAttribute('data-slug');
+    var slug = b.getAttribute('data-slug');
+    if (location.hash === '#/' + slug) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    location.hash = '/' + slug;
   });
   window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
   render();
