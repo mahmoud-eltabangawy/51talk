@@ -135,6 +135,22 @@ html, body { margin: 0; background: #fff; }
 .ds-close { border-top: 1px solid #DCE3E9; margin-top: 34px; padding-top: 14px; font-size: 12.5px; opacity: .7; line-height: 1.5; }
 #ad-root { max-width: 1040px; margin: 0 auto; padding: 28px 22px 48px; font-family: Carlito, Calibri, "Liberation Sans", sans-serif; color: #0B2B4B; }
 
+/* a branch card that opens its page */
+.ad-brgo{font:inherit;color:inherit;text-align:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;
+  transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease}
+.ad-brgo:hover,.ad-brgo:focus-visible{box-shadow:0 6px 18px rgba(11,43,75,.14);border-color:#00B4EE;outline:none;transform:translateY(-1px)}
+.ad-page.ad-flash{animation:adFlash 1.8s ease-out 1}
+@keyframes adFlash{0%{box-shadow:inset 0 0 0 3px #FDE700;background:#FFFDF0}100%{box-shadow:inset 0 0 0 3px rgba(253,231,0,0);background:transparent}}
+/* the way back to the whole picture, fixed so it is there from any section */
+.ad-top{position:fixed;inset-inline-end:16px;bottom:16px;z-index:30;display:inline-flex;align-items:center;gap:8px;
+  font:inherit;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid #0B2B4B;
+  background:#0B2B4B;color:#fff;cursor:pointer;box-shadow:0 8px 22px rgba(11,43,75,.22);
+  opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .18s ease, transform .18s ease}
+.ad-top.ad-on{opacity:1;pointer-events:auto;transform:none}
+.ad-top:hover{background:#0E3A63}
+.ad-top .ad-top-a{font-size:15px;line-height:1}
+@media (max-width:640px){.ad-top{font-size:12px;padding:9px 14px;inset-inline-end:12px;bottom:12px}}
+
 </style>
 </head>
 <body>
@@ -155,12 +171,12 @@ window.DESK_DATA = {
    "blocks": [
     {
      "branches": [
-      ["اختبار تحديد المستوى", "6 أسئلة وأجوبة", ""],
-      ["الأقساط", "6 حالات + السبب", ""],
-      ["التجميد", "الأهلية والعدد", ""],
-      ["الأسعار والمعرّفات", "4 تبويبات · 14 معرّفًا", ""],
-      ["المنهج", "المستويات · الدورات · CEJ", ""],
-      ["المكالمة والشكاوى", "7 خطوات · 10 شكاوى", ""]
+      ["اختبار تحديد المستوى", "6 أسئلة وأجوبة", "1"],
+      ["الأقساط", "6 حالات + السبب", "2"],
+      ["التجميد", "الأهلية والعدد", "4"],
+      ["الأسعار والمعرّفات", "4 تبويبات · 14 معرّفًا", "5"],
+      ["المنهج", "المستويات · الدورات · CEJ", "10"],
+      ["المكالمة والشكاوى", "7 خطوات · 10 شكاوى", "17"]
      ],
      "label": "ما هذا المكتب",
      "t": "whole",
@@ -1801,12 +1817,12 @@ window.DESK_DATA = {
    "blocks": [
     {
      "branches": [
-      ["Placement test", "6 questions and answers", ""],
-      ["Installments", "6 scenarios plus the reason", ""],
-      ["Freeze", "eligibility and count", ""],
-      ["Prices and IDs", "4 tabs · 14 IDs", ""],
-      ["The curriculum", "levels · courses · CEJ", ""],
-      ["The call and concerns", "7 steps · 10 concerns", ""]
+      ["Placement test", "6 questions and answers", "1"],
+      ["Installments", "6 scenarios plus the reason", "2"],
+      ["Freeze", "eligibility and count", "4"],
+      ["Prices and IDs", "4 tabs · 14 IDs", "5"],
+      ["The curriculum", "levels · courses · CEJ", "10"],
+      ["The call and concerns", "7 steps · 10 concerns", "17"]
      ],
      "label": "What this desk is",
      "t": "whole",
@@ -4303,7 +4319,12 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
     function blockHTML(b) {
         if (b.t === 'whole') {
             var brs = (b.branches || []).map(function (br) {
-                return '<div class="ad-br"><div class="ad-brt">' + bi(br[0]) + '</div><div class="ad-brh">' + bi(br[1]) + '</div></div>';
+                var inner = '<div class="ad-brt">' + bi(br[0]) + '</div><div class="ad-brh">' + bi(br[1]) + '</div>';
+                // a branch carrying a page number opens that page; one without stays plain text
+                if (br[2] !== '' && br[2] != null) {
+                    return '<button type="button" class="ad-br ad-brgo" data-act="goto" data-p="' + esc(String(br[2])) + '">' + inner + '</button>';
+                }
+                return '<div class="ad-br">' + inner + '</div>';
             }).join('');
             return '<div class="ad-whole">' + (b.label ? '<div class="ad-lab">' + bi(b.label) + '</div>' : '') +
                 '<p>' + bi(b.text || '') + '</p><div class="ad-brs">' + brs + '</div></div>';
@@ -4477,7 +4498,7 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
         var count = needle ? t.count(shown.length, pages.length) : t.all;
         var body = needle ? resultsHTML(q) : shown.map(function (x) {
             var page = x.page;
-            return '<section class="ad-page"><div class="ad-kick">' + esc(page.kick) + '</div>' +
+            return '<section class="ad-page" id="ad-p-' + pages.indexOf(page) + '"><div class="ad-kick">' + esc(page.kick) + '</div>' +
                 '<h2 class="ad-h2">' + esc(page.title) + '</h2>' +
                 (page.when ? '<div class="ad-when">' + esc(page.when) + '</div>' : '') +
                 x.blocks.map(blockHTML).join('') +
@@ -4490,7 +4511,9 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
             '<button type="button" class="' + (lang === 'en' ? 'ad-on' : '') + '" data-act="lang" data-lang="en">English</button>' +
             '</div><input class="ad-input" type="search" id="ad-q" value="' + esc(q) + '" placeholder="' + esc(t.search) + '" aria-label="' + esc(t.search) + '">' +
             '<div class="ad-count" dir="auto">' + esc(count) + '</div></div>' +
-            '<div class="ad-desk" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '" lang="' + lang + '">' + body + '</div>';
+            '<div class="ad-desk" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '" lang="' + lang + '">' + body + '</div>' +
+            '<button type="button" class="ad-top" data-act="top" title="' + esc(t.back) + '">' +
+            '<span class="ad-top-a" aria-hidden="true">↑</span><span>' + esc(t.back) + '</span></button>';
     }
 
     function render() {
@@ -4543,7 +4566,28 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
         var act = el.getAttribute('data-act');
         if (act === 'tab') { tab = el.getAttribute('data-tab'); render(); window.scrollTo(0, 0); }
         else if (act === 'lang') { lang = el.getAttribute('data-lang'); render(); }
-        else if (act === 'top') { tab = 'desk'; q = ''; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        else if (act === 'top') {
+            tab = 'desk'; q = ''; render();
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
+            // some browsers ignore smooth scrolling; make sure we land at the top either way
+            setTimeout(function () { if (window.pageYOffset > 4) window.scrollTo(0, 0); syncTopPill(); }, 500);
+            syncTopPill();
+        }
+        else if (act === 'goto') {
+            var target = document.getElementById('ad-p-' + el.getAttribute('data-p'));
+            if (!target) return;
+            var y = target.getBoundingClientRect().top + window.pageYOffset - 8;
+            try { window.scrollTo({ top: y, behavior: 'smooth' }); }
+            catch (err) { window.scrollTo(0, y); }
+            // some browsers ignore smooth scrolling; land there either way
+            setTimeout(function () { if (Math.abs(window.pageYOffset - y) > 4) window.scrollTo(0, y); }, 500);
+            target.classList.remove('ad-flash');
+            void target.offsetWidth;
+            target.classList.add('ad-flash');
+            setTimeout(function () { target.classList.remove('ad-flash'); }, 1800);
+            syncTopPill();
+            setTimeout(syncTopPill, 450);
+        }
         else if (act === 'copy') {
             var text = P.pendingAsText(P.loadPending());
             var done = function () { copied = true; render(); setTimeout(function () { copied = false; }, 2500); };
@@ -4555,7 +4599,17 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
         else if (act === 'drop') { P.dropPending(el.getAttribute('data-id')); render(); }
     });
 
+    function syncTopPill() {
+        var pill = document.querySelector('.ad-top');
+        if (!pill) return;
+        if (window.scrollY > 240) pill.classList.add('ad-on');
+        else pill.classList.remove('ad-on');
+    }
+    window.addEventListener('scroll', syncTopPill, { passive: true });
+    window.addEventListener('resize', syncTopPill);
+
     render();
+    syncTopPill();
 })();
 
 </script>
