@@ -4599,9 +4599,13 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
                 }
                 syncTopPill();
             };
-            setTimeout(settle, 150);
-            setTimeout(settle, 350);
-            setTimeout(settle, 600);
+            // pin the heading for a moment: a long smooth scroll elsewhere can still be running
+            var tries = 0;
+            var pin = setInterval(function () {
+                settle();
+                tries += 1;
+                if (tries > 13) clearInterval(pin);
+            }, 120);
             target.classList.remove('ad-flash');
             void target.offsetWidth;
             target.classList.add('ad-flash');
