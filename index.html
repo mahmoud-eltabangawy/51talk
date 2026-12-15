@@ -4577,12 +4577,13 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
             // land exactly on the section head: an instant jump, then a short highlight so it is obvious where you are
             var target = document.getElementById('ad-p-' + el.getAttribute('data-p'));
             if (!target) return;
-            var y = target.getBoundingClientRect().top + window.pageYOffset - 12;
+            // aim at the section's own heading line, not the box around it
+            var head = target.querySelector('.ad-kick') || target;
+            var y = head.getBoundingClientRect().top + window.pageYOffset - 12;
             window.scrollTo(0, y);
-            // measure once more after layout settles: whatever moved, the section head ends at the top
             requestAnimationFrame(function () {
                 requestAnimationFrame(function () {
-                    var off = target.getBoundingClientRect().top - 12;
+                    var off = head.getBoundingClientRect().top - 12;
                     if (Math.abs(off) > 6) window.scrollBy(0, off);
                     syncTopPill();
                 });
