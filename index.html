@@ -4368,11 +4368,6 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
         return '';
     }
 
-    function backButton() {
-        return '<div class="ad-backrow"><button type="button" class="ad-back" data-act="top">' +
-            '<span class="ad-backar">' + (lang === 'ar' ? '→' : '←') + '</span>' + esc(TXT[lang].back) + '</button></div>';
-    }
-
     function resultHTML(result) {
         var t = TXT[lang];
         var found = S.cardFor(result, lang);
@@ -4399,7 +4394,7 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
             '<span class="ad-score">' + esc(t.approx) + ' · ' + pct + '%</span></div>' + body +
             '<div class="ad-rsrc"><span class="ad-kick">' + esc(page.kick) + '</span><span class="ad-rtitle">' + esc(page.title) + '</span>' +
             (page.source.url ? '<a href="' + esc(page.source.url) + '" target="_blank" rel="noreferrer">' + esc(page.source.text) + '</a>' : '') +
-            '</div>' + backButton() + '</div>';
+            '</div></div>';
     }
 
     function noAnswerHTML(query) {
@@ -4504,7 +4499,7 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
                 x.blocks.map(blockHTML).join('') +
                 '<div class="ad-src"><span class="ad-src-l">' + esc(t.source) + '</span>' +
                 (page.source.url ? '<a href="' + esc(page.source.url) + '" target="_blank" rel="noreferrer">' + esc(page.source.text) + '</a>' : esc(page.source.text)) +
-                '</div>' + backButton() + '</section>';
+                '</div></section>';
         }).join('');
         return '<div class="ad-bar"><div class="ad-langs" role="group" aria-label="Language">' +
             '<button type="button" class="' + (lang === 'ar' ? 'ad-on' : '') + '" data-act="lang" data-lang="ar">العربية</button>' +
@@ -4526,8 +4521,7 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
             '<button type="button" role="tab" class="' + (tab === 'desk' ? 'ad-ton' : '') + '" data-act="tab" data-tab="desk">' + esc(t.tabDesk) + '</button>' +
             '<button type="button" role="tab" class="' + (tab === 'pending' ? 'ad-ton' : '') + '" data-act="tab" data-tab="pending">' + esc(t.tabPending) + '</button>' +
             '<button type="button" role="tab" class="' + (tab === 'sources' ? 'ad-ton' : '') + '" data-act="tab" data-tab="sources">' + esc(t.tabSources) + '</button>' +
-            '<span class="ad-tabspacer"></span>' +
-            '<button type="button" class="ad-back" data-act="top"><span class="ad-backar">' + (lang === 'ar' ? '→' : '←') + '</span>' + esc(t.back) + '</button></div>';
+            '<span class="ad-tabspacer"></span></div>';
 
         document.getElementById('ad-root').innerHTML =
             '<header class="ds-head"><div class="ds-brand">51Talk · Answer Desk</div>' +
