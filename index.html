@@ -4574,24 +4574,17 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
             syncTopPill();
         }
         else if (act === 'goto') {
+            // land exactly on the section head: an instant jump, then a short highlight so it is obvious where you are
             var target = document.getElementById('ad-p-' + el.getAttribute('data-p'));
             if (!target) return;
             var y = target.getBoundingClientRect().top + window.pageYOffset - 12;
-            try { window.scrollTo({ top: y, behavior: 'smooth' }); }
-            catch (err) { window.scrollTo(0, y); }
-            // however the scroll behaves, put the section head at the top of the screen
-            var settle = function () {
-                var off = target.getBoundingClientRect().top - 12;
-                if (Math.abs(off) > 6) window.scrollBy(0, off);
-            };
-            setTimeout(settle, 700);
-            setTimeout(settle, 1400);
+            window.scrollTo(0, y);
             target.classList.remove('ad-flash');
             void target.offsetWidth;
             target.classList.add('ad-flash');
             setTimeout(function () { target.classList.remove('ad-flash'); }, 1800);
             syncTopPill();
-            setTimeout(syncTopPill, 450);
+            setTimeout(syncTopPill, 100);
         }
         else if (act === 'copy') {
             var text = P.pendingAsText(P.loadPending());
