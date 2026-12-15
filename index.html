@@ -4569,24 +4569,29 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
         else if (act === 'top') {
             tab = 'desk'; q = ''; render();
             try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
-            // some browsers ignore smooth scrolling; make sure we land at the top either way
-            setTimeout(function () { if (window.pageYOffset > 4) window.scrollTo(0, 0); syncTopPill(); }, 500);
+            // land at the top whatever the browser does with smooth scrolling
+            setTimeout(function () {
+                if (window.pageYOffset > 4) { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }
+                syncTopPill();
+            }, 600);
             syncTopPill();
         }
         else if (act === 'goto') {
             // land exactly on the section head: an instant jump, then a short highlight so it is obvious where you are
             var target = document.getElementById('ad-p-' + el.getAttribute('data-p'));
             if (!target) return;
-            // aim at the section's own heading line, not the box around it
+            // aim at the section's own heading line, and set the position directly:
+            // a direct scrollTop ignores any smooth-scroll CSS, so it lands where we ask
             var head = target.querySelector('.ad-kick') || target;
             var y = head.getBoundingClientRect().top + window.pageYOffset - 12;
-            window.scrollTo(0, y);
+            document.documentElement.scrollTop = y;
+            document.body.scrollTop = y;
             requestAnimationFrame(function () {
-                requestAnimationFrame(function () {
-                    var off = head.getBoundingClientRect().top - 12;
-                    if (Math.abs(off) > 6) window.scrollBy(0, off);
-                    syncTopPill();
-                });
+                var off = head.getBoundingClientRect().top - 12;
+                if (Math.abs(off) > 6) {
+                    document.documentElement.scrollTop = document.documentElement.scrollTop + off;
+                }
+                syncTopPill();
             });
             target.classList.remove('ad-flash');
             void target.offsetWidth;
