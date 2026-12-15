@@ -4487,12 +4487,16 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
             '<button type="button" class="' + (lang === 'ar' ? 'ad-on' : '') + '" data-act="lang" data-lang="ar">العربية</button>' +
             '<button type="button" class="' + (lang === 'en' ? 'ad-on' : '') + '" data-act="lang" data-lang="en">English</button>' +
             '</div><input class="ad-input" type="search" id="ad-q" value="' + esc(q) + '" placeholder="' + esc(t.search) + '" aria-label="' + esc(t.search) + '">' +
-            '<div class="ad-count">' + esc(count) + '</div></div>' +
+            '<div class="ad-count" dir="auto">' + esc(count) + '</div></div>' +
             '<div class="ad-desk" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '" lang="' + lang + '">' + body + '</div>';
     }
 
     function render() {
         var t = TXT[lang];
+        // the whole page follows the language, not just the desk body:
+        // header, tab row, search bar, counter and footer must read in the same direction
+        document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', lang);
         var tabs = '<div class="ad-tabs" role="tablist">' +
             '<button type="button" role="tab" class="' + (tab === 'desk' ? 'ad-ton' : '') + '" data-act="tab" data-tab="desk">' + esc(t.tabDesk) + '</button>' +
             '<button type="button" role="tab" class="' + (tab === 'pending' ? 'ad-ton' : '') + '" data-act="tab" data-tab="pending">' + esc(t.tabPending) + '</button>' +
