@@ -4579,8 +4579,13 @@ window.DeskPending = { storageAvailable, loadPending, savePending, addPending, d
             var y = target.getBoundingClientRect().top + window.pageYOffset - 12;
             try { window.scrollTo({ top: y, behavior: 'smooth' }); }
             catch (err) { window.scrollTo(0, y); }
-            // if smooth scrolling is unsupported or still drifting once it should be done, land there
-            setTimeout(function () { if (Math.abs(window.pageYOffset - y) > 40) window.scrollTo(0, y); }, 1500);
+            // however the scroll behaves, put the section head at the top of the screen
+            var settle = function () {
+                var off = target.getBoundingClientRect().top - 12;
+                if (Math.abs(off) > 6) window.scrollBy(0, off);
+            };
+            setTimeout(settle, 700);
+            setTimeout(settle, 1400);
             target.classList.remove('ad-flash');
             void target.offsetWidth;
             target.classList.add('ad-flash');
